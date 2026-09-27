@@ -4,6 +4,8 @@ This deposit accompanies the preprint "A multi-channel iPSC-cardiomyocyte repola
 model does not beat a hERG-only model on CiPA risk classification". It holds the analysis
 code, the derived result files, the drug reference table, and the manuscript source.
 
+Archived at OSF: [doi:10.17605/OSF.IO/JV4DZ](https://doi.org/10.17605/OSF.IO/JV4DZ).
+
 ## Result
 
 We tested the Kernik-2019 iPSC-CM model, run with a three-current Hill block, against a
@@ -35,6 +37,11 @@ own mechanism recovery fails on most single-current and current-pair tests.
 The layout matches the original working tree, so the scripts run unchanged. Run them from
 inside `cipa_validation/`.
 
+Several scripts carry a limitation number, I1 to I7 (for example `i1_mechanism_recovery.py`
+and `population_risk.py`, which is I6). Each number marks one known weakness of the model
+that we tested before writing the preprint. The numbers appear in docstrings and in some
+committed output files, so they are kept.
+
 ## Third-party data are not redistributed
 
 Two inputs are third-party and must be obtained from their sources.
@@ -42,9 +49,10 @@ Two inputs are third-party and must be obtained from their sources.
 1. Blinova et al. (2018) released per-well Excel data. Save it as
    `cipa_validation/source_data/Blinova_etal_2018_data.xlsx` before running
    `blinova_validation.py`, `margin_comparison.py`, or `collapse_calibration.py`.
-2. Lee et al. (2025) main text. Figure 3 is a heatmap of per-drug FPDc change. The
-   analysis digitizes that figure; the supplement tables (uncorrected FPD) are image-only
-   and are not digitized.
+2. Lee et al. (2025) main text. Save the article PDF as
+   `cipa_validation/source_data/1-s2.0-S0006291X2501472X-main.pdf` before running
+   `lee_fig3_extract.py`. Figure 3 is a heatmap of per-drug FPDc change, and the analysis
+   digitizes it. The supplement tables (uncorrected FPD) are image-only and are not used.
 
 The Kernik-2019 CellML model (`ta1_causal_prototype/kernik_2019.cellml`) comes from the
 Physiome Model Repository (exposure e/805) with the Kernik et al. (2019) publication.
@@ -56,25 +64,32 @@ CVODE (SUNDIALS) backend.
 
 ## Reproduce
 
+Run from `cipa_validation/`, in this order. Later scripts read files the earlier ones write.
+Every output is already committed, so any single script also runs on its own.
+
 ```
-cd cipa_validation
-python blinova_validation.py        # Blinova rank and direction (uncorrected)
-python margin_comparison.py         # multi-channel vs hERG-only margin, three modes
-python rate_correction.py           # Fridericia correction, reads margin_comparison_results.csv
+python cipa_validation_harness.py       # three-class CiPA benchmark (the headline result)
+python cipa_validation_harness_iks.py   # I4: add IKs to the block panel
+python cipa_validation_harness_inal.py  # add a late-sodium current to the model
+python risk_uncertainty.py              # I2: distance of each call from a class boundary
+python population_risk.py               # I6: population of models, both modes
+python i2_calibration.py                # I2: is the population confidence calibrated?
+python population_ranking.py            # mechanism ranking across the population
+python i7_continuous_risk.py            # I7: continuous risk across the dose curve
+python i1_mechanism_recovery.py         # I1: mechanism recovery self-test
+python cmax_sensitivity.py              # free-Cmax sensitivity of the risk calls
+python blinova_validation.py            # Blinova rank and direction (uncorrected)
+python margin_comparison.py             # multi-channel vs hERG-only margin, three modes
+python rate_correction.py               # Fridericia correction, reads margin_comparison_results.csv
 python collapse_calibration.py
-python i1_mechanism_recovery.py
-python i2_calibration.py
-python cipa_validation_harness_iks.py
-python cipa_validation_harness_inal.py
-python cmax_sensitivity.py
-python lee_fig3_extract.py          # digitize Lee Figure 3 into ordinals
-python lee_fig3_verify.py           # independent second read of the same cells
-python lee_comparison.py            # rank the model against the Lee panel
-python make_preprint_figures.py     # writes figures into preprint/figures
+python lee_fig3_extract.py              # digitize Lee Figure 3 into ordinals
+python lee_fig3_verify.py               # independent second read of the same cells
+python lee_comparison.py                # rank the model against the Lee panel
+python make_preprint_figures.py         # writes figures into preprint/figures
 ```
 
-`margin_comparison.py` takes about eight minutes (336 Myokit runs). Run it before
-`rate_correction.py`.
+`margin_comparison.py` takes about eight minutes (336 Myokit runs). The Blinova and Lee
+scripts need the third-party files listed above.
 
 ## Key result files
 

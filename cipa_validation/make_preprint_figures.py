@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the three preprint figures from committed artifacts.
 
-Run: ~/.venvs/myokit/bin/python make_preprint_figures.py
-Outputs: preprint/figures/{fig1_blinova_scatter,fig3_calibration}.pdf+png
+Run: python make_preprint_figures.py
+Outputs: preprint/figures/{fig1_blinova_scatter,fig2_calibration,fig3_margin}.pdf+png
 (Lee direction agreement is a LaTeX table in the manuscript, not a figure.)
 """
 import os, csv, json

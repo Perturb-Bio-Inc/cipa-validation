@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-T-561 — Kernik-2019 iPSC-CM model with an added ORd-style late-sodium current.
+Kernik-2019 iPSC-CM model with an added ORd-style late-sodium current.
 
 The published Kernik-2019 CellML has no distinct late-sodium current (INaL). The CiPA
 harness therefore cannot represent INaL block, which biases the model against INaL-protective
@@ -25,9 +25,8 @@ g_NaL); that is reported as a limitation rather than hidden.
 The published kernik_2019.cellml is never modified. The INaL is injected by splicing a
 component into the model's parsed text and re-parsing. The sustained late-sodium fraction
 measured with this module's own late_fraction() is ~1.03% of peak INa at 200 ms into the
-plateau (run 2026-09-06). The ~0.5-2% figure cited for human persistent sodium is taken from
-the cardiac modeling literature [UNVERIFIED: not re-checked against the primary in this
-session].
+plateau (run 2026-09-06). The ~0.5-2% range often cited for human persistent sodium comes from the cardiac modeling
+literature; we have not re-checked it against a primary measurement.
 
 Run: none (import module). Simulate via IPSCModelINaL below.
 """

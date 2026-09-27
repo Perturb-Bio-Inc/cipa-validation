@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-T-56x — I7: continuous uncertainty-weighted repolarization risk across the dose curve.
+Limitation I7: continuous uncertainty-weighted repolarization risk across the dose curve.
 
-Question: can the product expose a continuous, uncertainty-weighted repolarization risk
+Question: can the model report a continuous, uncertainty-weighted repolarization risk
 instead of only a hard three-class call, without inventing a new score?
 
 What the hERG margin gives is one number at one exposure (Cmax / hERG_IC50). What the model
 gives, and what a margin cannot, is the fractional repolarization response across the 1-4x
 free-Cmax sweep plus a population-uncertainty interval on the peak.
 
-Design (I7, all reusing committed pieces — nothing is re-fit, no new threshold invented):
+Design (all reusing committed pieces — nothing is re-fit, no new threshold invented):
   1. Deterministic dose curve: reuse cipa_validation_harness.drug_risk(), which already
      returns the per-multiple fractional APD90 risk vector (1,2,3,4x free Cmax). The max of
      this vector is the committed ipsc_risk; we verify we reproduce it.
-  2. Uncertainty on the peak: load the committed I6 independent population summary
+  2. Uncertainty on the peak: load the committed independent population summary
      (population_risk_summary_independent.json), which gives pop_median / pop_p5 / pop_p95 of
      the peak risk per drug under the N=10 independent conductance population.
   3. Continuous statements per drug:
@@ -27,7 +27,7 @@ Design (I7, all reusing committed pieces — nothing is re-fit, no new threshold
   No class change is proposed. This is a presentation/uncertainty layer on the frozen
   benchmark, matching I2's conclusion that the margin is a transparency layer.
 
-Run: ~/.venvs/myokit/bin/python i7_continuous_risk.py
+Run: python i7_continuous_risk.py
 Outputs: continuous_risk_results.csv, continuous_risk_summary.json
 """
 import os, sys, csv, json
@@ -62,7 +62,7 @@ def main():
         committed[r["drug"]] = float(r["ipsc_risk"])
         committed_pred[r["drug"]] = r["ipsc_pred"]
 
-    # I6 independent population peak-uncertainty, keyed by drug
+    # independent-mode population peak uncertainty (population_risk.py), keyed by drug
     pop = {}
     psum = json.load(open(POP_SUMMARY))
     for d in psum["per_drug"]:

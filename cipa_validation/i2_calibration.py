@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-I2 (completion) — is the population P(class|data) a CALIBRATED confidence signal?
+Limitation I2, second part: is the population P(class|data) a CALIBRATED confidence signal?
 
-The I6 population build produced, per drug, P(Low|Intermed|High) as the fraction of N=10
+The population build (population_risk.py, limitation I6) produced, per drug, P(Low|Intermed|High) as the fraction of N=10
 conductance-draw myocytes whose frozen-score risk lands in each band. I6 explicitly deferred the
 calibration question ("Not established: a calibrated Bayesian posterior over the score"). This is
 that deferred piece: does the population's own confidence (max class probability) predict whether

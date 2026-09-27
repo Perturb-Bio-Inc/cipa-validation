@@ -2,8 +2,8 @@
 """
 Free-Cmax sensitivity sweep on the CiPA-28 three-class call.
 
-Question: every risk call hangs on one published free Cmax, and in a paid read the
-buyer supplies that number. If the supplied Cmax is wrong by a factor, does the class
+Question: every risk call hangs on one published free Cmax, and in practice the user
+supplies that number. If the supplied Cmax is wrong by a factor, does the class
 change, and by how much does it have to be wrong before it does?
 
 Design. Reuse the committed protocol unchanged (cipa_validation_harness.drug_risk):
@@ -13,7 +13,7 @@ scaled by a factor. Thresholds stay FROZEN at the committed multichannel cuts; n
 is re-fit. Scaling Cmax by k is exactly equivalent to sweeping exposure at k*[1,2,3,4]x.
 
 Outputs cmax_sensitivity_results.csv and cmax_sensitivity_summary.json.
-Run: ~/.venvs/myokit/bin/python cmax_sensitivity.py
+Run: python cmax_sensitivity.py
 """
 import os, sys, csv, json
 import numpy as np

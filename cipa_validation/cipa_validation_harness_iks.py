@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-I4 — does adding IKs (g_Ks) block to the risk-score panel change the CiPA-28 result?
+Limitation I4: does adding IKs (g_Ks) block to the risk-score panel change the CiPA-28 result?
 
 Baseline (committed, cipa_validation_harness.py): panel = hERG (g_Kr), ICaL (g_CaL),
 INa-peak (g_Na). Accuracy 8/12 train, 9/16 blind, 17/28 all.
@@ -14,7 +14,7 @@ Protocol is byte-for-byte the committed one: same CONCS (1-4x free Cmax), same H
 same fractional APD90 risk with collapse ceiling, thresholds fit on the 12 TRAINING drugs and
 frozen, 16 VALIDATION scored blind. Only the block panel differs.
 
-Run: ~/.venvs/myokit/bin/python cipa_validation_harness_iks.py
+Run: python cipa_validation_harness_iks.py
 Outputs: cipa_validation_results_iks.csv, cipa_validation_summary_iks.json
 """
 import os, sys, csv, json

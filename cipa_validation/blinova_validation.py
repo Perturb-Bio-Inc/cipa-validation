@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
-Blinova-2018 validation: the model's repolarization response vs a real, measured
-iPSC-CM dataset. Task (from LIMITATIONS_PROGRAM_2026-09-06, item V).
+Blinova-2018 validation: the model's repolarization response against a measured
+iPSC-CM dataset.
 
-Question: the mechanism ranking (the product) has never been tested against a wet
-recording. The CiPA-28 benchmark measures only a three-class risk label. Blinova et
+Question: the mechanism ranking has never been tested against a wet recording. The CiPA-28 benchmark measures only a three-class risk label. Blinova et
 al. 2018 (Cell Rep 24(13):3582-3592, doi:10.1016/j.celrep.2018.08.079) is the CiPA myocyte validation study: a
 multi-site MEA field-potential-duration (FPD) screen of the 28 CiPA drugs at 1-4x free
 Cmax, with EAD annotations. Does the Kernik-2019 iPSC-CM AP model, run with the SAME
@@ -31,7 +30,7 @@ Metrics (honest, bounded):
   - Collapse/EAD concordance: does a model repolarization collapse (risk>=ABN_RISK)
     co-occur with Blinova EADs, and vice versa.
 
-Run: ~/.venvs/myokit/bin/python blinova_validation.py
+Run: python blinova_validation.py
 Outputs: blinova_validation_results.csv, blinova_validation_summary.json, report to stdout.
 """
 import os, sys, csv, json
@@ -84,7 +83,7 @@ def load_blinova():
     try:
         import openpyxl
     except ImportError:
-        sys.exit("openpyxl required; install into ~/.venvs/myokit")
+        sys.exit("openpyxl required: pip install openpyxl")
     wb = openpyxl.load_workbook(BLINOVA, read_only=True)
     ws = wb["Sheet1"]
     it = ws.iter_rows(values_only=True)

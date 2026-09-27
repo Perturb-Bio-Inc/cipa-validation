@@ -12,7 +12,7 @@ the measurement reports. This script applies the same correction to the model:
 and recomputes every Blinova statistic on the corrected delta. It reads the raw
 APD90 and cycle length emitted by margin_comparison.py, so run that first.
 
-Run: ~/.venvs/myokit/bin/python rate_correction.py
+Run: python rate_correction.py
 Outputs: rate_correction_summary.json
 """
 import os, sys, csv, json

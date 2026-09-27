@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """
-I6 — population-of-models uncertainty for the CiPA-28 risk call.
+Limitation I6: population-of-models uncertainty for the CiPA-28 risk call.
 
 Question: if we represent parameter uncertainty in the Kernik-2019 iPSC-CM model as a small
-population of conductance-scaled myocytes, what does the existing frozen product (the risk score
+population of conductance-scaled myocytes, what does the existing frozen classifier (the risk score
 with its frozen cuts lo=-0.104378, hi=0.349137) report per drug? I.e. propagate a defensible
 spread of cell states through the already-frozen classifier and read out P(Low|Intermed|High).
 
 Design (kept deliberately simple and defensible):
-  - Population = N members. Each member scales ALL 8 conductances by one shared log-normal factor
+  - Population = N members, in two modes. 'correlated': each member scales ALL 8 conductances
+    by one shared log-normal factor
     f = exp(g), g ~ N(0, sigma=0.25). This represents "a somewhat bigger / smaller myocyte" with
     fully correlated current densities, which is the simplest honest reading of model parameter
     uncertainty. It deliberately does NOT model which channel dominates, and it does not tune any
-    parameter to make the benchmark pass.
+    parameter to make the benchmark pass. 'independent': each conductance gets its own
+    log-normal draw with the same sigma.
   - Each member has its OWN drug-free baseline (APD90, MDP). Risk is fractional APD90 prolongation
     relative to that member's own baseline, identical block logic to cipa_validation_harness.py.
     A member whose drug-free baseline itself fails to repolarize is not a usable healthy cell; it
     is redrawn.
   - Frozen cuts (from the deterministic run) are applied to each member's risk. P(class) per drug =
-    fraction of members whose risk lands in each band. The product's threshold is NOT re-fit.
+    fraction of members whose risk lands in each band. The classifier's thresholds are NOT re-fit.
 
-Outputs: population_risk_summary.json, population_risk_results.csv, and a printed per-drug table.
+Run: python population_risk.py [correlated|independent]   (default: both)
+Outputs, per mode: population_risk_summary_<mode>.json, population_risk_results_<mode>.csv,
+and a printed per-drug table.
 """
 import os, sys, json, csv
 import numpy as np

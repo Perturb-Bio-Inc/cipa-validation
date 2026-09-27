@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-I1 - mechanism recovery on the worked-example compounds, plus a curated
+Limitation I1: mechanism recovery on the worked-example compounds, plus a curated
 channel-block ground truth for all 28 CiPA drugs.
 
-Question (LIMITATIONS_PROGRAM item I1): the mechanism ranking is tested only
+Question: the mechanism ranking is tested only
 against the model's own output. How well does the inverse ranking recover the
 channels the forward model actually blocked?
 
@@ -20,7 +20,7 @@ recomputed here from cipa_28drug_reference.csv and compared against the
 Recovery: rank-1 single and rank-1 pair from worked_example_rankings.json,
 mapped from human labels to conductance keys, compared to the ground-truth set.
 
-Run: ~/.venvs/myokit/bin/python i1_mechanism_recovery.py
+Run: python i1_mechanism_recovery.py
 Outputs: i1_mechanism_recovery_results.csv, i1_mechanism_recovery_summary.json
 """
 import os, csv, json

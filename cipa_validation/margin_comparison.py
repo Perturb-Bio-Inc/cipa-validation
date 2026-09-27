@@ -4,7 +4,7 @@ Margin comparison: does the multi-channel block beat an hERG-only margin on the
 Blinova-2018 repolarization endpoint, and on the Lee-2025 anchored-drug direction?
 
 The classification benchmark already answers this for the three-class risk label
-(cipa_validation_summary.json and BENCHMARK_REANALYSIS_2026-09-06.md §2). This script
+(cipa_validation_summary.json). This script
 answers it on the continuous repolarization readout, which is the endpoint the paper
 actually reports against Blinova. If the hERG-only model reproduces measured FPD
 prolongation as well as the multi-channel model, the extra channels add nothing on this
@@ -15,7 +15,7 @@ Channel sets:
   herg_static   g_Kr only, static hERG fit
   herg_dynamic  g_Kr only, dynamic hERG fit
 
-Run: ~/.venvs/myokit/bin/python margin_comparison.py
+Run: python margin_comparison.py
 Outputs: margin_comparison_results.csv, margin_comparison_summary.json
 """
 import os, sys, csv, json

@@ -18,7 +18,7 @@ colour of the cell interior, so it is robust to the printed grid lines.
 The output is a coarse ordinal, not the underlying percentage. It is sufficient for a
 rank correlation, which uses order only, but it cannot recover magnitudes.
 
-Run: ~/.venvs/myokit/bin/python lee_fig3_extract.py
+Run: python lee_fig3_extract.py
 Output: lee_fpd_ordinals.csv
 
 This digest is reproducible from the published PDF. Every cell's colour is a

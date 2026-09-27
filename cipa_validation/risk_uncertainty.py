@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-I2 — uncertainty-aware risk calls: margin-to-threshold confidence analysis.
+Limitation I2: uncertainty-aware risk calls, margin-to-threshold confidence analysis.
 
-Task (LIMITATIONS_PROGRAM_2026-09-06, item I2). The committed CiPA-28 benchmark reports a
+The committed CiPA-28 benchmark reports a
 single three-class call per drug. A point call hides how close it sat to a decision boundary,
 which is where the model's own uncertainty lives.
 
@@ -20,9 +20,9 @@ Design (uses ONLY committed frozen data; no re-fit, no model re-run):
 
 Caveat, printed in the output: margin-to-boundary is a self-consistency confidence measure, not
 a calibrated probability. A true P(class | data) needs a population-of-models or
-input-uncertainty propagation (I6); this is the transparent first step.
+input-uncertainty propagation (population_risk.py, limitation I6); this is the first step.
 
-Run: ~/.venvs/myokit/bin/python risk_uncertainty.py
+Run: python risk_uncertainty.py
 Outputs: risk_uncertainty_summary.json, report to stdout.
 """
 import os, csv, json

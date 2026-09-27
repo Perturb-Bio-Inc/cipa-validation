@@ -1,27 +1,22 @@
 #!/usr/bin/env python3
 """
-Real, published iPSC-CM action-potential model for IGoR-Cardiac TA1 (Sub-model 3).
+Kernik-2019 iPSC-CM action-potential model, run from its published CellML.
 
-This replaces the dimensionless Mitchell-Schaeffer placeholder in cardiac_causal_model.py
-with the KERNIK-CLANCY 2019 induced-pluripotent-stem-cell cardiomyocyte model, the
-field-standard iPSC-CM-specific AP model (Kernik, Morotti, ..., Clancy, J Physiol 2019;
-597(17):4533-4564; PMID 31278749). The model is loaded from its published CellML
-(Physiome Model Repository exposure e/805, kernik_2019.cellml, in this directory) and
-integrated with Myokit's CVODE solver. No hand-porting of equations -- we run the
-maintained, validated primary artifact.
+The model is Kernik et al., J Physiol 2019;597(17):4533-4564 (PMID 31278749), a
+cardiomyocyte model built for induced-pluripotent-stem-cell-derived cells. It is loaded from
+the CellML file published on the Physiome Model Repository (exposure e/805,
+kernik_2019.cellml, in this directory) and integrated with Myokit's CVODE solver. The
+equations are not hand-ported; the code runs the published file.
 
-WHAT THIS GIVES THE PIPELINE
-  - APs in real mV / ms (not dimensionless), spontaneously beating (Kernik has I_funny),
-    matching published iPSC-CM biology.
-  - Biomarkers: APD90, APD50, MDP, peak V, dV/dt_max, cycle length / beat rate.
-  - A conductance-scaling interface scale_conductances({'g_Kr': 0.5, ...}) so the GRN
-    layer can drive gene knockdown -> reduced conductance -> AP change. This is the hook
-    cardiac_causal_model.forward() needs.
+What the module provides:
+  - Action potentials in mV and ms, beating spontaneously (the model includes I_funny).
+  - Biomarkers: APD90, APD50, MDP, peak V, dV/dt_max, cycle length and beat rate.
+  - scale_conductances({'g_Kr': 0.5, ...}), which scales individual ionic currents. The
+    CiPA scripts use it to apply drug block.
 
-VALIDATION (run validate() or see EP_MODEL_UPGRADE.md): the baseline biomarkers this code
-produces match published Kernik-2019 values within stated tolerance, and IKr block prolongs
-APD90 in the correct direction/magnitude. The Mitchell-Schaeffer placeholder could only
-claim directionality; this is quantitatively defensible.
+Validation: validate() checks that the baseline biomarkers match published Kernik-2019
+values within stated tolerance, and that IKr block prolongs APD90 in the expected direction
+and by a plausible amount.
 
 Requires: myokit (with the CVODE/Sundials backend) + numpy. CellML file kernik_2019.cellml
 must sit next to this module.
@@ -35,8 +30,8 @@ CELLML_PATH = os.path.join(_HERE, "kernik_2019.cellml")
 
 # Map of friendly conductance names -> the CellML variable that scales that current.
 # For Kernik-2019, ICaL is a permeability (p_CaL), the others are conductances (g_*).
-# [VERIFIED: read kernik_2019.cellml component vars 2026-06-09 -> these are the constant
-#  maximal-conductance / permeability parameters of each ionic current.]
+# Each entry is the constant maximal-conductance (or permeability) parameter of that current,
+# as named in kernik_2019.cellml.
 CONDUCTANCE_VARS = {
     "g_Na": "ina.g_Na",       # INa  (SCN5A / Nav1.5)
     "g_CaL": "ical.p_CaL",    # ICaL (CACNA1C / Cav1.2) -- permeability, scales like a conductance
@@ -86,7 +81,6 @@ class IPSCModel:
         # and reset() restores that new default -- so a reused IPSCModel would start each
         # condition from the previous condition's settled state. Keep the CellML initial
         # state so scale_conductances() can restore it and make conditions order-independent.
-        # [T-543, simulator_state_carryover_2026-07-20.md]
         self._init_state = list(sim.default_state())
 
     def scale_conductances(self, scales):
@@ -111,7 +105,6 @@ class IPSCModel:
         run_ms defaults to 8,000: `rate_bpm` needs three upstrokes, and at the ~40 bpm the
         model runs at deep g_CaL a 4,000 ms window holds two or three depending on phase,
         so slow-beating conditions were filtered on trace phase rather than physiology.
-        [T-543, simulator_state_carryover_2026-07-20.md §4.1]
         """
         self.sim.reset()
         self.sim.pre(pre_ms)
@@ -196,13 +189,13 @@ def extract_biomarkers(t, v):
 # ----------------------------------------------------------------------------------------
 # Published reference values for the validation gate
 # ----------------------------------------------------------------------------------------
-# [VERIFIED: WebFetch frontiersin.org/.../fphar.2021.604713 Table 2, 2026-06-09 ->
-#  Kernik2019 baseline APD90=414 ms, MDP=-76 mV, spontaneous rate=61 bpm]
-# [VERIFIED: WebFetch PMC6767694 (Kernik 2019 J Physiol) 2026-06-09 -> baseline spontaneous
-#  rate 62 beats/min]
-# [VERIFIED: WebFetch frontiersin.org/.../fphys.2021.675867 2026-06-09 -> Doss et al. 2012
-#  experimental iPSC-CM ranges: APD90 70-789 ms, AP amplitude 58-121 mV, dV/dt_max 5-86 V/s,
-#  cycle length 327-7063 ms]
+# Sources:
+#  - Front Pharmacol 2021, doi:10.3389/fphar.2021.604713, Table 2: Kernik-2019 baseline
+#    APD90 = 414 ms, MDP = -76 mV, spontaneous rate = 61 bpm.
+#  - Kernik et al. 2019 (PMC6767694): baseline spontaneous rate 62 beats/min.
+#  - Front Physiol 2021, doi:10.3389/fphys.2021.675867, citing Doss et al. 2012: measured
+#    iPSC-CM ranges APD90 70-789 ms, AP amplitude 58-121 mV, dV/dt_max 5-86 V/s,
+#    cycle length 327-7063 ms.
 PUBLISHED = {
     "apd90": (414.0, "ms", "Frontiers Pharmacol 2021 Table 2 (Kernik2019 baseline)"),
     "mdp": (-76.0, "mV", "Frontiers Pharmacol 2021 Table 2 (Kernik2019 baseline)"),

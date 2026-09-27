@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
-T-561 — CiPA 28-drug benchmark with a late-sodium current added to the Kernik model.
+CiPA 28-drug benchmark with a late-sodium current added to the Kernik model.
 
-This is the SAME protocol as cipa_validation_harness.py (T-151), except that a fourth
+This is the SAME protocol as cipa_validation_harness.py, except that a fourth
 current, INaL (g_NaL), enters the Hill-block panel and the model is the INaL-extended
 Kernik-2019 from ipsc_cm_ap_model_inal.py (g_NaL = 0.10 mS/uF, ~1% late fraction).
 
 Question: does adding the missing late-sodium current recover the INaL-protective low-risk
 drugs (ranolazine, mexiletine) that the three-current model calls Intermediate?
 
-Design is unchanged from T-151: Hill block at 1-4x free Cmax, worst-case fractional APD90
+Design is unchanged from cipa_validation_harness.py: Hill block at 1-4x free Cmax, worst-case fractional APD90
 prolongation (collapse = ABN_RISK), two ordinal cuts fit on the 12 TRAINING drugs and frozen,
 16 VALIDATION drugs scored blind. hERG baseline is recomputed identically (it is model-free)
 and MUST match the committed cuts to validate the reimplementation.
 
 Run:
-  ~/.venvs/myokit/bin/python cipa_validation_harness_inal.py
+  python cipa_validation_harness_inal.py
 Writes: cipa_validation_results_inal.csv and cipa_validation_summary_inal.json next to this
 file. It does NOT overwrite the committed no-INaL outputs.
 

@@ -2,8 +2,8 @@
 """
 Population through the mechanism ranking.
 
-The product's core claim is the mechanism ranking (ranked conductance-change causes from a
-trace), and I6 only varied conductances for the risk label. This tests whether the rank-1
+The model's central claim is the mechanism ranking (ranked conductance-change causes from a
+trace), and population_risk.py (limitation I6) only varied conductances for the risk label. This tests whether the rank-1
 single and rank-1 pair mechanism survive the model's conductance uncertainty.
 
 DESIGN
@@ -13,8 +13,8 @@ DESIGN
 - Scoring is on DELTAS from each model's own drug-free baseline, so a population member's
   background scaling (a common offset across all hypotheses) does not dominate: the fit asks
   which candidate mechanism best explains the drug-INDUCED change. This is the same question
-  the product answers against a measured trace.
-- Targets are generated on each I6 independent-mode member (same seed 20260906, sigma 0.25,
+  the ranking answers against a measured trace.
+- Targets are generated on each independent-mode population member (same seed 20260906, sigma 0.25,
   N=10, background x Hill block on IKr/ICaL/INa-peak). rank-1 single and rank-1 pair are
   compared to the baseline (delta-scored) rank-1 for each compound at 1x and 4x free Cmax.
 
@@ -110,7 +110,7 @@ def main():
     singles_delta = [precompute_delta(h, base_bm) for h in singles]
     pairs_delta = [precompute_delta(h, base_bm) for h in pairs]
 
-    # I6 independent population, same seed/draws as committed population_risk
+    # independent-mode population, same seed and draws as population_risk.py
     rng = np.random.default_rng(SEED)
     members = []
     tries = 0

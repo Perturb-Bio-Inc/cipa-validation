@@ -16,7 +16,7 @@ Difference from lee_fig3_extract.py:
 
 If any cell disagrees with lee_fpd_ordinals.csv, this script exits non-zero.
 
-Run: ~/.venvs/myokit/bin/python lee_fig3_verify.py
+Run: python lee_fig3_verify.py
 """
 import os, sys, csv, subprocess, tempfile
 from collections import Counter

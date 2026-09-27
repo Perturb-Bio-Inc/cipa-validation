@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-T-151 — CiPA validation harness for the Kernik-2019 iPSC-CM model.
+CiPA validation harness for the Kernik-2019 iPSC-CM model.
 
 Question: does a substrate-specific iPSC-CM action-potential model classify the CiPA
 28-drug TdP-risk categories, and how does it compare to the classic hERG-only baseline?
 
 Design (CiPA discipline):
-  1. Reference set = science/cipa_validation/cipa_28drug_reference.csv (T-150), built from the
+  1. Reference set = cipa_28drug_reference.csv (in this directory), built from the
      FDA/CiPA primary artifact. 12 training + 16 validation drugs, TdP class High/Interm/Low.
   2. Apply multi-channel Hill block at 1-4x free Cmax to the Kernik-2019 iPSC-CM model
      (ta1_causal_prototype/ipsc_cm_ap_model.py). Common panel across all 28 drugs =
@@ -22,8 +22,9 @@ Design (CiPA discipline):
   5. Baseline = hERG-only safety margin (Cmax / hERG_IC50), the pre-CiPA classifier CiPA
      showed to be insufficient. Same train/freeze/score protocol.
 
-Run: ~/.venvs/myokit/bin/python cipa_validation_harness.py
-Outputs: prints a report and writes cipa_validation_results.csv next to this file.
+Run: python cipa_validation_harness.py
+Outputs: prints a report and writes cipa_validation_results.csv and
+cipa_validation_summary.json next to this file.
 """
 import os, sys, csv, json
 import numpy as np

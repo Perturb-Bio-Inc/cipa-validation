@@ -15,7 +15,7 @@ The model is Fridericia-corrected on the model side to match Lee's FPDc:
 The measured ordinals are coarse (four bins per direction), so ties are heavy at the low
 doses. Spearman uses order only, but the tie fraction is reported so the reader can judge.
 
-Run: ~/.venvs/myokit/bin/python lee_comparison.py
+Run: python lee_comparison.py
 Outputs: lee_comparison_results.csv, lee_comparison_summary.json
 """
 import os, csv, json

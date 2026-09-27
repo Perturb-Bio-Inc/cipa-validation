@@ -7,9 +7,12 @@ authors:
     given-names: Daniel
     orcid: "https://orcid.org/0000-0001-6160-6215"
     affiliation: "Perturb Bio, Inc."
-version: 1.2.0
-date-released: "2026-09-17"
-license: MIT
+version: 1.2.1
+date-released: "2026-09-27"
+license:
+  - MIT
+  - CC-BY-4.0
+doi: "10.17605/OSF.IO/JV4DZ"
 repository-code: "https://github.com/Perturb-Bio-Inc/cipa-validation"
 url: "https://github.com/Perturb-Bio-Inc/cipa-validation"
 keywords:
