@@ -1,8 +1,29 @@
-# Data and code: multi-channel iPSC-CM model versus a hERG-only margin
+# Data and code: multi-channel iPSC-CM model versus a hERG-only model
 
 This deposit accompanies the preprint "A multi-channel iPSC-cardiomyocyte repolarization
-model does not beat a hERG-only margin on CiPA risk classification". It holds the analysis
+model does not beat a hERG-only model on CiPA risk classification". It holds the analysis
 code, the derived result files, the drug reference table, and the manuscript source.
+
+## Result
+
+We tested the Kernik-2019 iPSC-CM model, run with a three-current Hill block, against a
+hERG-only model on two endpoints and two measured datasets.
+
+On the three-class CiPA risk label, the hERG-only model wins. On the same 12/16
+fit-and-freeze split it scores 18 of 28 drugs on static hERG input and 19 of 28 on dynamic
+input. The multi-channel model scores 17 of 28, and 16 of 28 when the free exposure is swept.
+
+On the continuous repolarization readout, the multi-channel model does better. Against
+Blinova et al. (2018), with a Fridericia correction on both sides, its Spearman rank
+correlation is 0.70 over 112 drug-dose points, against 0.62 for hERG-only. Its direction is
+right on 82 of 92 measurable points, against 72 of 92 for hERG-only and for a rule that
+always predicts prolongation. Against Lee et al. (2025) it recovers the measured FPDc rank at
+0.67 over 75 drug-dose cells, and that figure depends on dose: 0.55 at 1x Cmax, 0.84 at 10x.
+
+So the added channels improve rank and direction, and they do not improve the risk label.
+The preprint also reports four negative or null results: the population confidence signal
+is overconfident, adding I_Ks has no effect, adding I_NaL lowers accuracy, and the model's
+own mechanism recovery fails on most single-current and current-pair tests.
 
 ## Contents
 
