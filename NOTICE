@@ -6,7 +6,8 @@ Licensing and third-party material
 
 2. Manuscript and derived results. The manuscript source and PDF under
    preprint/, and the derived result files (*.csv, *.json) under
-   cipa_validation/, are released under the Creative Commons Attribution 4.0
+   cipa_validation/ and ta1_causal_prototype/, except cipa_28drug_reference.csv
+   (see item 5), are released under the Creative Commons Attribution 4.0
    International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
    The license text is in LICENSE-CC-BY-4.0.
 
@@ -16,9 +17,12 @@ Licensing and third-party material
    the terms of the original distribution apply.
 
 4. Measured data are not redistributed. The Blinova et al. (2018) Excel data and
-   the Lee et al. (2025) supplement are third-party files and are not included.
+   the Lee et al. (2025) article PDF are third-party files and are not included.
    See cipa_validation/source_data/README.md for where to obtain them and for
    the citations.
 
-5. IC50 inputs. The static hERG fit is Li 2017, distributed with the CiPA
-   reference set (FDA/CiPA, GPL-3.0). It is not redistributed here.
+5. IC50 inputs. cipa_validation/cipa_28drug_reference.csv contains IC50 and Hill
+   values taken from the FDA/CiPA reference set (https://github.com/FDA/CiPA,
+   GPL-3.0), including the Li 2017 static hERG fit (Li2017_IC50.csv). The values
+   are included so the analysis runs. The CC BY 4.0 grant in item 2 does not
+   cover them; the upstream terms apply.

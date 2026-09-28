@@ -63,7 +63,7 @@
     }
   },
   "unmapped_remodelling": {
-    "INaL +165%": "Kernik-2019 has no distinct late-sodium current (T-167 caveat 3)",
+    "INaL +165%": "Kernik-2019 has no distinct late-sodium current (vc_additivity_probe.py caveat 3)",
     "INab +165%": "no background-Na conductance parameter exposed in the CellML",
     "KTRPN -50%": "no troponin / myofilament Ca buffer with a settable affinity",
     "cell volume +90%": "Kernik currents are already capacitance-normalised (mS/uF)",

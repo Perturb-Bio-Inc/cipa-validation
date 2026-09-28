@@ -7,7 +7,7 @@ authors:
     given-names: Daniel
     orcid: "https://orcid.org/0000-0001-6160-6215"
     affiliation: "Perturb Bio, Inc."
-version: 1.2.1
+version: 1.2.2
 date-released: "2026-09-27"
 license:
   - MIT

@@ -59,18 +59,26 @@ Physiome Model Repository (exposure e/805) with the Kernik et al. (2019) publica
 
 ## Environment
 
-Python 3 with `numpy`, `scipy`, `openpyxl`, `matplotlib`, and `myokit` built with the
-CVODE (SUNDIALS) backend.
+Python 3 with `numpy`, `scipy`, `openpyxl`, `matplotlib`, `Pillow`, and `myokit` built
+with the CVODE (SUNDIALS) backend. The Lee digitization scripts also call `pdftoppm`, from
+poppler.
 
 ## Reproduce
 
-Run from `cipa_validation/`, in this order. Later scripts read files the earlier ones write.
-Every output is already committed, so any single script also runs on its own.
+Run from `cipa_validation/`, in this order, except where a line says otherwise. Later
+scripts read files the earlier ones write. Every output is already committed, so any single
+script also runs on its own.
 
 ```
 python cipa_validation_harness.py       # three-class CiPA benchmark (the headline result)
 python cipa_validation_harness_iks.py   # I4: add IKs to the block panel
 python cipa_validation_harness_inal.py  # add a late-sodium current to the model
+python variant_susceptibility.py        # drug margins in healthy and long-QT backgrounds
+python vc_additivity_probe.py           # variant x drug additivity probe
+python vc_myh7_w3_stress_test.py        # MYH7 conductance projection, imports the probe above
+(cd ../ta1_causal_prototype && python worked_example_reads.py doses \
+   && for k in 0 1 2 3 4 5 6 7; do python worked_example_reads.py grid $k 8; done \
+   && python worked_example_reads.py rank)   # mechanism grid and rankings
 python risk_uncertainty.py              # I2: distance of each call from a class boundary
 python population_risk.py               # I6: population of models, both modes
 python i2_calibration.py                # I2: is the population confidence calibrated?
@@ -96,6 +104,8 @@ scripts need the third-party files listed above.
 - `cipa_validation/margin_comparison_summary.json` rank and direction, three channel sets.
 - `cipa_validation/rate_correction_summary.json` the primary corrected Blinova numbers.
 - `cipa_validation/direction_agreement_summary.json` direction agreement and the base rate.
+  No script in this repository writes this file. The same counts appear in
+  `rate_correction_summary.json`.
 - `cipa_validation/cipa_validation_summary.json` the three-class benchmark and the frozen cuts.
 - `cipa_validation/margin_comparison_results.csv` per-point APD90, cycle length, and state.
 
@@ -107,6 +117,7 @@ This repository carries two licenses. `NOTICE` states which file falls under whi
 |---|---|---|
 | Analysis and figure scripts (`*.py`) | MIT | `LICENSE` |
 | Manuscript source and PDF (`preprint/`), derived result files (`*.csv`, `*.json`) | CC BY 4.0 | `LICENSE-CC-BY-4.0` |
+| IC50 and Hill values in `cipa_validation/cipa_28drug_reference.csv` | upstream, not relicensed | FDA/CiPA reference set, GPL-3.0 |
 | `ta1_causal_prototype/kernik_2019.cellml` | upstream, not relicensed | Physiome Model Repository e/805 |
 
 Third-party inputs are not redistributed. See `cipa_validation/source_data/README.md`.
