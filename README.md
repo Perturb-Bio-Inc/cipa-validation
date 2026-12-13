@@ -71,9 +71,13 @@ and `population_risk.py`, which is I6). Each number marks one known weakness of 
 that we tested before writing the preprint. The numbers appear in docstrings and in some
 committed output files, so they are kept.
 
-## Third-party data are not redistributed
+## Third-party data
 
-Two inputs are third-party and must be obtained from their sources.
+The FDA/CiPA inputs in `v2_steady_state/primary_fda_cipa/` and
+`cipa_validation/cipa_28drug_reference.csv` are redistributed unmodified under GPL-3.0
+(`LICENSE-GPL-3.0`). See `NOTICE` item 5.
+
+Two other inputs are not redistributed and must be obtained from their sources.
 
 1. Blinova et al. (2018) released per-well Excel data. Save it as
    `cipa_validation/source_data/Blinova_etal_2018_data.xlsx` before running
@@ -140,13 +144,13 @@ scripts need the third-party files listed above.
 
 ## License
 
-This repository carries two licenses. `NOTICE` states which file falls under which.
+This repository carries three licenses. `NOTICE` states which file falls under which.
 
 | Scope | License | File |
 |---|---|---|
 | Analysis and figure scripts (`*.py`) | MIT | `LICENSE` |
 | Manuscript source and PDF (`preprint/`), derived result files (`*.csv`, `*.json`) | CC BY 4.0 | `LICENSE-CC-BY-4.0` |
-| IC50 and Hill values in `cipa_validation/cipa_28drug_reference.csv` | upstream, not relicensed | FDA/CiPA reference set, GPL-3.0 |
+| FDA/CiPA inputs: `cipa_validation/cipa_28drug_reference.csv`, `v2_steady_state/primary_fda_cipa/` | upstream GPL-3.0, not relicensed | `LICENSE-GPL-3.0` |
 | `ta1_causal_prototype/kernik_2019.cellml` | upstream, not relicensed | Physiome Model Repository e/805 |
 
-Third-party inputs are not redistributed. See `cipa_validation/source_data/README.md`.
+The Blinova and Lee inputs are not redistributed. See `cipa_validation/source_data/README.md`.

@@ -21,10 +21,11 @@ Licensing and third-party material
    See cipa_validation/source_data/README.md for where to obtain them and for
    the citations.
 
-5. IC50 inputs and CellML/MMT models. cipa_validation/cipa_28drug_reference.csv
-   and v2_steady_state/primary_fda_cipa/ contain IC50 and Hill values from the
-   FDA/CiPA reference repository (https://github.com/FDA/CiPA, commit a0924b5,
-   GPL-3.0). v2_steady_state/paci_2013_ventricular.cellml traces to Chaste/cellml
+5. FDA/CiPA inputs and CellML/MMT models. cipa_validation/cipa_28drug_reference.csv
+   holds IC50 and Hill values, and v2_steady_state/primary_fda_cipa/ holds IC50 and
+   Hill tables plus the raw hERG block time courses in herg_data/. Both come from
+   the FDA/CiPA repository (https://github.com/FDA/CiPA, commit a0924b5) and are
+   redistributed unmodified under GPL-3.0. The license text is in LICENSE-GPL-3.0. v2_steady_state/paci_2013_ventricular.cellml traces to Chaste/cellml
    (commit 8c9c042e33bb) and v2_steady_state/paci_2020.mmt traces to myokit/models
    (commit e6d2105e87c5). All upstream terms apply; the CC BY 4.0 grant in item 2
    does not cover these upstream files.
