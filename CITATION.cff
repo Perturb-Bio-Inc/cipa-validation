@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite them as below."
-title: "A multi-channel iPSC-cardiomyocyte repolarization model does not beat a hERG-only model on CiPA risk classification"
+title: "Multi-channel iPSC-cardiomyocyte action-potential models do not outperform simple algebraic block scores on the 28-drug CiPA panel: a steady-state, model-structure, and assay-uncertainty audit"
 type: software
 authors:
   - family-names: Reda
     given-names: Daniel
     orcid: "https://orcid.org/0000-0001-6160-6215"
     affiliation: "Perturb Bio, Inc."
-version: 1.2.2
-date-released: "2026-09-27"
+version: 2.0.0
+date-released: "2026-12-13"
 license:
   - MIT
   - CC-BY-4.0

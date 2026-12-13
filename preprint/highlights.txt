@@ -1,7 +1,5 @@
-Highlights
-
-- A multi-channel iPSC-CM model is compared with a hERG-only model.
-- The hERG-only model scores higher on the three-class CiPA risk label.
-- The multi-channel model ranks the continuous repolarization response better.
-- Direction agreement is 89% against 78% for hERG-only and a prolong-always rule.
-- Four negative results are reported: confidence, IKs, INaL, and mechanism recovery.
+- Short 10 s pre-pacing causes >5 ms APD90c drift in 22/23 drugs; 600 s converges.
+- Bnet (c-index 0.95) matches Kernik-2019 (0.92), Paci-2013 (0.92), Paci-2020 (0.94).
+- Fixed pacing rescues Paci-2020 qNet (0.19 to 0.93); Kernik stays 0.71-0.73.
+- Multi-channel ICaL block recovers CCB shortening (3/4 Kernik; 4/4 Paci-2013).
+- Fivefold IC50 noise, exposure sweeps, and population audits reveal failure modes.

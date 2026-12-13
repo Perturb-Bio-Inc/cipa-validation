@@ -1,0 +1,90 @@
+{
+  "base_apd90_ms": 428.1,
+  "base_qnet": 0.10186,
+  "tables": {
+    "WO": {
+      "apd90": {
+        "c_blind16": 0.9036,
+        "ci_blind16": [
+          0.7615,
+          1.0
+        ],
+        "c_all28": 0.8166,
+        "ci_all28": [
+          0.6646,
+          0.9363
+        ],
+        "p_vs_bnet4_blind16": 0.5202,
+        "p_vs_bnet4_all28": 0.4362,
+        "acc_blind16": 9,
+        "acc_all28": 17,
+        "verapamil_pred": "Intermediate",
+        "verapamil_score": 0.3459,
+        "ranolazine_pred": "Intermediate",
+        "ranolazine_score": 0.3419
+      },
+      "qnet": {
+        "c_blind16": 0.7108,
+        "ci_blind16": [
+          0.4348,
+          0.9277
+        ],
+        "c_all28": 0.7973,
+        "ci_all28": [
+          0.6192,
+          0.9402
+        ],
+        "p_vs_bnet4_blind16": 0.0072,
+        "p_vs_bnet4_all28": 0.3454,
+        "acc_blind16": 9,
+        "acc_all28": 19,
+        "verapamil_pred": "Low",
+        "verapamil_score": -0.1097,
+        "ranolazine_pred": "High",
+        "ranolazine_score": -0.1005
+      }
+    },
+    "MAN": {
+      "apd90": {
+        "c_blind16": 0.8675,
+        "ci_blind16": [
+          0.6667,
+          1.0
+        ],
+        "c_all28": 0.7992,
+        "ci_all28": [
+          0.6314,
+          0.9352
+        ],
+        "p_vs_bnet4_blind16": 0.9392,
+        "p_vs_bnet4_all28": 0.5518,
+        "acc_blind16": 9,
+        "acc_all28": 16,
+        "verapamil_pred": "High",
+        "verapamil_score": 0.1552,
+        "ranolazine_pred": "High",
+        "ranolazine_score": 2.0
+      },
+      "qnet": {
+        "c_blind16": 0.6867,
+        "ci_blind16": [
+          0.4058,
+          0.9067
+        ],
+        "c_all28": 0.7297,
+        "ci_all28": [
+          0.5317,
+          0.8962
+        ],
+        "p_vs_bnet4_blind16": 0.0304,
+        "p_vs_bnet4_all28": 0.1738,
+        "acc_blind16": 8,
+        "acc_all28": 17,
+        "verapamil_pred": "Low",
+        "verapamil_score": -0.1103,
+        "ranolazine_pred": "High",
+        "ranolazine_score": 1.0
+      }
+    }
+  }
+}

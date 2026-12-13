@@ -1,0 +1,1105 @@
+{
+  "total_targets": 56,
+  "n_collapse": 7,
+  "n_no_signal": 3,
+  "n_beating_with_signal": 46,
+  "single_exact_all": "24/46",
+  "single_exact_1ch": "24/27",
+  "single_exact_2ch": "0/19",
+  "pair_exact_all": "14/46",
+  "pair_exact_2ch": "14/19",
+  "pair_contains_true": "41/46",
+  "pair_nuisance_iks": "20/46",
+  "detail": [
+    {
+      "drug": "bepridil",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.0072,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.01672,
+      "pair_tag": "MISS",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "bepridil",
+      "mult": 4,
+      "state": "collapse",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": null,
+      "single_tag": "COLLAPSE",
+      "rank1_pair": null,
+      "pair_tag": "COLLAPSE",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "dofetilide",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.01224,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00744,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "dofetilide",
+      "mult": 4,
+      "state": "collapse",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": null,
+      "single_tag": "COLLAPSE",
+      "rank1_pair": null,
+      "pair_tag": "COLLAPSE",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "quinidine",
+      "mult": 1,
+      "state": "collapse",
+      "true": [
+        "g_CaL",
+        "g_Kr",
+        "g_Na"
+      ],
+      "rank1_single": null,
+      "single_tag": "COLLAPSE",
+      "rank1_pair": null,
+      "pair_tag": "COLLAPSE",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "quinidine",
+      "mult": 4,
+      "state": "collapse",
+      "true": [
+        "g_CaL",
+        "g_Kr",
+        "g_Na"
+      ],
+      "rank1_single": null,
+      "single_tag": "COLLAPSE",
+      "rank1_pair": null,
+      "pair_tag": "COLLAPSE",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "sotalol",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00862,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00241,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "sotalol",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00903,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.01192,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "chlorpromazine",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Ks"
+      ],
+      "single_err": 0.00557,
+      "single_tag": "MISS",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00153,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "chlorpromazine",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.01186,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00465,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "cisapride",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00513,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.00676,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "cisapride",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.01131,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.01014,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "ondansetron",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00236,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00557,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "ondansetron",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.0049,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00654,
+      "pair_tag": "MISS",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "terfenadine",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.0146,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.00928,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "terfenadine",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.03031,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.02367,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "diltiazem",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL"
+      ],
+      "rank1_single": [
+        "g_CaL"
+      ],
+      "single_err": 0.00658,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Ks"
+      ],
+      "pair_err": 0.00521,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "diltiazem",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL"
+      ],
+      "rank1_single": [
+        "g_CaL"
+      ],
+      "single_err": 0.01536,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.01369,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "mexiletine",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.01125,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.0076,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "mexiletine",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.03948,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.02506,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "ranolazine",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00987,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00691,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "ranolazine",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.0286,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Na"
+      ],
+      "pair_err": 0.0094,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "verapamil",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.03371,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.0182,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "verapamil",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.09998,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.02413,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "azimilide",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00589,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.00629,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "azimilide",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.02758,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.02255,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "disopyramide",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.01889,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.01067,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "disopyramide",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.02026,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.02969,
+      "pair_tag": "MISS",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "ibutilide",
+      "mult": 1,
+      "state": "collapse",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": null,
+      "single_tag": "COLLAPSE",
+      "rank1_pair": null,
+      "pair_tag": "COLLAPSE",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "ibutilide",
+      "mult": 4,
+      "state": "collapse",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": null,
+      "single_tag": "COLLAPSE",
+      "rank1_pair": null,
+      "pair_tag": "COLLAPSE",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "vandetanib",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.01984,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.00861,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "vandetanib",
+      "mult": 4,
+      "state": "collapse",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": null,
+      "single_tag": "COLLAPSE",
+      "rank1_pair": null,
+      "pair_tag": "COLLAPSE",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "astemizole",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Ks"
+      ],
+      "single_err": 0.01158,
+      "single_tag": "MISS",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00136,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "astemizole",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00904,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00273,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "clarithromycin",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00815,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.00232,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "clarithromycin",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.02006,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.00781,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "clozapine",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Ks"
+      ],
+      "single_err": 0.00559,
+      "single_tag": "MISS",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00451,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "clozapine",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Ks"
+      ],
+      "single_err": 0.01484,
+      "single_tag": "MISS",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00842,
+      "pair_tag": "MISS",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "domperidone",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.04793,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.03773,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "domperidone",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.07861,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.04483,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "droperidol",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.01389,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00885,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "droperidol",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.01718,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.01091,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "pimozide",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.02204,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.0142,
+      "pair_tag": "MISS",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "pimozide",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.02207,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.0123,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "risperidone",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00764,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.00428,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "risperidone",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00507,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00724,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "loratadine",
+      "mult": 1,
+      "state": "beat",
+      "true": [],
+      "rank1_single": [
+        "g_Ks"
+      ],
+      "single_err": 0.0056,
+      "single_tag": "NO_SIGNAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Ks"
+      ],
+      "pair_err": 0.00347,
+      "pair_tag": "NO_SIGNAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "loratadine",
+      "mult": 4,
+      "state": "beat",
+      "true": [],
+      "rank1_single": [
+        "g_Ks"
+      ],
+      "single_err": 0.00814,
+      "single_tag": "NO_SIGNAL",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Ks"
+      ],
+      "pair_err": 0.00209,
+      "pair_tag": "NO_SIGNAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "metoprolol",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_Kr",
+        "g_Na"
+      ],
+      "rank1_single": [
+        "g_Na"
+      ],
+      "single_err": 0.03696,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Na"
+      ],
+      "pair_err": 0.00705,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "metoprolol",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_Kr",
+        "g_Na"
+      ],
+      "rank1_single": [
+        "g_Na"
+      ],
+      "single_err": 0.07359,
+      "single_tag": "PARTIAL",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Na"
+      ],
+      "pair_err": 0.01176,
+      "pair_tag": "EXACT",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "nifedipine",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL"
+      ],
+      "rank1_single": [
+        "g_CaL"
+      ],
+      "single_err": 0.00704,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_to"
+      ],
+      "pair_err": 0.00414,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "nifedipine",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL"
+      ],
+      "rank1_single": [
+        "g_CaL"
+      ],
+      "single_err": 0.00842,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_to"
+      ],
+      "pair_err": 0.00419,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "nitrendipine",
+      "mult": 1,
+      "state": "beat",
+      "true": [
+        "g_CaL"
+      ],
+      "rank1_single": [
+        "g_CaL"
+      ],
+      "single_err": 0.00424,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_to"
+      ],
+      "pair_err": 0.00818,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    },
+    {
+      "drug": "nitrendipine",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_CaL"
+      ],
+      "rank1_single": [
+        "g_CaL"
+      ],
+      "single_err": 0.01013,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Ks"
+      ],
+      "pair_err": 0.01104,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "tamoxifen",
+      "mult": 1,
+      "state": "beat",
+      "true": [],
+      "rank1_single": [
+        "g_Ks"
+      ],
+      "single_err": 0.00366,
+      "single_tag": "NO_SIGNAL",
+      "rank1_pair": [
+        "g_Kr",
+        "g_Ks"
+      ],
+      "pair_err": 0.00522,
+      "pair_tag": "NO_SIGNAL",
+      "nuisance_iks": true
+    },
+    {
+      "drug": "tamoxifen",
+      "mult": 4,
+      "state": "beat",
+      "true": [
+        "g_Kr"
+      ],
+      "rank1_single": [
+        "g_Kr"
+      ],
+      "single_err": 0.00913,
+      "single_tag": "EXACT",
+      "rank1_pair": [
+        "g_CaL",
+        "g_Kr"
+      ],
+      "pair_err": 0.00594,
+      "pair_tag": "PARTIAL",
+      "nuisance_iks": false
+    }
+  ]
+}

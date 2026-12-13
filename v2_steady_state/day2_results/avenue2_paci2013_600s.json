@@ -1,0 +1,125 @@
+{
+  "model": "Paci et al. 2013 ventricular hiPSC-CM (Chaste CellML 8c9c042e33bb)",
+  "baseline": {
+    "apd90_ms": 471.79,
+    "cl_ms": 1605.75,
+    "apd90c_ms": 402.89,
+    "mdp_mV": -76.69
+  },
+  "n_solver_errors": 0,
+  "tables": {
+    "wo": {
+      "mc": {
+        "c_all28": 0.8687,
+        "ci_all28": [
+          0.7276,
+          0.9735
+        ],
+        "c_blind16": 0.9157,
+        "ci_blind16": [
+          0.75,
+          1.0
+        ],
+        "p_vs_bnet4_all28": 0.8164,
+        "acc_all28": 20,
+        "acc_blind16": 11,
+        "verapamil_pred": "Low",
+        "verapamil_score": -0.014,
+        "ranolazine_pred": "High",
+        "diltiazem_pred": "Low",
+        "n_collapse": 0,
+        "collapsed_drugs": [],
+        "p_vs_bnet4_blind16": 0.8084
+      },
+      "gkr": {
+        "c_all28": 0.8224,
+        "ci_all28": [
+          0.6598,
+          0.9451
+        ],
+        "c_blind16": 0.9277,
+        "ci_blind16": [
+          0.8025,
+          1.0
+        ],
+        "p_vs_bnet4_all28": 0.4886,
+        "acc_all28": 18,
+        "acc_blind16": 10,
+        "verapamil_pred": "High",
+        "verapamil_score": 0.5946,
+        "ranolazine_pred": "High",
+        "diltiazem_pred": "Low",
+        "n_collapse": 0,
+        "collapsed_drugs": [],
+        "p_vs_bnet4_blind16": 0.7988
+      }
+    },
+    "man": {
+      "mc": {
+        "c_all28": 0.8147,
+        "ci_all28": [
+          0.6508,
+          0.9453
+        ],
+        "c_blind16": 0.7831,
+        "ci_blind16": [
+          0.5394,
+          0.96
+        ],
+        "p_vs_bnet4_all28": 0.6322,
+        "acc_all28": 17,
+        "acc_blind16": 8,
+        "verapamil_pred": "Low",
+        "verapamil_score": -0.0995,
+        "ranolazine_pred": "High",
+        "diltiazem_pred": "Low",
+        "n_collapse": 0,
+        "collapsed_drugs": [],
+        "p_vs_bnet4_blind16": 0.705
+      },
+      "gkr": {
+        "c_all28": 0.7954,
+        "ci_all28": [
+          0.6265,
+          0.9306
+        ],
+        "c_blind16": 0.8795,
+        "ci_blind16": [
+          0.6914,
+          1.0
+        ],
+        "p_vs_bnet4_all28": 0.5268,
+        "acc_all28": 18,
+        "acc_blind16": 11,
+        "verapamil_pred": "High",
+        "verapamil_score": 0.3633,
+        "ranolazine_pred": "High",
+        "diltiazem_pred": "Low",
+        "n_collapse": 0,
+        "collapsed_drugs": [],
+        "p_vs_bnet4_blind16": 0.8324
+      }
+    }
+  },
+  "blinova_wo": {
+    "mc": {
+      "drug_mean_rho": 0.5616,
+      "drug_mean_p": 0.0018739281606890597,
+      "shortening_recovered": "4/5",
+      "short_drugs": [
+        "diltiazem",
+        "nifedipine",
+        "nitrendipine",
+        "verapamil"
+      ],
+      "verapamil_top_state": "beat"
+    },
+    "gkr": {
+      "drug_mean_rho": 0.6021,
+      "drug_mean_p": 0.0006994318326141898,
+      "shortening_recovered": "0/5",
+      "short_drugs": [],
+      "verapamil_top_state": "beat"
+    }
+  }
+}

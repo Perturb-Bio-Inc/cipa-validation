@@ -1,0 +1,198 @@
+{
+  "qnet_ikr_sweep_1p25Hz": [
+    {
+      "block_pct": 0,
+      "vmin_mV": -74.8,
+      "vmax_mV": 33.5,
+      "qnet_C_per_F": 0.0834,
+      "parts": {
+        "i_Kr": 0.157,
+        "i_Ks": 0.0169,
+        "i_K1": 0.065,
+        "i_to": 0.1017,
+        "i_CaL": -0.2572
+      }
+    },
+    {
+      "block_pct": 20,
+      "vmin_mV": -74.7,
+      "vmax_mV": 34.4,
+      "qnet_C_per_F": 0.0819,
+      "parts": {
+        "i_Kr": 0.142,
+        "i_Ks": 0.0204,
+        "i_K1": 0.0628,
+        "i_to": 0.1009,
+        "i_CaL": -0.2442
+      }
+    },
+    {
+      "block_pct": 40,
+      "vmin_mV": -74.4,
+      "vmax_mV": 35.2,
+      "qnet_C_per_F": 0.082,
+      "parts": {
+        "i_Kr": 0.127,
+        "i_Ks": 0.0255,
+        "i_K1": 0.0597,
+        "i_to": 0.0991,
+        "i_CaL": -0.2292
+      }
+    },
+    {
+      "block_pct": 50,
+      "vmin_mV": -73.5,
+      "vmax_mV": 35.0,
+      "qnet_C_per_F": 0.0904,
+      "parts": {
+        "i_Kr": 0.1263,
+        "i_Ks": 0.0294,
+        "i_K1": 0.0612,
+        "i_to": 0.0965,
+        "i_CaL": -0.223
+      }
+    },
+    {
+      "block_pct": 60,
+      "vmin_mV": -41.4,
+      "vmax_mV": 6.4,
+      "qnet_C_per_F": 0.062,
+      "parts": {
+        "i_Kr": 0.152,
+        "i_Ks": 0.1068,
+        "i_K1": 0.0276,
+        "i_to": 0.0256,
+        "i_CaL": -0.25
+      }
+    },
+    {
+      "block_pct": 75,
+      "vmin_mV": -31.9,
+      "vmax_mV": -0.2,
+      "qnet_C_per_F": 0.0592,
+      "parts": {
+        "i_Kr": 0.0978,
+        "i_Ks": 0.1161,
+        "i_K1": 0.0264,
+        "i_to": 0.0167,
+        "i_CaL": -0.1978
+      }
+    },
+    {
+      "block_pct": 85,
+      "vmin_mV": -27.0,
+      "vmax_mV": 6.1,
+      "qnet_C_per_F": 0.0629,
+      "parts": {
+        "i_Kr": 0.0586,
+        "i_Ks": 0.1231,
+        "i_K1": 0.0244,
+        "i_to": 0.0143,
+        "i_CaL": -0.1575
+      }
+    },
+    {
+      "block_pct": 92,
+      "vmin_mV": -24.2,
+      "vmax_mV": 5.9,
+      "qnet_C_per_F": 0.0663,
+      "parts": {
+        "i_Kr": 0.0317,
+        "i_Ks": 0.1306,
+        "i_K1": 0.0229,
+        "i_to": 0.0136,
+        "i_CaL": -0.1326
+      }
+    }
+  ],
+  "paci2020_qnet_ikr_sweep": [
+    {
+      "block_pct": 0,
+      "apd90_ms": 403.7,
+      "cl_ms": 1711.4,
+      "qnet_C_per_F": 0.616,
+      "parts": {
+        "IKr": 0.1636,
+        "IKs": 0.0036,
+        "IK1": 0.7089,
+        "Ito": 0.0109,
+        "ICaL": -0.2578,
+        "INaL": -0.0132
+      }
+    },
+    {
+      "block_pct": 50,
+      "apd90_ms": 571.9,
+      "cl_ms": 1883.9,
+      "qnet_C_per_F": 0.6357,
+      "parts": {
+        "IKr": 0.115,
+        "IKs": 0.0098,
+        "IK1": 0.7569,
+        "Ito": 0.0125,
+        "ICaL": -0.2464,
+        "INaL": -0.0121
+      }
+    },
+    {
+      "block_pct": 75,
+      "apd90_ms": 723.7,
+      "cl_ms": 2070.9,
+      "qnet_C_per_F": 0.6748,
+      "parts": {
+        "IKr": 0.0709,
+        "IKs": 0.0188,
+        "IK1": 0.81,
+        "Ito": 0.0139,
+        "ICaL": -0.2284,
+        "INaL": -0.0104
+      }
+    }
+  ],
+  "paced_ccb_blinova": {
+    "verapamil": {
+      "per_dose_ms": [
+        0.45,
+        4.85,
+        39.1,
+        799.9
+      ],
+      "mean_ms": 211.07,
+      "neg_lt0": false,
+      "neg_lt_minus5": false
+    },
+    "diltiazem": {
+      "per_dose_ms": [
+        -9.55,
+        -28.75,
+        -31.1,
+        799.9
+      ],
+      "mean_ms": 182.62,
+      "neg_lt0": false,
+      "neg_lt_minus5": false
+    },
+    "nifedipine": {
+      "per_dose_ms": [
+        -10.5,
+        -30.45,
+        -44.5,
+        799.9
+      ],
+      "mean_ms": 178.61,
+      "neg_lt0": false,
+      "neg_lt_minus5": false
+    },
+    "nitrendipine": {
+      "per_dose_ms": [
+        -22.0,
+        -29.95,
+        -36.4,
+        -39.55
+      ],
+      "mean_ms": -31.97,
+      "neg_lt0": true,
+      "neg_lt_minus5": true
+    }
+  }
+}

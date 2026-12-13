@@ -1,0 +1,66 @@
+{
+  "WO": {
+    "Bnet_4ch": {
+      "c_all28": 0.9344,
+      "p_vs_bnet4_all28": null,
+      "p_vs_bnet4_blind16": null,
+      "verapamil_call": "Low"
+    },
+    "Bnet_3ch": {
+      "c_all28": 0.9035,
+      "p_vs_bnet4_all28": 0.7326,
+      "p_vs_bnet4_blind16": 1.0,
+      "verapamil_call": "Low"
+    },
+    "Kernik_MC": {
+      "c_all28": 0.8417,
+      "p_vs_bnet4_all28": 0.1992,
+      "p_vs_bnet4_blind16": 0.8274,
+      "verapamil_call": "Intermediate"
+    },
+    "Kernik_gKr": {
+      "c_all28": 0.8127,
+      "p_vs_bnet4_all28": 0.1136,
+      "p_vs_bnet4_blind16": 0.7882,
+      "verapamil_call": "High"
+    },
+    "Plain_Margin": {
+      "c_all28": 0.7992,
+      "p_vs_bnet4_all28": 0.091,
+      "p_vs_bnet4_blind16": 0.679,
+      "verapamil_call": "High"
+    }
+  },
+  "MAN": {
+    "Bnet_4ch": {
+      "c_all28": 0.9073,
+      "p_vs_bnet4_all28": null,
+      "p_vs_bnet4_blind16": null,
+      "verapamil_call": "Low"
+    },
+    "Bnet_3ch": {
+      "c_all28": 0.8494,
+      "p_vs_bnet4_all28": 0.2096,
+      "p_vs_bnet4_blind16": 1.0,
+      "verapamil_call": "Low"
+    },
+    "Kernik_MC": {
+      "c_all28": 0.8108,
+      "p_vs_bnet4_all28": 0.1412,
+      "p_vs_bnet4_blind16": 1.0,
+      "verapamil_call": "Low"
+    },
+    "Kernik_gKr": {
+      "c_all28": 0.7954,
+      "p_vs_bnet4_all28": 0.1208,
+      "p_vs_bnet4_blind16": 0.9424,
+      "verapamil_call": "High"
+    },
+    "Plain_Margin": {
+      "c_all28": 0.7722,
+      "p_vs_bnet4_all28": 0.0874,
+      "p_vs_bnet4_blind16": 1.0,
+      "verapamil_call": "Intermediate"
+    }
+  }
+}

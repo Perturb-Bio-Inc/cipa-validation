@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{All-28 score-tertile bounds and diagnostic likelihood ratios ($\mathrm{LR}_{\mathrm{High}}$ and $\mathrm{LR}_{\mathrm{Low}}$, Deeks and Altman, 2004) at 600\,s steady state.} All 28 drugs are partitioned into Low ($n=10$), Mid ($n=9$), and High ($n=9$) score tertiles using the reported tertile boundaries $(q_1, q_2)$ on each model's native continuous score scale so readers can combine model outputs with their own priors and decision thresholds.}
+\label{tab:s4_lrs}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+hERG & Model & All-28 Tertile Bounds $(q_1, q_2)$ & Low/Mid/High Counts [L,I,H] & All-28 $\mathrm{LR}_{\mathrm{High}}$ (L / M / H) & All-28 $\mathrm{LR}_{\mathrm{Low}}$ (L / M / H) \\
+\midrule
+WO & $B_{\mathrm{net}}$ (4-ch) & (+0.051, +0.274) & [8,1,1]/[1,6,2]/[0,4,5] & 0.28 / 0.71 / 3.12 & 8.44 / 0.26 / 0.00 \\
+WO & $B_{\mathrm{net}}$ (3-ch) & (+0.073, +0.294) & [8,2,0]/[0,6,3]/[1,3,5] & 0.00 / 1.25 / 3.12 & 8.44 / 0.00 / 0.26 \\
+WO & Kernik-MC & (+0.145, +0.311) & [6,4,0]/[2,4,3]/[1,3,5] & 0.00 / 1.25 / 3.12 & 3.17 / 0.60 / 0.26 \\
+WO & Kernik-$g_{\mathrm{Kr}}$ & (+0.146, +0.345) & [6,4,0]/[1,5,3]/[2,2,5] & 0.00 / 1.25 / 3.12 & 3.17 / 0.26 / 0.60 \\
+WO & Plain Margin & (-1.210, -0.637) & [6,4,0]/[1,5,3]/[2,2,5] & 0.00 / 1.25 / 3.12 & 3.17 / 0.26 / 0.60 \\
+\midrule
+MAN & $B_{\mathrm{net}}$ (4-ch) & (-0.025, +0.165) & [7,2,1]/[2,5,2]/[0,4,5] & 0.28 / 0.71 / 3.12 & 4.93 / 0.60 / 0.00 \\
+MAN & $B_{\mathrm{net}}$ (3-ch) & (-0.001, +0.248) & [7,3,0]/[1,6,2]/[1,2,6] & 0.00 / 0.71 / 5.00 & 4.93 / 0.26 / 0.26 \\
+MAN & Kernik-MC & (+0.068, +0.213) & [5,5,0]/[3,4,2]/[1,2,6] & 0.00 / 0.71 / 5.00 & 2.11 / 1.06 / 0.26 \\
+MAN & Kernik-$g_{\mathrm{Kr}}$ & (+0.077, +0.235) & [5,5,0]/[3,4,2]/[1,2,6] & 0.00 / 0.71 / 5.00 & 2.11 / 1.06 / 0.26 \\
+MAN & Plain Margin & (-1.567, -0.771) & [5,5,0]/[3,4,2]/[1,2,6] & 0.00 / 0.71 / 5.00 & 2.11 / 1.06 / 0.26 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,4 +1,33 @@
-# Data and code: multi-channel iPSC-CM model versus a hERG-only model
+# Data and code: steady-state audit of hiPSC-CM action-potential models on the 28-drug CiPA panel (`v2.0.0`)
+
+This deposit accompanies the manuscript *"Multi-channel iPSC-cardiomyocyte action-potential models do not outperform simple algebraic block scores on the 28-drug CiPA panel: a steady-state, model-structure, and assay-uncertainty audit"* (Daniel Reda, ORCID `0000-0001-6160-6215`).
+
+Archived at OSF: [doi:10.17605/OSF.IO/JV4DZ](https://doi.org/10.17605/OSF.IO/JV4DZ).
+
+## v2.0.0 Steady-State & Multi-Model Audit (`v2_steady_state/`)
+
+- **Pre-pacing convergence:** Extending pre-pacing from 10 s to 600 s changes Fridericia-corrected $\mathrm{APD}_{90c}$ by $>5$ ms in 22/23 beating drugs (up to $+71.9$ ms); all `v2.0.0` analyses integrate 600 s to steady state (with 1200 s verification across Kernik-2019, Paci-2013, and Paci-2020).
+- **Audited primary pharmacology:** [`v2_steady_state/audited_28drug_inputs.csv`](v2_steady_state/audited_28drug_inputs.csv) pairs FDA White Oak Milnes (`WO`) and manual patch (`MAN`) primary fits from FDA/CiPA `Model-Validation-2018` (`a0924b5`) and documents why `wendyhERGIC50` is excluded. [`v2_steady_state/provenance_check_v2.py`](v2_steady_state/provenance_check_v2.py) verifies 364 primary-input assertions.
+- **Threshold-free blinded evaluation (16-drug split):** Four-channel $B_{\mathrm{net}}$ achieves c-index $0.95$ (95% CI $0.84$--$1.00$), matching Paci-2020 ($0.88$--$0.94$), Paci-2013 ($0.92$), Kernik-2019 ($0.90$--$0.92$), $I_{\mathrm{Kr}}$-only runs ($0.92$--$0.93$), and plain hERG margins ($0.90$; paired $p = 0.16$--$1.00$). Fixed external pacing rescues Paci-2020 $q_{\mathrm{Net}}$ from spontaneous inversion ($0.19 \to 0.93$) without exceeding $B_{\mathrm{net}}$.
+- **Continuous readouts & mechanism:** On Blinova et al. (2018) true nanomolar doses and transcribed numeric Lee et al. (2025) Tables S2--S4 (`v2_steady_state/lee_tables_s2_s4.csv`), multi-channel simulation matches $I_{\mathrm{Kr}}$-only rank correlation ($\rho = 0.66$ vs. $0.67$, $p = 0.74$; Lee $0.70$ vs. $0.71$, $p = 0.77$) while recovering calcium-channel blocker shortening.
+- **Automated manuscript CI:** Run all five verification layers (`provenance_check_v2.py`, physics invariants, statistical/claim logic, cross-artifact sync, and prose clarity):
+
+```bash
+python3 v2_steady_state/run_paper_tests.py
+```
+
+### `v2_steady_state/` directory layout
+
+- `audited_28drug_inputs.csv`, `lee_tables_s2_s4.csv`, `primary_fda_cipa/`, `paci_2013_ventricular.cellml`, `paci_2020.mmt`
+- Simulation & audit scripts: `day1_core_benchmark.py`, `day2_part1.py`, `day2_part2_fail_pop.py`, `day2_avenues.py`, `hardening_part1_paci2020.py`, `hardening_part2_mc40.py`, `qnet_monotonicity_sweep.py`, `round2_resolution_audit.py`, `unify_bnet_mean.py`
+- Results & artifacts: `day1_results/`, `day2_results/`, `figures/`, `tables/`, `validation_crosscheck_rev1.tex`, `validation_crosscheck_rev1.pdf`
+- Test runner & suites: `run_paper_tests.py`, `provenance_check_v2.py`, `tests/`
+
+---
+
+## Historical v1.2 Preprint Archive (`cipa_validation/`, `ta1_causal_prototype/`)
+
+The sections below document the original `v1.2.2` (10 s pre-pacing) deposit preserved alongside `v2_steady_state/` for reproducibility.
 
 This deposit accompanies the preprint "A multi-channel iPSC-cardiomyocyte repolarization
 model does not beat a hERG-only model on CiPA risk classification". It holds the analysis

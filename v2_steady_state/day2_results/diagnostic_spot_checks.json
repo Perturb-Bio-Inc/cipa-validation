@@ -1,0 +1,30 @@
+{
+  "paci2020_base_dvdt_max_Vs": 20.18,
+  "paci2020_base_apd90_ms": 403.7,
+  "paci2020_verapamil_wo": {
+    "1x": {
+      "apd90": 355.3,
+      "pct": -11.99,
+      "state": "beat"
+    },
+    "2x": {
+      "apd90": null,
+      "pct": null,
+      "state": "quiescent"
+    },
+    "3x": {
+      "apd90": null,
+      "pct": null,
+      "state": "quiescent"
+    },
+    "4x": {
+      "apd90": null,
+      "pct": null,
+      "state": "quiescent"
+    }
+  },
+  "kernik_gf0_intrinsic_cl_ms": 1467.3,
+  "kernik_spont_50pct_gkr_qnet_CF": 0.0929,
+  "kernik_spont_0pct_gkr_qnet_CF": 0.0898,
+  "kernik_gkr_verapamil_wo": 0.4139
+}

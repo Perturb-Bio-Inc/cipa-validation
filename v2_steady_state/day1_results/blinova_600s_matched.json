@@ -1,0 +1,2214 @@
+{
+  "WO": {
+    "alpha_0.000": {
+      "rho_pooled_112": 0.592,
+      "rho_pooled_gkr": 0.5595,
+      "rho_beat_mc": 0.6322,
+      "n_beat_mc": 75,
+      "rho_beat_gkr": 0.4905,
+      "n_beat_gkr": 72,
+      "rho_drug_mean_mc": 0.6606,
+      "rho_drug_mean_gkr": 0.6689,
+      "rho_drug_mean_bnet": 0.5145,
+      "rho_drug_mean_margin": 0.6026,
+      "rho_drug_max_mc": 0.7751,
+      "rho_drug_max_gkr": 0.7308,
+      "per_dose_mc": {
+        "1": 0.6054,
+        "2": 0.6074,
+        "3": 0.6242,
+        "4": 0.49
+      },
+      "per_dose_gkr": {
+        "1": 0.5889,
+        "2": 0.5904,
+        "3": 0.6198,
+        "4": 0.4952
+      },
+      "per_dose_bnet": {
+        "1": 0.5621,
+        "2": 0.5917,
+        "3": 0.4718,
+        "4": 0.3164
+      },
+      "boot_mc_minus_gkr": {
+        "rho_a": 0.6606,
+        "rho_b": 0.6689,
+        "obs": -0.0082,
+        "ci": [
+          -0.0533,
+          0.0281
+        ],
+        "p": 0.6296
+      },
+      "boot_mc_minus_bnet": {
+        "rho_a": 0.6606,
+        "rho_b": 0.5145,
+        "obs": 0.1461,
+        "ci": [
+          -0.106,
+          0.4494
+        ],
+        "p": 0.2846
+      },
+      "boot_mc_minus_margin": {
+        "rho_a": 0.6606,
+        "rho_b": 0.6026,
+        "obs": 0.058,
+        "ci": [
+          -0.2751,
+          0.419
+        ],
+        "p": 0.7162
+      },
+      "boot_per_dose_mc_minus_gkr": {
+        "1": {
+          "rho_a": 0.6054,
+          "rho_b": 0.5889,
+          "obs": 0.0164,
+          "ci": [
+            0.0,
+            0.0563
+          ],
+          "p": 0.2304
+        },
+        "2": {
+          "rho_a": 0.6074,
+          "rho_b": 0.5904,
+          "obs": 0.017,
+          "ci": [
+            -0.0048,
+            0.0575
+          ],
+          "p": 0.2292
+        },
+        "3": {
+          "rho_a": 0.6242,
+          "rho_b": 0.6198,
+          "obs": 0.0044,
+          "ci": [
+            -0.0235,
+            0.0397
+          ],
+          "p": 0.886
+        },
+        "4": {
+          "rho_a": 0.49,
+          "rho_b": 0.4952,
+          "obs": -0.0052,
+          "ci": [
+            -0.0793,
+            0.0503
+          ],
+          "p": 1.0
+        }
+      },
+      "per_drug_dir_mc": "23/28",
+      "per_drug_dir_gkr": "21/28",
+      "dir_mcnemar": {
+        "mc_only": 3,
+        "gkr_only": 1,
+        "p": 0.625
+      },
+      "shortening_mc": "3/7",
+      "shortening_mc_drugs": [
+        "diltiazem",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "shortening_gkr": "0/7",
+      "all_neg_mc": [
+        "diltiazem",
+        "loratadine",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "deadband": {
+        "0ms": {
+          "measured_side_n": 112,
+          "mc_ms_ok": 91,
+          "gk_ms_ok": 87,
+          "two_sided_n": 112,
+          "mc_ts_ok": 91
+        },
+        "5ms": {
+          "measured_side_n": 92,
+          "mc_ms_ok": 81,
+          "gk_ms_ok": 72,
+          "two_sided_n": 87,
+          "mc_ts_ok": 77
+        },
+        "10ms": {
+          "measured_side_n": 79,
+          "mc_ms_ok": 69,
+          "gk_ms_ok": 60,
+          "two_sided_n": 75,
+          "mc_ts_ok": 66
+        }
+      },
+      "ccb_detail": {
+        "verapamil": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.0,
+            -19.1,
+            -117.6,
+            -257.4
+          ],
+          "mc_ms": [
+            0.5,
+            4.6,
+            34.9,
+            826.7
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            0.7,
+            6.9,
+            55.7,
+            826.7
+          ]
+        },
+        "diltiazem": {
+          "concs_nM": [
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "blinova_ms": [
+            0.6,
+            -25.5,
+            -118.8,
+            -274.6
+          ],
+          "mc_ms": [
+            -9.5,
+            -32.2,
+            -39.1,
+            13.5
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.3,
+            2.0,
+            15.4,
+            115.4
+          ]
+        },
+        "nifedipine": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.8,
+            -12.7,
+            -83.4,
+            -242.0
+          ],
+          "mc_ms": [
+            -10.5,
+            -33.6,
+            -53.4,
+            -93.8
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            -0.0,
+            0.0,
+            0.6,
+            2.2
+          ]
+        },
+        "nitrendipine": {
+          "concs_nM": [
+            9.51,
+            30.04,
+            94.94,
+            300.0
+          ],
+          "blinova_ms": [
+            -23.0,
+            -61.1,
+            -133.3,
+            -210.3
+          ],
+          "mc_ms": [
+            -22.7,
+            -32.7,
+            -42.1,
+            -47.9
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.1,
+            0.2,
+            0.6,
+            1.6
+          ]
+        }
+      }
+    },
+    "alpha_0.200": {
+      "rho_pooled_112": 0.5991,
+      "rho_pooled_gkr": 0.5595,
+      "rho_beat_mc": 0.6502,
+      "n_beat_mc": 75,
+      "rho_beat_gkr": 0.4905,
+      "n_beat_gkr": 72,
+      "rho_drug_mean_mc": 0.6623,
+      "rho_drug_mean_gkr": 0.6689,
+      "rho_drug_mean_bnet": 0.5145,
+      "rho_drug_mean_margin": 0.6026,
+      "rho_drug_max_mc": 0.7751,
+      "rho_drug_max_gkr": 0.7308,
+      "per_dose_mc": {
+        "1": 0.6059,
+        "2": 0.609,
+        "3": 0.6417,
+        "4": 0.49
+      },
+      "per_dose_gkr": {
+        "1": 0.5889,
+        "2": 0.5904,
+        "3": 0.6198,
+        "4": 0.4952
+      },
+      "per_dose_bnet": {
+        "1": 0.5621,
+        "2": 0.5917,
+        "3": 0.4718,
+        "4": 0.3164
+      },
+      "boot_mc_minus_gkr": {
+        "rho_a": 0.6623,
+        "rho_b": 0.6689,
+        "obs": -0.0066,
+        "ci": [
+          -0.0577,
+          0.0407
+        ],
+        "p": 0.7356
+      },
+      "boot_mc_minus_bnet": {
+        "rho_a": 0.6623,
+        "rho_b": 0.5145,
+        "obs": 0.1478,
+        "ci": [
+          -0.0996,
+          0.4486
+        ],
+        "p": 0.2694
+      },
+      "boot_mc_minus_margin": {
+        "rho_a": 0.6623,
+        "rho_b": 0.6026,
+        "obs": 0.0597,
+        "ci": [
+          -0.2705,
+          0.4181
+        ],
+        "p": 0.7086
+      },
+      "boot_per_dose_mc_minus_gkr": {
+        "1": {
+          "rho_a": 0.6059,
+          "rho_b": 0.5889,
+          "obs": 0.017,
+          "ci": [
+            0.0,
+            0.0571
+          ],
+          "p": 0.1246
+        },
+        "2": {
+          "rho_a": 0.609,
+          "rho_b": 0.5904,
+          "obs": 0.0186,
+          "ci": [
+            -0.0281,
+            0.0786
+          ],
+          "p": 0.3952
+        },
+        "3": {
+          "rho_a": 0.6417,
+          "rho_b": 0.6198,
+          "obs": 0.0219,
+          "ci": [
+            -0.0268,
+            0.1004
+          ],
+          "p": 0.5854
+        },
+        "4": {
+          "rho_a": 0.49,
+          "rho_b": 0.4952,
+          "obs": -0.0052,
+          "ci": [
+            -0.0793,
+            0.0503
+          ],
+          "p": 1.0
+        }
+      },
+      "per_drug_dir_mc": "23/28",
+      "per_drug_dir_gkr": "21/28",
+      "dir_mcnemar": {
+        "mc_only": 3,
+        "gkr_only": 1,
+        "p": 0.625
+      },
+      "shortening_mc": "3/7",
+      "shortening_mc_drugs": [
+        "diltiazem",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "shortening_gkr": "0/7",
+      "all_neg_mc": [
+        "diltiazem",
+        "loratadine",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "deadband": {
+        "0ms": {
+          "measured_side_n": 112,
+          "mc_ms_ok": 92,
+          "gk_ms_ok": 87,
+          "two_sided_n": 112,
+          "mc_ts_ok": 92
+        },
+        "5ms": {
+          "measured_side_n": 92,
+          "mc_ms_ok": 82,
+          "gk_ms_ok": 72,
+          "two_sided_n": 86,
+          "mc_ts_ok": 77
+        },
+        "10ms": {
+          "measured_side_n": 79,
+          "mc_ms_ok": 70,
+          "gk_ms_ok": 60,
+          "two_sided_n": 74,
+          "mc_ts_ok": 66
+        }
+      },
+      "ccb_detail": {
+        "verapamil": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.0,
+            -19.1,
+            -117.6,
+            -257.4
+          ],
+          "mc_ms": [
+            0.5,
+            4.2,
+            30.4,
+            829.6
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            0.7,
+            7.0,
+            55.8,
+            829.6
+          ]
+        },
+        "diltiazem": {
+          "concs_nM": [
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "blinova_ms": [
+            0.6,
+            -25.5,
+            -118.8,
+            -274.6
+          ],
+          "mc_ms": [
+            -11.6,
+            -39.1,
+            -52.1,
+            -4.5
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.3,
+            2.0,
+            15.7,
+            113.5
+          ]
+        },
+        "nifedipine": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.8,
+            -12.7,
+            -83.4,
+            -242.0
+          ],
+          "mc_ms": [
+            -12.7,
+            -40.3,
+            -65.2,
+            -102.8
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            -0.0,
+            0.1,
+            0.7,
+            2.2
+          ]
+        },
+        "nitrendipine": {
+          "concs_nM": [
+            9.51,
+            30.04,
+            94.94,
+            300.0
+          ],
+          "blinova_ms": [
+            -23.0,
+            -61.1,
+            -133.3,
+            -210.3
+          ],
+          "mc_ms": [
+            -27.6,
+            -39.7,
+            -51.7,
+            -60.4
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.1,
+            0.3,
+            0.6,
+            1.6
+          ]
+        }
+      }
+    },
+    "alpha_0.333": {
+      "rho_pooled_112": 0.6025,
+      "rho_pooled_gkr": 0.5595,
+      "rho_beat_mc": 0.6597,
+      "n_beat_mc": 75,
+      "rho_beat_gkr": 0.4906,
+      "n_beat_gkr": 72,
+      "rho_drug_mean_mc": 0.6623,
+      "rho_drug_mean_gkr": 0.6689,
+      "rho_drug_mean_bnet": 0.5145,
+      "rho_drug_mean_margin": 0.6026,
+      "rho_drug_max_mc": 0.7751,
+      "rho_drug_max_gkr": 0.7308,
+      "per_dose_mc": {
+        "1": 0.6059,
+        "2": 0.6358,
+        "3": 0.6417,
+        "4": 0.498
+      },
+      "per_dose_gkr": {
+        "1": 0.5889,
+        "2": 0.5904,
+        "3": 0.6198,
+        "4": 0.4952
+      },
+      "per_dose_bnet": {
+        "1": 0.5621,
+        "2": 0.5917,
+        "3": 0.4718,
+        "4": 0.3164
+      },
+      "boot_mc_minus_gkr": {
+        "rho_a": 0.6623,
+        "rho_b": 0.6689,
+        "obs": -0.0066,
+        "ci": [
+          -0.0577,
+          0.0407
+        ],
+        "p": 0.7356
+      },
+      "boot_mc_minus_bnet": {
+        "rho_a": 0.6623,
+        "rho_b": 0.5145,
+        "obs": 0.1478,
+        "ci": [
+          -0.0996,
+          0.4486
+        ],
+        "p": 0.2694
+      },
+      "boot_mc_minus_margin": {
+        "rho_a": 0.6623,
+        "rho_b": 0.6026,
+        "obs": 0.0597,
+        "ci": [
+          -0.2705,
+          0.4181
+        ],
+        "p": 0.7086
+      },
+      "boot_per_dose_mc_minus_gkr": {
+        "1": {
+          "rho_a": 0.6059,
+          "rho_b": 0.5889,
+          "obs": 0.017,
+          "ci": [
+            0.0,
+            0.0571
+          ],
+          "p": 0.1246
+        },
+        "2": {
+          "rho_a": 0.6358,
+          "rho_b": 0.5904,
+          "obs": 0.0455,
+          "ci": [
+            -0.0177,
+            0.1258
+          ],
+          "p": 0.1564
+        },
+        "3": {
+          "rho_a": 0.6417,
+          "rho_b": 0.6198,
+          "obs": 0.0219,
+          "ci": [
+            -0.0268,
+            0.1004
+          ],
+          "p": 0.5854
+        },
+        "4": {
+          "rho_a": 0.498,
+          "rho_b": 0.4952,
+          "obs": 0.0027,
+          "ci": [
+            -0.0759,
+            0.0715
+          ],
+          "p": 0.8701
+        }
+      },
+      "per_drug_dir_mc": "23/28",
+      "per_drug_dir_gkr": "21/28",
+      "dir_mcnemar": {
+        "mc_only": 3,
+        "gkr_only": 1,
+        "p": 0.625
+      },
+      "shortening_mc": "3/7",
+      "shortening_mc_drugs": [
+        "diltiazem",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "shortening_gkr": "0/7",
+      "all_neg_mc": [
+        "diltiazem",
+        "loratadine",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "deadband": {
+        "0ms": {
+          "measured_side_n": 112,
+          "mc_ms_ok": 92,
+          "gk_ms_ok": 88,
+          "two_sided_n": 112,
+          "mc_ts_ok": 92
+        },
+        "5ms": {
+          "measured_side_n": 92,
+          "mc_ms_ok": 82,
+          "gk_ms_ok": 72,
+          "two_sided_n": 87,
+          "mc_ts_ok": 78
+        },
+        "10ms": {
+          "measured_side_n": 79,
+          "mc_ms_ok": 70,
+          "gk_ms_ok": 60,
+          "two_sided_n": 75,
+          "mc_ts_ok": 67
+        }
+      },
+      "ccb_detail": {
+        "verapamil": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.0,
+            -19.1,
+            -117.6,
+            -257.4
+          ],
+          "mc_ms": [
+            0.5,
+            4.0,
+            27.4,
+            831.5
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            0.7,
+            7.1,
+            55.9,
+            831.5
+          ]
+        },
+        "diltiazem": {
+          "concs_nM": [
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "blinova_ms": [
+            0.6,
+            -25.5,
+            -118.8,
+            -274.6
+          ],
+          "mc_ms": [
+            -13.0,
+            -43.6,
+            -60.6,
+            -16.2
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.3,
+            2.1,
+            15.8,
+            112.2
+          ]
+        },
+        "nifedipine": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.8,
+            -12.7,
+            -83.4,
+            -242.0
+          ],
+          "mc_ms": [
+            -14.2,
+            -44.7,
+            -72.9,
+            -108.7
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.0,
+            0.1,
+            0.7,
+            2.3
+          ]
+        },
+        "nitrendipine": {
+          "concs_nM": [
+            9.51,
+            30.04,
+            94.94,
+            300.0
+          ],
+          "blinova_ms": [
+            -23.0,
+            -61.1,
+            -133.3,
+            -210.3
+          ],
+          "mc_ms": [
+            -30.8,
+            -44.3,
+            -57.9,
+            -68.5
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.1,
+            0.3,
+            0.6,
+            1.6
+          ]
+        }
+      }
+    },
+    "alpha_0.500": {
+      "rho_pooled_112": 0.6053,
+      "rho_pooled_gkr": 0.5595,
+      "rho_beat_mc": 0.6671,
+      "n_beat_mc": 75,
+      "rho_beat_gkr": 0.4906,
+      "n_beat_gkr": 72,
+      "rho_drug_mean_mc": 0.6513,
+      "rho_drug_mean_gkr": 0.6689,
+      "rho_drug_mean_bnet": 0.5145,
+      "rho_drug_mean_margin": 0.6026,
+      "rho_drug_max_mc": 0.7751,
+      "rho_drug_max_gkr": 0.7308,
+      "per_dose_mc": {
+        "1": 0.6065,
+        "2": 0.6435,
+        "3": 0.6499,
+        "4": 0.498
+      },
+      "per_dose_gkr": {
+        "1": 0.5889,
+        "2": 0.5904,
+        "3": 0.6198,
+        "4": 0.4952
+      },
+      "per_dose_bnet": {
+        "1": 0.5621,
+        "2": 0.5917,
+        "3": 0.4718,
+        "4": 0.3164
+      },
+      "boot_mc_minus_gkr": {
+        "rho_a": 0.6513,
+        "rho_b": 0.6689,
+        "obs": -0.0175,
+        "ci": [
+          -0.0797,
+          0.0347
+        ],
+        "p": 0.493
+      },
+      "boot_mc_minus_bnet": {
+        "rho_a": 0.6513,
+        "rho_b": 0.5145,
+        "obs": 0.1368,
+        "ci": [
+          -0.103,
+          0.4261
+        ],
+        "p": 0.2862
+      },
+      "boot_mc_minus_margin": {
+        "rho_a": 0.6513,
+        "rho_b": 0.6026,
+        "obs": 0.0487,
+        "ci": [
+          -0.2801,
+          0.4105
+        ],
+        "p": 0.7592
+      },
+      "boot_per_dose_mc_minus_gkr": {
+        "1": {
+          "rho_a": 0.6065,
+          "rho_b": 0.5889,
+          "obs": 0.0175,
+          "ci": [
+            0.0,
+            0.0583
+          ],
+          "p": 0.0858
+        },
+        "2": {
+          "rho_a": 0.6435,
+          "rho_b": 0.5904,
+          "obs": 0.0531,
+          "ci": [
+            -0.0139,
+            0.1432
+          ],
+          "p": 0.1256
+        },
+        "3": {
+          "rho_a": 0.6499,
+          "rho_b": 0.6198,
+          "obs": 0.0301,
+          "ci": [
+            -0.0309,
+            0.1114
+          ],
+          "p": 0.4546
+        },
+        "4": {
+          "rho_a": 0.498,
+          "rho_b": 0.4952,
+          "obs": 0.0027,
+          "ci": [
+            -0.0759,
+            0.0715
+          ],
+          "p": 0.8701
+        }
+      },
+      "per_drug_dir_mc": "23/28",
+      "per_drug_dir_gkr": "21/28",
+      "dir_mcnemar": {
+        "mc_only": 3,
+        "gkr_only": 1,
+        "p": 0.625
+      },
+      "shortening_mc": "3/7",
+      "shortening_mc_drugs": [
+        "diltiazem",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "shortening_gkr": "0/7",
+      "all_neg_mc": [
+        "diltiazem",
+        "loratadine",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "deadband": {
+        "0ms": {
+          "measured_side_n": 112,
+          "mc_ms_ok": 92,
+          "gk_ms_ok": 88,
+          "two_sided_n": 112,
+          "mc_ts_ok": 92
+        },
+        "5ms": {
+          "measured_side_n": 92,
+          "mc_ms_ok": 82,
+          "gk_ms_ok": 72,
+          "two_sided_n": 87,
+          "mc_ts_ok": 78
+        },
+        "10ms": {
+          "measured_side_n": 79,
+          "mc_ms_ok": 70,
+          "gk_ms_ok": 60,
+          "two_sided_n": 75,
+          "mc_ts_ok": 67
+        }
+      },
+      "ccb_detail": {
+        "verapamil": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.0,
+            -19.1,
+            -117.6,
+            -257.4
+          ],
+          "mc_ms": [
+            0.5,
+            3.7,
+            23.6,
+            833.9
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            0.7,
+            7.2,
+            56.1,
+            833.9
+          ]
+        },
+        "diltiazem": {
+          "concs_nM": [
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "blinova_ms": [
+            0.6,
+            -25.5,
+            -118.8,
+            -274.6
+          ],
+          "mc_ms": [
+            -14.8,
+            -49.2,
+            -70.9,
+            -30.4
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.3,
+            2.1,
+            16.0,
+            110.7
+          ]
+        },
+        "nifedipine": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.8,
+            -12.7,
+            -83.4,
+            -242.0
+          ],
+          "mc_ms": [
+            -16.1,
+            -50.3,
+            -82.4,
+            -116.0
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.0,
+            0.1,
+            0.7,
+            2.3
+          ]
+        },
+        "nitrendipine": {
+          "concs_nM": [
+            9.51,
+            30.04,
+            94.94,
+            300.0
+          ],
+          "blinova_ms": [
+            -23.0,
+            -61.1,
+            -133.3,
+            -210.3
+          ],
+          "mc_ms": [
+            -34.9,
+            -50.1,
+            -65.6,
+            -78.5
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.1,
+            0.3,
+            0.6,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  "MAN": {
+    "alpha_0.000": {
+      "rho_pooled_112": 0.5908,
+      "rho_pooled_gkr": 0.5402,
+      "rho_beat_mc": 0.5508,
+      "n_beat_mc": 80,
+      "rho_beat_gkr": 0.3998,
+      "n_beat_gkr": 78,
+      "rho_drug_mean_mc": 0.5791,
+      "rho_drug_mean_gkr": 0.5906,
+      "rho_drug_mean_bnet": 0.5249,
+      "rho_drug_mean_margin": 0.4669,
+      "rho_drug_max_mc": 0.737,
+      "rho_drug_max_gkr": 0.718,
+      "per_dose_mc": {
+        "1": 0.601,
+        "2": 0.56,
+        "3": 0.7178,
+        "4": 0.3458
+      },
+      "per_dose_gkr": {
+        "1": 0.5966,
+        "2": 0.5606,
+        "3": 0.6719,
+        "4": 0.3617
+      },
+      "per_dose_bnet": {
+        "1": 0.5665,
+        "2": 0.5161,
+        "3": 0.6103,
+        "4": 0.3662
+      },
+      "boot_mc_minus_gkr": {
+        "rho_a": 0.5791,
+        "rho_b": 0.5906,
+        "obs": -0.0115,
+        "ci": [
+          -0.0989,
+          0.0744
+        ],
+        "p": 0.804
+      },
+      "boot_mc_minus_bnet": {
+        "rho_a": 0.5791,
+        "rho_b": 0.5249,
+        "obs": 0.0542,
+        "ci": [
+          -0.1999,
+          0.3388
+        ],
+        "p": 0.7304
+      },
+      "boot_mc_minus_margin": {
+        "rho_a": 0.5791,
+        "rho_b": 0.4669,
+        "obs": 0.1122,
+        "ci": [
+          -0.1004,
+          0.3663
+        ],
+        "p": 0.3374
+      },
+      "boot_per_dose_mc_minus_gkr": {
+        "1": {
+          "rho_a": 0.601,
+          "rho_b": 0.5966,
+          "obs": 0.0044,
+          "ci": [
+            -0.1495,
+            0.1804
+          ],
+          "p": 0.956
+        },
+        "2": {
+          "rho_a": 0.56,
+          "rho_b": 0.5606,
+          "obs": -0.0005,
+          "ci": [
+            -0.1418,
+            0.1271
+          ],
+          "p": 0.9896
+        },
+        "3": {
+          "rho_a": 0.7178,
+          "rho_b": 0.6719,
+          "obs": 0.0459,
+          "ci": [
+            -0.0307,
+            0.1472
+          ],
+          "p": 0.287
+        },
+        "4": {
+          "rho_a": 0.3458,
+          "rho_b": 0.3617,
+          "obs": -0.0159,
+          "ci": [
+            -0.1098,
+            0.0497
+          ],
+          "p": 0.8206
+        }
+      },
+      "per_drug_dir_mc": "22/28",
+      "per_drug_dir_gkr": "21/28",
+      "dir_mcnemar": {
+        "mc_only": 2,
+        "gkr_only": 1,
+        "p": 1.0
+      },
+      "shortening_mc": "2/7",
+      "shortening_mc_drugs": [
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "shortening_gkr": "0/7",
+      "all_neg_mc": [
+        "loratadine",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "deadband": {
+        "0ms": {
+          "measured_side_n": 112,
+          "mc_ms_ok": 87,
+          "gk_ms_ok": 85,
+          "two_sided_n": 112,
+          "mc_ts_ok": 87
+        },
+        "5ms": {
+          "measured_side_n": 92,
+          "mc_ms_ok": 80,
+          "gk_ms_ok": 72,
+          "two_sided_n": 85,
+          "mc_ts_ok": 75
+        },
+        "10ms": {
+          "measured_side_n": 79,
+          "mc_ms_ok": 69,
+          "gk_ms_ok": 60,
+          "two_sided_n": 70,
+          "mc_ts_ok": 62
+        }
+      },
+      "ccb_detail": {
+        "verapamil": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.0,
+            -19.1,
+            -117.6,
+            -257.4
+          ],
+          "mc_ms": [
+            -0.4,
+            0.1,
+            6.6,
+            826.7
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            0.1,
+            2.2,
+            27.4,
+            826.7
+          ]
+        },
+        "diltiazem": {
+          "concs_nM": [
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "blinova_ms": [
+            0.6,
+            -25.5,
+            -118.8,
+            -274.6
+          ],
+          "mc_ms": [
+            -8.5,
+            -27.3,
+            -18.5,
+            826.7
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            1.0,
+            6.2,
+            36.0,
+            826.7
+          ]
+        },
+        "nifedipine": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.8,
+            -12.7,
+            -83.4,
+            -242.0
+          ],
+          "mc_ms": [
+            -10.6,
+            -33.6,
+            -53.1,
+            -92.0
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            -0.0,
+            0.1,
+            0.6,
+            4.2
+          ]
+        },
+        "nitrendipine": {
+          "concs_nM": [
+            9.51,
+            30.04,
+            94.94,
+            300.0
+          ],
+          "blinova_ms": [
+            -23.0,
+            -61.1,
+            -133.3,
+            -210.3
+          ],
+          "mc_ms": [
+            -19.7,
+            -27.2,
+            -32.3,
+            -30.6
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            3.0,
+            5.6,
+            10.1,
+            18.2
+          ]
+        }
+      }
+    },
+    "alpha_0.200": {
+      "rho_pooled_112": 0.5936,
+      "rho_pooled_gkr": 0.5406,
+      "rho_beat_mc": 0.5586,
+      "n_beat_mc": 80,
+      "rho_beat_gkr": 0.4008,
+      "n_beat_gkr": 78,
+      "rho_drug_mean_mc": 0.5769,
+      "rho_drug_mean_gkr": 0.5906,
+      "rho_drug_mean_bnet": 0.5249,
+      "rho_drug_mean_margin": 0.4669,
+      "rho_drug_max_mc": 0.737,
+      "rho_drug_max_gkr": 0.718,
+      "per_dose_mc": {
+        "1": 0.6004,
+        "2": 0.5573,
+        "3": 0.7105,
+        "4": 0.3458
+      },
+      "per_dose_gkr": {
+        "1": 0.5955,
+        "2": 0.5606,
+        "3": 0.6719,
+        "4": 0.3617
+      },
+      "per_dose_bnet": {
+        "1": 0.5665,
+        "2": 0.5161,
+        "3": 0.6103,
+        "4": 0.3662
+      },
+      "boot_mc_minus_gkr": {
+        "rho_a": 0.5769,
+        "rho_b": 0.5906,
+        "obs": -0.0137,
+        "ci": [
+          -0.1049,
+          0.0726
+        ],
+        "p": 0.7666
+      },
+      "boot_mc_minus_bnet": {
+        "rho_a": 0.5769,
+        "rho_b": 0.5249,
+        "obs": 0.052,
+        "ci": [
+          -0.203,
+          0.3356
+        ],
+        "p": 0.7456
+      },
+      "boot_mc_minus_margin": {
+        "rho_a": 0.5769,
+        "rho_b": 0.4669,
+        "obs": 0.11,
+        "ci": [
+          -0.1051,
+          0.3653
+        ],
+        "p": 0.3556
+      },
+      "boot_per_dose_mc_minus_gkr": {
+        "1": {
+          "rho_a": 0.6004,
+          "rho_b": 0.5955,
+          "obs": 0.0049,
+          "ci": [
+            -0.1512,
+            0.1817
+          ],
+          "p": 0.9458
+        },
+        "2": {
+          "rho_a": 0.5573,
+          "rho_b": 0.5606,
+          "obs": -0.0033,
+          "ci": [
+            -0.1481,
+            0.1258
+          ],
+          "p": 0.9802
+        },
+        "3": {
+          "rho_a": 0.7105,
+          "rho_b": 0.6719,
+          "obs": 0.0387,
+          "ci": [
+            -0.049,
+            0.145
+          ],
+          "p": 0.4072
+        },
+        "4": {
+          "rho_a": 0.3458,
+          "rho_b": 0.3617,
+          "obs": -0.0159,
+          "ci": [
+            -0.1098,
+            0.0497
+          ],
+          "p": 0.8206
+        }
+      },
+      "per_drug_dir_mc": "22/28",
+      "per_drug_dir_gkr": "21/28",
+      "dir_mcnemar": {
+        "mc_only": 2,
+        "gkr_only": 1,
+        "p": 1.0
+      },
+      "shortening_mc": "2/7",
+      "shortening_mc_drugs": [
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "shortening_gkr": "0/7",
+      "all_neg_mc": [
+        "loratadine",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "deadband": {
+        "0ms": {
+          "measured_side_n": 112,
+          "mc_ms_ok": 88,
+          "gk_ms_ok": 85,
+          "two_sided_n": 112,
+          "mc_ts_ok": 88
+        },
+        "5ms": {
+          "measured_side_n": 92,
+          "mc_ms_ok": 81,
+          "gk_ms_ok": 72,
+          "two_sided_n": 83,
+          "mc_ts_ok": 74
+        },
+        "10ms": {
+          "measured_side_n": 79,
+          "mc_ms_ok": 70,
+          "gk_ms_ok": 60,
+          "two_sided_n": 70,
+          "mc_ts_ok": 62
+        }
+      },
+      "ccb_detail": {
+        "verapamil": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.0,
+            -19.1,
+            -117.6,
+            -257.4
+          ],
+          "mc_ms": [
+            -0.4,
+            -0.3,
+            2.3,
+            829.6
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            0.1,
+            2.2,
+            27.7,
+            829.6
+          ]
+        },
+        "diltiazem": {
+          "concs_nM": [
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "blinova_ms": [
+            0.6,
+            -25.5,
+            -118.8,
+            -274.6
+          ],
+          "mc_ms": [
+            -10.6,
+            -34.2,
+            -31.9,
+            829.6
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            1.1,
+            6.3,
+            36.3,
+            829.6
+          ]
+        },
+        "nifedipine": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.8,
+            -12.7,
+            -83.4,
+            -242.0
+          ],
+          "mc_ms": [
+            -12.8,
+            -40.3,
+            -64.9,
+            -101.0
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            -0.0,
+            0.1,
+            0.6,
+            4.2
+          ]
+        },
+        "nitrendipine": {
+          "concs_nM": [
+            9.51,
+            30.04,
+            94.94,
+            300.0
+          ],
+          "blinova_ms": [
+            -23.0,
+            -61.1,
+            -133.3,
+            -210.3
+          ],
+          "mc_ms": [
+            -24.6,
+            -34.2,
+            -42.0,
+            -43.3
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            3.1,
+            5.7,
+            10.2,
+            18.4
+          ]
+        }
+      }
+    },
+    "alpha_0.333": {
+      "rho_pooled_112": 0.5936,
+      "rho_pooled_gkr": 0.5406,
+      "rho_beat_mc": 0.5581,
+      "n_beat_mc": 80,
+      "rho_beat_gkr": 0.4008,
+      "n_beat_gkr": 78,
+      "rho_drug_mean_mc": 0.5769,
+      "rho_drug_mean_gkr": 0.5906,
+      "rho_drug_mean_bnet": 0.5249,
+      "rho_drug_mean_margin": 0.4669,
+      "rho_drug_max_mc": 0.737,
+      "rho_drug_max_gkr": 0.718,
+      "per_dose_mc": {
+        "1": 0.6054,
+        "2": 0.5441,
+        "3": 0.7167,
+        "4": 0.3458
+      },
+      "per_dose_gkr": {
+        "1": 0.5955,
+        "2": 0.5606,
+        "3": 0.6719,
+        "4": 0.3617
+      },
+      "per_dose_bnet": {
+        "1": 0.5665,
+        "2": 0.5161,
+        "3": 0.6103,
+        "4": 0.3662
+      },
+      "boot_mc_minus_gkr": {
+        "rho_a": 0.5769,
+        "rho_b": 0.5906,
+        "obs": -0.0137,
+        "ci": [
+          -0.1049,
+          0.0726
+        ],
+        "p": 0.7666
+      },
+      "boot_mc_minus_bnet": {
+        "rho_a": 0.5769,
+        "rho_b": 0.5249,
+        "obs": 0.052,
+        "ci": [
+          -0.203,
+          0.3356
+        ],
+        "p": 0.7456
+      },
+      "boot_mc_minus_margin": {
+        "rho_a": 0.5769,
+        "rho_b": 0.4669,
+        "obs": 0.11,
+        "ci": [
+          -0.1051,
+          0.3653
+        ],
+        "p": 0.3556
+      },
+      "boot_per_dose_mc_minus_gkr": {
+        "1": {
+          "rho_a": 0.6054,
+          "rho_b": 0.5955,
+          "obs": 0.0099,
+          "ci": [
+            -0.1473,
+            0.184
+          ],
+          "p": 0.8916
+        },
+        "2": {
+          "rho_a": 0.5441,
+          "rho_b": 0.5606,
+          "obs": -0.0164,
+          "ci": [
+            -0.1922,
+            0.1266
+          ],
+          "p": 0.8812
+        },
+        "3": {
+          "rho_a": 0.7167,
+          "rho_b": 0.6719,
+          "obs": 0.0448,
+          "ci": [
+            -0.0466,
+            0.1544
+          ],
+          "p": 0.3738
+        },
+        "4": {
+          "rho_a": 0.3458,
+          "rho_b": 0.3617,
+          "obs": -0.0159,
+          "ci": [
+            -0.1098,
+            0.0497
+          ],
+          "p": 0.8206
+        }
+      },
+      "per_drug_dir_mc": "22/28",
+      "per_drug_dir_gkr": "21/28",
+      "dir_mcnemar": {
+        "mc_only": 2,
+        "gkr_only": 1,
+        "p": 1.0
+      },
+      "shortening_mc": "2/7",
+      "shortening_mc_drugs": [
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "shortening_gkr": "0/7",
+      "all_neg_mc": [
+        "loratadine",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "deadband": {
+        "0ms": {
+          "measured_side_n": 112,
+          "mc_ms_ok": 88,
+          "gk_ms_ok": 85,
+          "two_sided_n": 112,
+          "mc_ts_ok": 88
+        },
+        "5ms": {
+          "measured_side_n": 92,
+          "mc_ms_ok": 81,
+          "gk_ms_ok": 72,
+          "two_sided_n": 84,
+          "mc_ts_ok": 74
+        },
+        "10ms": {
+          "measured_side_n": 79,
+          "mc_ms_ok": 70,
+          "gk_ms_ok": 60,
+          "two_sided_n": 70,
+          "mc_ts_ok": 62
+        }
+      },
+      "ccb_detail": {
+        "verapamil": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.0,
+            -19.1,
+            -117.6,
+            -257.4
+          ],
+          "mc_ms": [
+            -0.4,
+            -0.6,
+            -0.6,
+            831.5
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            0.1,
+            2.2,
+            27.9,
+            831.5
+          ]
+        },
+        "diltiazem": {
+          "concs_nM": [
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "blinova_ms": [
+            0.6,
+            -25.5,
+            -118.8,
+            -274.6
+          ],
+          "mc_ms": [
+            -11.9,
+            -38.8,
+            -40.6,
+            831.5
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            1.1,
+            6.4,
+            36.5,
+            831.5
+          ]
+        },
+        "nifedipine": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.8,
+            -12.7,
+            -83.4,
+            -242.0
+          ],
+          "mc_ms": [
+            -14.3,
+            -44.7,
+            -72.6,
+            -106.9
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            -0.0,
+            0.1,
+            0.6,
+            4.3
+          ]
+        },
+        "nitrendipine": {
+          "concs_nM": [
+            9.51,
+            30.04,
+            94.94,
+            300.0
+          ],
+          "blinova_ms": [
+            -23.0,
+            -61.1,
+            -133.3,
+            -210.3
+          ],
+          "mc_ms": [
+            -27.9,
+            -38.9,
+            -48.3,
+            -51.6
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            3.1,
+            5.8,
+            10.3,
+            18.6
+          ]
+        }
+      }
+    },
+    "alpha_0.500": {
+      "rho_pooled_112": 0.5932,
+      "rho_pooled_gkr": 0.5406,
+      "rho_beat_mc": 0.5572,
+      "n_beat_mc": 80,
+      "rho_beat_gkr": 0.4008,
+      "n_beat_gkr": 78,
+      "rho_drug_mean_mc": 0.5725,
+      "rho_drug_mean_gkr": 0.5906,
+      "rho_drug_mean_bnet": 0.5249,
+      "rho_drug_mean_margin": 0.4669,
+      "rho_drug_max_mc": 0.737,
+      "rho_drug_max_gkr": 0.718,
+      "per_dose_mc": {
+        "1": 0.5873,
+        "2": 0.5485,
+        "3": 0.7229,
+        "4": 0.3405
+      },
+      "per_dose_gkr": {
+        "1": 0.5955,
+        "2": 0.5606,
+        "3": 0.6719,
+        "4": 0.3617
+      },
+      "per_dose_bnet": {
+        "1": 0.5665,
+        "2": 0.5161,
+        "3": 0.6103,
+        "4": 0.3662
+      },
+      "boot_mc_minus_gkr": {
+        "rho_a": 0.5725,
+        "rho_b": 0.5906,
+        "obs": -0.0181,
+        "ci": [
+          -0.1138,
+          0.071
+        ],
+        "p": 0.7012
+      },
+      "boot_mc_minus_bnet": {
+        "rho_a": 0.5725,
+        "rho_b": 0.5249,
+        "obs": 0.0476,
+        "ci": [
+          -0.2091,
+          0.3311
+        ],
+        "p": 0.7728
+      },
+      "boot_mc_minus_margin": {
+        "rho_a": 0.5725,
+        "rho_b": 0.4669,
+        "obs": 0.1056,
+        "ci": [
+          -0.1139,
+          0.3645
+        ],
+        "p": 0.3866
+      },
+      "boot_per_dose_mc_minus_gkr": {
+        "1": {
+          "rho_a": 0.5873,
+          "rho_b": 0.5955,
+          "obs": -0.0082,
+          "ci": [
+            -0.1896,
+            0.1774
+          ],
+          "p": 0.965
+        },
+        "2": {
+          "rho_a": 0.5485,
+          "rho_b": 0.5606,
+          "obs": -0.012,
+          "ci": [
+            -0.1893,
+            0.1308
+          ],
+          "p": 0.9438
+        },
+        "3": {
+          "rho_a": 0.7229,
+          "rho_b": 0.6719,
+          "obs": 0.051,
+          "ci": [
+            -0.0515,
+            0.171
+          ],
+          "p": 0.3564
+        },
+        "4": {
+          "rho_a": 0.3405,
+          "rho_b": 0.3617,
+          "obs": -0.0212,
+          "ci": [
+            -0.1251,
+            0.0482
+          ],
+          "p": 0.7598
+        }
+      },
+      "per_drug_dir_mc": "22/28",
+      "per_drug_dir_gkr": "21/28",
+      "dir_mcnemar": {
+        "mc_only": 2,
+        "gkr_only": 1,
+        "p": 1.0
+      },
+      "shortening_mc": "2/7",
+      "shortening_mc_drugs": [
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "shortening_gkr": "0/7",
+      "all_neg_mc": [
+        "loratadine",
+        "nifedipine",
+        "nitrendipine"
+      ],
+      "deadband": {
+        "0ms": {
+          "measured_side_n": 112,
+          "mc_ms_ok": 88,
+          "gk_ms_ok": 86,
+          "two_sided_n": 112,
+          "mc_ts_ok": 88
+        },
+        "5ms": {
+          "measured_side_n": 92,
+          "mc_ms_ok": 81,
+          "gk_ms_ok": 72,
+          "two_sided_n": 84,
+          "mc_ts_ok": 74
+        },
+        "10ms": {
+          "measured_side_n": 79,
+          "mc_ms_ok": 70,
+          "gk_ms_ok": 60,
+          "two_sided_n": 68,
+          "mc_ts_ok": 60
+        }
+      },
+      "ccb_detail": {
+        "verapamil": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.0,
+            -19.1,
+            -117.6,
+            -257.4
+          ],
+          "mc_ms": [
+            -0.4,
+            -1.0,
+            -4.1,
+            833.9
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            0.1,
+            2.2,
+            28.1,
+            833.9
+          ]
+        },
+        "diltiazem": {
+          "concs_nM": [
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "blinova_ms": [
+            0.6,
+            -25.5,
+            -118.8,
+            -274.6
+          ],
+          "mc_ms": [
+            -13.7,
+            -44.5,
+            -51.3,
+            833.9
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "collapse"
+          ],
+          "gkr_ms": [
+            1.1,
+            6.5,
+            36.7,
+            833.9
+          ]
+        },
+        "nifedipine": {
+          "concs_nM": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ],
+          "blinova_ms": [
+            2.8,
+            -12.7,
+            -83.4,
+            -242.0
+          ],
+          "mc_ms": [
+            -16.2,
+            -50.2,
+            -82.0,
+            -114.2
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            0.0,
+            0.0,
+            0.6,
+            4.3
+          ]
+        },
+        "nitrendipine": {
+          "concs_nM": [
+            9.51,
+            30.04,
+            94.94,
+            300.0
+          ],
+          "blinova_ms": [
+            -23.0,
+            -61.1,
+            -133.3,
+            -210.3
+          ],
+          "mc_ms": [
+            -31.9,
+            -44.6,
+            -56.1,
+            -61.7
+          ],
+          "mc_states": [
+            "beat",
+            "beat",
+            "beat",
+            "beat"
+          ],
+          "gkr_ms": [
+            3.2,
+            5.9,
+            10.5,
+            18.8
+          ]
+        }
+      }
+    }
+  }
+}

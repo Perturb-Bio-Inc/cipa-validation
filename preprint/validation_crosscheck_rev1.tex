@@ -1,0 +1,1193 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\biboptions{numbers,sort&compress}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[table]{xcolor}
+\usepackage{url}
+\captionsetup{font=small}
+
+\renewcommand{\UrlFont}{\ttfamily}
+\sloppy
+
+\journal{Journal of Pharmacological and Toxicological Methods}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Multi-channel iPSC-cardiomyocyte action-potential models do not outperform
+simple algebraic block scores on the 28-drug CiPA panel: a steady-state,
+model-structure, and assay-uncertainty audit}
+
+\author[perturb]{Daniel Reda\corref{cor1}}
+\ead{daniel@perturb.bio}
+\cortext[cor1]{Corresponding author. ORCID: 0000-0001-6160-6215.}
+\affiliation[perturb]{organization={Perturb Bio, Inc.}, country={USA}}
+
+\begin{abstract}
+Multi-channel action-potential models of human induced pluripotent stem cell-derived
+cardiomyocytes (hiPSC-CMs) inform early proarrhythmia screening under CiPA, yet their
+gain over simple block scores remains contested. We benchmark three unmodified hiPSC-CM
+models (Kernik-2019, Paci-2013, and Paci-2020 with native $I_{\mathrm{NaL}}$) against
+$I_{\mathrm{Kr}}$-only runs, plain hERG margins, and linear $B_{\mathrm{net}}$ across all
+28 CiPA drugs and two experimental datasets (Blinova et al., 2018; Lee et al., 2025).
+First, extending pre-pacing from 10\,s to 600\,s causes $>5$\,ms $\Delta\mathrm{APD}_{90c}$
+drift in 22/23 beating drugs (up to $+71.9$\,ms), confirming steady-state integration
+is mandatory. Second, on the blinded 16-drug split scored by threshold-free c-index
+under audited primary hERG inputs, four-channel $B_{\mathrm{net}}$ scores 0.95 (95\% CI 0.84--1.00). This matches
+Paci-2020 (0.88--0.94) and both Paci-2013 and Kernik-2019 (0.90--0.92). It also matches $I_{\mathrm{Kr}}$-only runs (0.92--0.93) and plain hERG
+margins (0.90; $p = 0.16$--$1.00$). Beat-integrated $q_{\mathrm{Net}}$ degrades
+Kernik-2019 (0.71--0.73) and inverts spontaneous Paci-2020 (0.19) via cycle-length
+$I_{\mathrm{K1}}$ integration. Fixed pacing rescues Paci-2020 $q_{\mathrm{Net}}$
+(0.86--0.93) without exceeding $B_{\mathrm{net}}$. Third, multi-channel simulation does
+not raise experimental rank correlation (Blinova $\rho = 0.66$ vs.\ $0.67$, $p = 0.74$;
+Lee $0.70$ vs.\ $0.71$, $p = 0.77$), though $I_{\mathrm{CaL}}$ block recovers
+calcium-channel blocker shortening. Finally, a risk classification reported without its
+assumed exposure is under-specified: exposure sweeps, fivefold $\mathrm{IC}_{50}$ noise,
+population calibration, and inverse audits show that input uncertainty dominates model
+choice.
+\end{abstract}
+
+\begin{keyword}
+hiPSC-cardiomyocyte \sep action potential \sep CiPA \sep proarrhythmia \sep
+$B_{\mathrm{net}}$ \sep model validation \sep assay uncertainty
+\end{keyword}
+
+\end{frontmatter}
+
+\section*{Highlights}
+\begin{itemize}
+\item Short 10\,s pre-pacing causes $>5$\,ms $\mathrm{APD}_{90c}$ drift in 22/23 drugs; 600\,s converges.
+\item $B_{\mathrm{net}}$ (c-index 0.95) matches Kernik-2019 (0.92), Paci-2013 (0.92), Paci-2020 (0.94).
+\item Fixed pacing rescues Paci-2020 $q_{\mathrm{Net}}$ (0.19 to 0.93); Kernik stays 0.71--0.73.
+\item Multi-channel $I_{\mathrm{CaL}}$ block recovers CCB shortening (3/4 Kernik; 4/4 Paci-2013).
+\item Fivefold $\mathrm{IC}_{50}$ noise, exposure sweeps, and population audits reveal failure modes.
+\end{itemize}
+
+\section{Introduction}\label{sec:intro}
+
+Mechanistic action-potential (AP) models of human cardiomyocytes sit at the center of
+the Comprehensive in Vitro Proarrhythmia Assay (CiPA) initiative
+\cite{colatsky2016,fermini2016}.
+CiPA moves cardiac safety beyond single-channel hERG ($I_{\mathrm{Kr}}$) block and
+clinical QT prolongation toward multi-channel proarrhythmia risk prediction. For adult
+ventricular myocytes, the FDA CiPA working group refined the O'Hara-Rudy (ORd) model
+\cite{ohara2011} into CiPAORdv1.0. That frozen model combines dynamic state-dependent
+hERG binding \cite{li2017}, four ionic currents ($I_{\mathrm{Kr}}$, $I_{\mathrm{CaL}}$,
+peak $I_{\mathrm{Na}}$, and late sodium $I_{\mathrm{NaL}}$), and the net charge metric
+$q_{\mathrm{Net}}$ \cite{dutta2017,chang2017}. It separated risk classes well across the
+12-drug CiPA training set and 16-drug blinded validation set \cite{li2019,li2020_cpt}.
+
+A parallel effort models human induced pluripotent stem cell-derived cardiomyocytes
+(hiPSC-CMs), the cellular substrate of the CiPA multi-site myocyte study
+\cite{blinova2018}. Paci et al.\ built ventricular- and atrial-like hiPSC-CM AP models
+\cite{paci2013} and later updated calcium handling for population-of-models drug trials
+\cite{paci2018,paci2020}. Cross-model studies showed that simulated drug responses
+diverge across Kernik-2019, Paci-2020, and Koivum\"aki-2018 \cite{paci2021}. Kernik et
+al.\ introduced an experimentally constrained hiPSC-CM model with spontaneous pacemaker
+activity \cite{kernik2019}. Because hiPSC-CM models predict the cellular readouts
+measured on multi-electrode array (MEA) and optical platforms, they are natural
+candidates for translational screening \cite{blinova2018,lee2025}.
+
+Before a multi-channel AP model enters a nonclinical safety package, it must clear two
+practical bars. First, it must add verified value over simpler metrics built from the
+same patch-clamp data. Those baselines include the plain hERG safety margin
+($\mathrm{IC}_{50}/C_{\max}$) of ICH S7B \cite{redfern2003,gintant2011}, nested
+$I_{\mathrm{Kr}}$-only block in the same AP model \cite{mirams2011,mirams2014}, and
+algebraic linear block scores such as $B_{\mathrm{net}}$ \cite{mistry2018,han2019}.
+Mistry \cite{mistry2018} showed that $B_{\mathrm{net}}$ matched or beat adult AP
+simulations across three datasets, including Crumb et al.\ \cite{crumb2016}. Second,
+benchmarks must account for three known confounders: fivefold inter-laboratory
+patch-clamp variability \cite{ridder2020,alvarezbaron2025,five_lab2025}, exposure-label
+mismatch and active metabolites \cite{leishman2020_jptm}, and threshold-selection
+optimism on small panels \cite{zweig1993,altman1994_jnci,leeflang2008_cc,bossuyt2015}.
+
+This study evaluates one transparent screening pipeline: static Hill conductance block
+in three unmodified hiPSC-CM models. We test Kernik-2019 \cite{kernik2019}, Paci-2013
+\cite{paci2013}, and Paci-2020 \cite{paci2020}, which natively includes $I_{\mathrm{NaL}}$
+and updated calcium handling. This pipeline differs from CiPAORdv1.0, which uses an
+adult ventricular substrate, state-dependent hERG kinetics, $I_{\mathrm{NaL}}$, and
+$q_{\mathrm{Net}}$ \cite{li2019}. Across all 28 CiPA reference drugs, we ask four
+concrete questions:
+\begin{enumerate}
+\item Does 10\,s pre-pacing reach a converged limit cycle, or does slow intracellular
+ion drift distort steady-state drug readouts?
+\item Under threshold-free blinded scoring with audited hERG inputs, do multi-channel
+hiPSC-CM simulations (spontaneous, paced, or via $q_{\mathrm{Net}}$) beat nested
+$I_{\mathrm{Kr}}$-only runs, plain hERG margins, or $B_{\mathrm{net}}$?
+\item On concentration-matched recordings from Blinova et al.\ \cite{blinova2018} and
+Lee et al.\ \cite{lee2025}, what physiological signal does multi-channel simulation
+recover that hERG-only block misses?
+\item How stable are risk calls, population intervals, late-sodium extensions, and
+inverse recovery under exposure shifts, fivefold potency noise, and model variation?
+\end{enumerate}
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Biophysical models, integration, and limit-cycle convergence}\label{sec:models}
+
+Our primary substrate is the published Kernik-2019 hiPSC-CM model \cite{kernik2019},
+loaded unmodified from the Physiome Model Repository
+(\texttt{https://models.physiomeproject.org/e/805}, \texttt{kernik\_2019.cellml}). We
+integrated all models with Myokit's SUNDIALS CVODE solver without hand-porting equations.
+The evaluated object is therefore the published Kernik-2019 CellML coupled to static
+Hill block, not a newly parameterized model. After 600\,s pre-pacing and an 8\,s window sampled at 0.1\,ms, baseline Kernik-2019
+matches its published spontaneous waveform. It produces $\mathrm{APD}_{90} = 413.3$\,ms,
+$\mathrm{CL} = 982.7$\,ms, $\mathrm{APD}_{90c} = 415.7$\,ms, $61.1$\,bpm, and
+$\mathrm{MDP} = -75.6$\,mV. Drug-free 10\,s to 600\,s drift is $-0.03$\,ms, matching
+published values ($\mathrm{APD}_{90} = 414$\,ms, $61$--$62$\,bpm, $\mathrm{MDP} =
+-76$\,mV \cite{kernik2019,paci2021}) and experimental ranges \cite{doss2012}. Every run
+resets CVODE to the original CellML state before pre-pacing.
+
+To test dependence on ionic balance and native $I_{\mathrm{NaL}}$, we added two
+independent published hiPSC-CM models. First, we loaded Paci-2013 \cite{paci2013}
+unmodified from the Chaste CellML repository
+(\texttt{paci\_hyttinen\_aaltosetala\_severi\_ventricularVersion.cellml}, commit
+\texttt{8c9c042e33bb}, \texttt{stim\_mode.stim\_flag = 0} for spontaneous beating). Its
+600\,s baseline yields $\mathrm{APD}_{90} = 471.8$\,ms, $\mathrm{CL} = 1605.8$\,ms,
+$\mathrm{APD}_{90c} = 402.9$\,ms, and $\mathrm{MDP} = -76.7$\,mV, with zero solver
+errors across 672 runs. Second, we loaded Paci-2020 \cite{paci2020}, which adds native
+$I_{\mathrm{NaL}}$ and refined calcium handling, from Myokit's official repository
+(\texttt{myokit/models/c/paci-2020.mmt}, commit \texttt{e6d2105e87c5}). Its 600\,s
+baseline yields $\mathrm{APD}_{90} = 403.7$\,ms, $\mathrm{CL} = 1711.4$\,ms,
+$\mathrm{APD}_{90c} = 337.5$\,ms, and $\mathrm{MDP} = -74.9$\,mV, with zero solver
+errors across 896 drug runs. Paci-2020 has slower baseline upstrokes ($\mathrm{d}V/\mathrm{d}t_{\max} = 20.2$\,V/s)
+that fall below $10$\,V/s under moderate $I_{\mathrm{Na}}$ block while keeping $>100$\,mV
+APs. We therefore detected Paci-2020 beats by upward $-30$\,mV crossings with amplitude
+$\ge 40$\,mV (logged at $0.2$\,ms).
+
+To separate rate effects from repolarization and $q_{\mathrm{Net}}$, we tested
+fixed-rate external pacing in both Kernik-2019 and Paci-2020. In Kernik-2019
+(\texttt{engine.pace} block train, $-5.0$\,A/F, duration $5.0$\,ms, offset $50$\,ms), we
+ran 1.25\,Hz overdrive pacing ($\mathrm{CL} = 800.0$\,ms, native $I_f$ intact, baseline
+$\mathrm{APD}_{90} = 400.0$\,ms). We also ran 1.0\,Hz pacing ($\mathrm{CL} = 1000.0$\,ms,
+$g_f = 0$ so intrinsic $\mathrm{CL}$ slows to $1467$\,ms for 1:1 capture; baseline
+$\mathrm{APD}_{90} = 428.1$\,ms). Across all 28 White Oak drugs ($1$--$4\times$ free $C_{\max}$), both Kernik-2019
+protocols captured 1:1 on all 96 beating doses. Sixteen doses collapsed, with zero
+capture failures.
+
+In Paci-2020 (built-in \texttt{stimulus.amplitude} $= -750$\,pA, duration $5.0$\,ms,
+offset $50$\,ms), we ran 1.0\,Hz overdrive pacing ($\mathrm{CL} = 1000.0$\,ms, matching
+Paci et al.\ \cite{paci2020}). Baseline 1.0\,Hz yields $\mathrm{APD}_{90} = 486.0$\,ms
+and $q_{\mathrm{Net}} = +0.308$\,C/F. We also ran 0.5\,Hz pacing ($\mathrm{CL} =
+2000.0$\,ms, \texttt{if.g} $= 0$ for 1:1 capture, matching adult CiPA \cite{dutta2017}),
+which gives baseline $\mathrm{APD}_{90} = 556.8$\,ms and $q_{\mathrm{Net}} = +0.617$\,C/F.
+Both Paci-2020 pacing protocols achieved 0 capture failures across all beating doses.
+
+Intracellular $\mathrm{Na}^+$ and $\mathrm{Ca}^{2+}$ equilibrate over minutes under
+$I_{\mathrm{CaL}}$ and $I_{\mathrm{Na}}$ block. We audited pre-pacing at 10, 60, 180,
+and 600\,s across all 28 drugs ($4\times$ free $C_{\max}$) in Kernik-2019. We then
+checked residual 600\,s to 1200\,s drift on the five largest drifters in Kernik-2019,
+Paci-2013, and Paci-2020. All primary simulations use 600\,s pre-pacing.
+
+\subsection{Static Hill block and audited pharmacological input tables}\label{sec:inputs}
+
+For each channel $i \in \{I_{\mathrm{Kr}}, I_{\mathrm{CaL}}, I_{\mathrm{Na}}\}$,
+fractional block at free concentration $c$ follows the Hill equation ($I_{\mathrm{Ks}}$
+and $I_{\mathrm{NaL}}$ enter sensitivity runs):
+\begin{equation}\label{eq:hill}
+b_i(c) = \frac{1}{1 + \left(\mathrm{IC}_{50,i} / c\right)^{h_i}}, \qquad
+g_i(c) = g_{i,0}\bigl[1 - b_i(c)\bigr],
+\end{equation}
+where $\mathrm{IC}_{50,i}$ is the half-maximal inhibitory concentration and $h_i$ is
+the Hill slope. Channels without measurable block receive $b_i(c) = 0$. This static
+conductance model omits the six-state Markov hERG trapping kinetics of Li et al.\
+\cite{li2017}.
+
+All pharmacological inputs trace to primary files in the official FDA/CiPA
+\texttt{Model-Validation-2018} repository (commit \texttt{a0924b5} \cite{li2019}). Free
+therapeutic $C_{\max}$ values and consensus TdP risk classes come from
+\texttt{AP\_simulation/data/newCiPA.csv} (columns \texttt{therapeutic} and
+\texttt{CiPA}). The 28 drugs split into 12 training drugs (4 High, 4 Intermediate, 4 Low) and 16
+blinded validation drugs (4 High, 7 Intermediate, 5 Low). Non-hERG potencies
+($I_{\mathrm{CaL}}$, peak $I_{\mathrm{Na}}$, $I_{\mathrm{NaL}}$) come from FDA manual
+patch-clamp tables \texttt{Hill\_Fitting/data/manual\_trainingdrug\_block.csv} (Crumb et
+al., 2016 \cite{crumb2016}) and \texttt{manual\_validationdrug\_block.csv} (Li et al.,
+2019 \cite{li2019}).
+
+Auditing \texttt{newCiPA.csv} exposed a trap for downstream users: two auxiliary hERG
+columns (\texttt{wendyhERGIC50} and \texttt{hERGIC50}) are never read by the official
+FDA \texttt{AP\_simulation.R} script. Comparison against raw experimental files showed
+that \texttt{hERGIC50} is a static Hill fit to the manual patch-clamp tables across all
+28 drugs, not a dynamic-trapping parameter. By contrast, \texttt{wendyhERGIC50} matches
+\texttt{Li2017\_IC50.csv} on the 12 training drugs and encodes zero on nifedipine and
+nitrendipine. It is also tenfold less potent than primary FDA White Oak recordings on
+astemizole ($33.3$\,nM vs.\ $3.27$\,nM; five-lab ICH S7B manual patch $2.0$\,nM
+\cite{five_lab2025}) and ibutilide ($35.5$\,nM vs.\ $3.45$\,nM). We excluded
+\texttt{wendyhERGIC50} and ran every analysis across two protocol-consistent primary hERG
+tables:
+\begin{enumerate}
+\item \textbf{White Oak Milnes (\texttt{WO}, primary)}: static Hill fits
+($\mathrm{IC}_{50}$, $h$) to end-of-pulse sweep-10 FDA White Oak Milnes data
+(\texttt{WO\_hERG\_block.csv} for training; \texttt{hERG\_fitting/data/*.csv} for
+validation; astemizole $3.27$\,nM, ibutilide $3.45$\,nM).
+\item \textbf{Manual Patch (\texttt{MAN}, secondary)}: static Hill fits to
+\texttt{manual\_trainingdrug\_block.csv} and \texttt{manual\_validationdrug\_block.csv}
+across all 28 drugs (astemizole $10.1$\,nM, ibutilide $14.8$\,nM).
+\end{enumerate}
+
+Table~\ref{tab:s1_inputs} lists all audited per-drug potencies ($I_{\mathrm{Kr}}$,
+$I_{\mathrm{CaL}}$, peak $I_{\mathrm{Na}}$, $I_{\mathrm{NaL}}$), Hill slopes, free
+$C_{\max}$, source files, and the deprecated \texttt{wendyhERGIC50} column. Unconstrained Milnes fits yield shallow slopes ($h < 0.50$) on five drugs: risperidone
+$0.37$, pimozide $0.39$, domperidone $0.40$, droperidol $0.42$, and disopyramide $0.49$.
+Because shallow slopes inflate sub-$\mathrm{IC}_{50}$ hERG block, we also ran fixed
+$h = 1.0$ sensitivity simulations in both Kernik-2019 and Paci-2020 on \texttt{WO} and
+\texttt{MAN}. An automated check suite (\texttt{provenance\_check\_v2.py}) verifies 364
+primary-file assertions and exits with status 0.
+
+\subsection{Risk metrics, comparators, and statistical design}\label{sec:metrics}
+
+We scored eight AP configurations across Kernik-2019, Paci-2013, and Paci-2020. These
+include spontaneous, 1.0\,Hz $g_f=0$, and 1.25\,Hz Kernik-2019, multi-channel and
+$g_{\mathrm{Kr}}$-only Paci-2013, and four-channel, three-channel, and
+$g_{\mathrm{Kr}}$-only Paci-2020. For each model, drug risk at $1$--$4\times$ free
+$C_{\max}$ is maximum fractional $\mathrm{APD}_{90}$ prolongation,
+$\max_{m\in\{1,2,3,4\}} [\mathrm{APD}_{90}(m C_{\max}) - \mathrm{APD}_{90,0}] /
+\mathrm{APD}_{90,0}$. Sustained depolarization without repolarization (mean voltage
+above $\mathrm{MDP}_0 + 20$\,mV or $>50\%$ of the trace above $-20$\,mV) is scored as
+repolarization collapse with a fixed $+2.0$ ceiling ($+200\%$ prolongation, $3\times$
+baseline $\mathrm{APD}_{90}$). Quiescence near $\mathrm{MDP}_0$ receives $0.0$.
+
+We compared these AP models against three non-ODE scores and one charge biomarker on the
+exact same drug panel and hERG tables:
+\begin{enumerate}
+\item \textbf{Plain hERG margin}: $-\log_{10}(\mathrm{IC}_{50,\mathrm{hERG}} / C_{\max})$
+\cite{redfern2003,gintant2011}, requiring one division per drug and zero ODE integration.
+\item \textbf{Three-channel $B_{\mathrm{net}}$} (\texttt{Bnet\_3ch}):
+$\frac{1}{4}\sum_{m=1}^{4} [b_{\mathrm{Kr}}(m C_{\max}) - b_{\mathrm{CaL}}(m C_{\max}) - b_{\mathrm{Na}}(m C_{\max})]$
+\cite{mistry2018}. It averages block over $1$--$4\times$ free $C_{\max}$ using the exact
+three channels supplied to Kernik-2019 and Paci-2013.
+\item \textbf{Four-channel $B_{\mathrm{net}}$} (\texttt{Bnet\_4ch}): adds
+$-b_{\mathrm{NaL}}(m C_{\max})$ inside the same $1$--$4\times$ average \cite{mistry2018},
+unlike the non-saturating $1/\mathrm{IC}_{50}$ sum of Han et al.\ \cite{han2019}. To
+exclude formula bias, we tested all eight combinations of \texttt{mean} vs.\ \texttt{max}
+aggregation, fitted $h_i$ vs.\ $h=1$, and three vs.\ four channels.
+\item \textbf{Beat-integrated $q_{\mathrm{Net}}$}: integrated net outward charge over
+one beat, $q_{\mathrm{Net}} = \int (I_{\mathrm{Kr}} + I_{\mathrm{Ks}} + I_{\mathrm{K1}}
++ I_{\mathrm{to}} + I_{\mathrm{CaL}} + I_{\mathrm{NaL}})\,dt$ in $\mathrm{C/F} =
+\mu\mathrm{C}/\mu\mathrm{F}$. Late sodium is $I_{\mathrm{NaL}} = 0$ in Kernik-2019 and
+native in Paci-2020. We tested $q_{\mathrm{Net}}$ across all three Kernik-2019 protocols and three Paci-2020
+protocols (spontaneous, 1.0\,Hz, and 0.5\,Hz $g_f=0$). Lower $q_{\mathrm{Net}}$ marks
+reduced repolarization reserve \cite{dutta2017}. We therefore scored worst-dose
+$-\min_{m\in\{1..4\}} q_{\mathrm{Net}}$ and CiPA mean
+$-\frac{1}{4}\sum_{m=1}^{4} q_{\mathrm{Net}}$. Each score ran raw and with collapse
+overrides ($+10$\,C/F collapse, $-10$\,C/F quiescence, or $-q_{\mathrm{Net},0}$ fallback
+in spontaneous Paci-2020). For Paci-2020 $\mathrm{APD}_{90}$, we also tested excluding
+quiescent doses from the $1$--$4\times$ maximum, using $0.0$ only when all four doses
+arrest.
+\end{enumerate}
+
+Following diagnostic evaluation standards
+\cite{zweig1993,altman1994_jnci,deeks2004,leeflang2008_cc,bossuyt2015}, our primary
+metric is \textbf{threshold-free ordinal concordance (c-index)} across discordant class
+pairs (High $>$ Intermediate $>$ Low) on the \textbf{16-drug blinded validation set}. We
+also report all-28 c-index, pairwise binary AUCs (High vs.\ rest, Low vs.\ rest, High
+vs.\ Low), and 95\% unstratified bootstrap CIs over drugs. We used 10,000 bootstrap resamples for the primary five classifiers, Paci-2020, and
+1.0\,Hz Kernik-2019. We used 5,000 resamples for Paci-2013, 1.25\,Hz Kernik-2019, and
+spontaneous Kernik $q_{\mathrm{Net}}$. Pairwise model differences use two-sided paired
+bootstrap over drugs, reported as unadjusted exploratory $p$-values alongside
+mechanistic current sweeps.
+
+Threshold-free c-index evaluation avoids cutpoint optimism on $n=12$ training drugs
+\cite{altman1994_jnci,leeflang2008_cc}. Whenever thresholded calls are reported,
+cutpoint pairs $(c_{\mathrm{lo}}, c_{\mathrm{hi}})$ were fitted exclusively on the 12
+training drugs before scoring the 16 blinded drugs \cite{li2020_cpt}. We enumerate every
+training-optimal cutpoint pair to measure tie degeneracy. Tables~\ref{tab:s3_cm_lr}--\ref{tab:s4_lrs}
+report full $3\times 3$ confusion matrices, training-12 and blind-16 quadratically weighted
+kappa (QWK), a trivial always-Intermediate baseline, and all-28 score-tertile likelihood
+ratios ($\mathrm{LR}_{\mathrm{High}}$ and $\mathrm{LR}_{\mathrm{Low}}$ \cite{deeks2004}).
+
+To test active hERG-blocking metabolites \cite{leishman2020_jptm,alvarezbaron2025}, we
+ran two sensitivity analyses. First, we excluded astemizole, risperidone, and
+clarithromycin ($n=25$ all, $n=13$ blind). Second, we applied multiplicative Bliss-independent parent-plus-metabolite block,
+$b_{\mathrm{tot}} = 1 - [1-b_p(m C_p)][1-b_m(m C_m)]$, with $h=1$ when slopes were
+unreported. For \texttt{Plain\_Margin}, we used the effective margin
+$\log_{10}(C_p/\mathrm{IC}_{50,p} + C_m/\mathrm{IC}_{50,m})$. Astemizole paired parent $\mathrm{IC}_{50}=2.0$\,nM ($0.009$\,nM free $C_{\max}$) with
+desmethylastemizole $3.8$\,nM ($0.40$\,nM). Risperidone paired $170.0$\,nM ($1.1$\,nM)
+with 9-hydroxyrisperidone $420.0$\,nM ($9.0$\,nM). Clarithromycin paired $51{,}300$\,nM
+($1{,}760$\,nM) with 14-hydroxyclarithromycin $218{,}200$\,nM ($430$\,nM).
+
+\subsection{Concentration-matched continuous datasets}\label{sec:cont_methods}
+
+\textbf{Blinova et al.\ (2018) \cite{blinova2018}.} We extracted drug- and
+vehicle-corrected field-potential duration changes ($\Delta\Delta\mathrm{FPD}_c$) and
+early afterdepolarization (EAD) annotations from \texttt{Blinova\_etal\_2018\_data.xlsx}
+(28 drugs $\times$ 4 doses). Every model and figure uses one two-step aggregation:
+site-median $\Delta\Delta\mathrm{FPD}_c$ across sites and platforms per drug-dose pair
+(with site-mean sensitivity verified), then the four-dose drug mean ($n=28$). Blinova et
+al.'s dose indices ($1$--$4$) are \textit{not} $1$--$4\times$ free $C_{\max}$. Nominal
+MEA assay concentrations in Blinova Supplemental Table~2 span $0.001\times$ to
+$384.6\times$ (astemizole) CiPA clinical free $C_{\max}$ (Table~\ref{tab:s2_concs}).
+Every simulation runs at those exact nanomolar concentrations.
+
+In continuous drug-mean summaries, collapsing doses receive the $+200\%$ ceiling
+($2.0 \times \mathrm{APD}_{90c,0}$) and quiescent doses receive $0.0$\,ms. Because 21 of
+28 drugs collapse at $\ge 1$ Blinova dose in Kernik-2019 and 14 of 28 show quiescence in
+Paci-2020, we also report beating-only sensitivity averaging only beating doses.
+Single-cell intracellular $\mathrm{APD}_{90}$ and syncytial extracellular
+$\mathrm{FPD}_c$ are related but non-equivalent endpoints. We apply Fridericia rate correction $\mathrm{APD}_{90c} = \mathrm{APD}_{90} /
+(\mathrm{CL}/1000)^\alpha$ with $\alpha = 1/3$ as primary \cite{fridericia1920}. We also
+test exponents $\alpha \in \{0, 0.20, 1/3, 0.50\}$ spanning uncorrected $\mathrm{APD}_{90}$
+to Bazett.
+
+Because four doses per drug are repeated measures, primary rank inference uses drug-mean
+responses ($n=28$) with 10,000-resample 95\% bootstrap CIs and paired bootstrap
+$p$-values over drugs. Per-dose and pooled 112-point correlations are secondary
+diagnostics. Direction agreement is tested at the drug level (exact McNemar test) across
+exploratory 0, 5, and 10\,ms measured-side and two-sided deadbands. The 5\,ms filter was
+not pre-specified and excludes loratadine, the sole drug with zero EAD annotations in
+Blinova et al.
+
+\textbf{Lee et al.\ (2025) \cite{lee2025}.} We manually transcribed all numeric mean
+$\Delta\mathrm{FPD}$ and $\Delta\mathrm{FPD}_c$ values from Supplemental Tables S2--S4
+of Lee et al.\ (28 drugs $\times$ 8 doses = 224 entries). Four Blinova-matched doses
+yield 100 measurable cells, and four $C_{\max}$-ratio doses ($0.1\times$, $1\times$,
+$10\times$, $100\times$) yield 96 measurable cells. Lee's $C_{\max}$-ratio series uses
+rounded Blinova $C_{\max}$ nominals (terfenadine $0.3$\,nM vs.\ Blinova $0.286$\,nM, not
+\texttt{newCiPA.csv} $4.0$\,nM). Its Blinova-matched doses agree with Blinova Table~S2
+within $\le 6.3\%$ (maximum rounding difference on dofetilide $c_3$, $3.0$ vs.\
+$3.2$\,nM). Every simulation runs at Lee's exact transcribed nanomolar doses, reporting
+drug-mean Spearman $\rho$ with 95\% bootstrap CIs, per-dose correlations with cell
+counts, and 10-drug subset direction agreement.
+
+\subsection{Uncertainty sweeps, Monte Carlo assay noise, and failure audits}\label{sec:fail_methods}
+
+We executed four diagnostic failure audits at 600\,s steady state:
+\begin{enumerate}
+\item \textbf{Exposure sweeps and Monte Carlo potency noise.} We ran deterministic
+scaling of free $C_{\max}$ ($0.5\times$--$2.0\times$) and hERG $\mathrm{IC}_{50}$
+($0.2\times$--$5.0\times$). For inter-laboratory noise propagation, we drew noisy
+log-normal potencies $\log_{10}(\mathrm{IC}_{50,\mathrm{noisy}}) \sim \mathcal{N}(
+\log_{10}\mathrm{IC}_{50}, \sigma_{\log 10}^2)$ across all measured channels under two
+regimes. Regime one sets $\sigma_{\log 10} = \log_{10}(5)/3.92 = 0.178$ (fivefold 95\% spread,
+matching multi-lab patch clamp \cite{ridder2020,five_lab2025}). Regime two sets
+$\sigma_{\log 10} = \log_{10}(5)/1.96 = 0.357$ ($0.2\times$--$5\times$ 95\% spread).
+We ran 500 draws for algebraic models. We also ran 40 paired 28-drug panels per regime
+across Kernik-2019 and Paci-2020 (17,920 steady-state runs total; 8,960 per regime).
+
+\item \textbf{Population-of-models calibration.} We simulated $N=20$ healthy beating
+Kernik-2019 cells on \texttt{WO} hERG inputs under both independent and uniformly
+correlated ($\rho=1.0$) log-normal conductance variation ($\sigma = 0.25$, 2,240
+steady-state runs per mode \cite{britton2013,passini2017}). Global scaling varied all
+eight channel conductances while leaving pumps and exchangers ($I_{\mathrm{NaK}}$,
+$I_{\mathrm{NaCa}}$, $I_{\mathrm{PCa}}$) unscaled, verified against Doss et al.\
+\cite{doss2012} experimental hiPSC-CM ranges. To separate conductance scatter from degenerate thresholds, we scored reliability bands
+(exact Clopper-Pearson 95\% CIs) on All-28 and Blind-16 splits across three cutpoint
+sets. Those sets were the first Training-12 optimum ($-0.083, +0.344$), a non-degenerate
+Training-12 optimum ($+0.328, +0.794$), and All-28 population-median tertiles
+($+0.135, +0.295$). Unlike the first optimum, the non-degenerate optimum predicts
+Low-risk calls.
+
+\item \textbf{Channel extensions.} We added $I_{\mathrm{Ks}}$ from the secondary
+\texttt{newCiPA.csv} columns (\texttt{IKsIC50}, \texttt{IKsh}, not refit). We also added an O'Hara-Rudy-style \cite{ohara2011} $I_{\mathrm{NaL}}$ current
+($I_{\mathrm{NaL}} = g_{\mathrm{NaL}} m_L h_L (V - E_{\mathrm{Na}})$). Steady-state
+gates follow $m_{L,\infty} = [1+\exp(-(V+42.85)/5.264)]^{-1}$ and $h_{L,\infty} =
+[1+\exp((V+87.1)/7.488)]^{-1}$, with $\tau_{mL}=1.5$\,ms and $\tau_{hL}=600$\,ms
+wired into voltage and intracellular $\mathrm{Na}^+$. We tested both $g_{\mathrm{NaL}} =
+0.10$\,nS/pF and a calibrated $0.015$\,nS/pF, refitting cutpoints at each baseline.
+
+\item \textbf{Inverse mechanism-recovery self-test.} We tested identifiability across all
+28 drugs at $1\times$ and $4\times$ free $C_{\max}$ (56 targets). Each target was
+inverted from a five-biomarker AP vector ($\mathrm{APD}_{90}$, $\mathrm{APD}_{50}$,
+$\mathrm{MDP}$, $\mathrm{d}V/\mathrm{d}t_{\max}$, beat rate) via baseline-normalized
+RMSE, $\sqrt{\frac{1}{5}\sum_{k=1}^5 [(y_k - \hat{y}_k)/|y_{k,0}|]^2}$. The 600\,s grid spanned 594 hypotheses over six conductances ($g_{\mathrm{Kr}}$,
+$g_{\mathrm{CaL}}$, $g_{\mathrm{Na}}$, $g_{\mathrm{Ks}}$, $g_{\mathrm{K1}}$,
+$g_{\mathrm{to}}$) without parsimony penalty. It contained 54 single-channel points (scales $0.10$--$0.90$ by $0.10$). It also tested
+540 channel pairs across six conductance scales: $0.15, 0.30, 0.50, 0.70, 0.85, 0.95$.
+\end{enumerate}
+
+\section{Results}\label{sec:results}
+
+\subsection{Short 10\,s pre-pacing fails to reach a converged limit cycle}\label{sec:conv}
+
+Extending pre-pacing from 10\,s to 600\,s at $4\times$ free $C_{\max}$ left all five
+collapsing drugs unchanged: bepridil, dofetilide, ibutilide, quinidine, and vandetanib.
+Across beating drugs, however, 10\,s pre-pacing left large transients
+(Figure~\ref{fig:conv}). Between 10\,s and 600\,s, 22 of 23 beating drugs drifted by $>5$\,ms in
+$\Delta\mathrm{APD}_{90c}$ (vs.\ $-0.03$\,ms baseline drift). Twelve of 23 also drifted
+by $>5$\,ms in uncorrected $\mathrm{APD}_{90}$. The largest $\Delta\mathrm{APD}_{90c}$ shifts were verapamil $+71.9$\,ms, domperidone
+$+65.5$\,ms, diltiazem $+45.0$\,ms, nifedipine $+33.0$\,ms, and pimozide $+31.0$\,ms.
+Raw $\mathrm{APD}_{90}$ shifted by up to $+44.0$\,ms and cycle length shortened by up
+to $-288.5$\,ms. Strong $I_{\mathrm{CaL}}$ blockers drifted most because intracellular
+$\mathrm{Ca}^{2+}$ and $\mathrm{Na}^+$ unload over minutes.
+
+Extending pre-pacing from 600\,s to 1200\,s confirmed convergence in Kernik-2019 and
+Paci-2020. Across the five largest drifters in Kernik-2019, $\mathrm{APD}_{90}$ shifted
+by only $-0.17$ to $+1.06$\,ms between 600\,s and 1200\,s. Individual shifts were
+verapamil $-0.04$\,ms, domperidone $+0.23$\,ms, diltiazem $-0.003$\,ms, nifedipine
+$-0.17$\,ms, and pimozide $+1.06$\,ms. In Paci-2020, pimozide shifted by $+1.31$\,ms
+while the other four drugs stayed quiescent at both durations.
+
+In slower-beating Paci-2013 ($\mathrm{CL} = 1606$\,ms, $\approx 370$ beats in 600\,s),
+domperidone converged ($+0.13$\,ms). Strong $I_{\mathrm{CaL}}$ blockers in Paci-2013
+still drifted between 600\,s and 1200\,s: verapamil $+6.1$\,ms, pimozide $-16.8$\,ms,
+nifedipine $+17.8$\,ms, and diltiazem $+21.2$\,ms. Slow-spontaneous models thus retain
+residual transients even after 10\,min. All downstream analyses use 600\,s pre-pacing.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_convergence.pdf}
+\caption{\textbf{Limit-cycle convergence audit in Kernik-2019 at $4\times$ free
+$C_{\max}$ (White Oak hERG inputs).} (A) Fridericia-corrected $\Delta\mathrm{APD}_{90c}$
+drift from 10\,s to 600\,s pre-pacing across all 23 beating drugs (five drugs collapse
+at both durations); 22 of 23 exceed 5\,ms, led by calcium-channel blockers and
+domperidone. (B) Raw $\mathrm{APD}_{90}$ trajectories from 10\,s to 1200\,s for the
+five largest drifters, stabilizing within $\le 1.1$\,ms between 600\,s and 1200\,s.}
+\label{fig:conv}
+\end{figure}
+
+\subsection{Simple algebraic $B_{\mathrm{net}}$ matches all three hiPSC-CM ODE models}\label{sec:class}
+
+Table~\ref{tab:class} and Figure~\ref{fig:class}A report threshold-free classification
+across all 20 evaluated variants (11 plotted in Figure~\ref{fig:class}A) at 600\,s steady
+state. On the primary blinded 16-drug split under White Oak inputs, \texttt{Bnet\_4ch}
+and \texttt{Bnet\_3ch} achieve the highest ordinal concordance. Both score c-index
+$0.95$ (95\% CI $0.84$--$1.00$), with Low vs.\ rest AUC $0.98$ and High vs.\ Low AUC
+$1.00$ (full pairwise AUCs in Table~\ref{tab:s3_cm_lr}). Performance stays tightly
+grouped across all eight $B_{\mathrm{net}}$ variants (\texttt{mean} vs.\ \texttt{max},
+fitted $h_i$ vs.\ $h=1$, three vs.\ four channels). Blind-16 c-index spans $0.92$--$0.95$ on \texttt{WO} and $0.84$--$0.87$ on \texttt{MAN}.
+All-28 c-index spans $0.88$--$0.93$ on \texttt{WO} and $0.83$--$0.91$ on \texttt{MAN}.
+Four-channel \texttt{max} $B_{\mathrm{net}}$ scores slightly higher on all-28 ($0.93$
+\texttt{WO}, $0.91$ \texttt{MAN}) than our canonical \texttt{mean} choice.
+
+Spontaneous multi-channel hiPSC-CM models sit slightly lower on the blinded split:
+\texttt{Kernik\_MC} scores $0.92$, \texttt{Paci-2013 MC} $0.92$, and \texttt{Paci-2020
+MC (4-ch)} $0.88$ ($0.87$ excluding quiescent doses). External pacing lifts Paci-2020
+$\mathrm{APD}_{90}$ c-index to $0.93$ at 1.0\,Hz and $0.94$ at 0.5\,Hz ($g_f=0$).
+All-28 c-index reaches $0.90$ on \texttt{WO} and $0.85$--$0.86$ on \texttt{MAN}. That
+matches \texttt{Bnet\_4ch} ($p = 0.81$--$1.00$
+blind; $p = 0.80$--$1.00$ all-28) without exceeding it. No pairwise test against
+\texttt{Bnet\_4ch} among the APD-based, paced Paci-2020 $q_{\mathrm{Net}}$, and
+algebraic scores reaches significance. Paired $p$-values span $0.16$--$1.00$ on
+\texttt{WO} and $0.40$--$1.00$ on \texttt{MAN} (blind), and $0.37$--$1.00$ overall.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Threshold-free ordinal discrimination (c-index, 95\% bootstrap CI)
+and blinded paired comparisons across 20 evaluated variants at 600\,s steady state.}
+Primary assessment is the 16-drug blinded validation split. Unadjusted exploratory
+paired bootstrap $p$-values compare each model's blind-16 c-index against four-channel
+$B_{\mathrm{net}}$. The rightmost column reports verapamil's continuous \texttt{WO}
+score on each model's native scale (avoiding Training-12 cutpoint leakage; lower values
+indicate lower risk). Trivial always-Intermediate baseline: 7/16 blind (11/28 all),
+$\mathrm{QWK}=0.00$.}
+\label{tab:class}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Model & \multicolumn{2}{c}{Blind-16 c-index (95\% CI)} & \multicolumn{2}{c}{All-28 c-index (95\% CI)} & \multicolumn{2}{c}{Blind $p$ vs.\ $B_{\mathrm{net}}$ (4-ch)} & Verapamil \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & WO & MAN & WO & MAN & WO & MAN & (WO score) \\
+\midrule
+$B_{\mathrm{net}}$ (4-ch, mean Hill) & \textbf{0.95} (0.84--1.00) & 0.86 (0.69--0.97) & 0.89 (0.75--0.99) & \textbf{0.85} (0.73--0.95) & -- & -- & $-0.105$ \\
+$B_{\mathrm{net}}$ (3-ch, mean Hill) & \textbf{0.95} (0.84--1.00) & 0.84 (0.68--0.96) & 0.88 (0.74--0.97) & 0.85 (0.69--0.96) & 1.00 & 1.00 & $-0.080$ \\
+Paci-2020 MC (4-ch, 0.5\,Hz, $g_f=0$) & 0.94 (0.81--1.00) & 0.86 (0.62--1.00) & \textbf{0.90} (0.77--0.98) & \textbf{0.85} (0.70--0.97) & 1.00 & 1.00 & $+0.082$ \\
+Paci-2020 MC (4-ch, 1.0\,Hz) & 0.93 (0.80--1.00) & 0.84 (0.63--0.99) & 0.87 (0.72--0.97) & 0.83 (0.68--0.95) & 0.81 & 1.00 & $+0.081$ \\
+Paci-2020 MC (4-ch, spont.) & 0.88 (0.71--0.99) & 0.77 (0.55--0.94) & 0.88 (0.74--0.97) & 0.80 (0.64--0.92) & 0.16 & 0.40 & $0.000^\star$ \\
+Paci-2020 MC (3-ch, spont.) & 0.88 (0.71--0.99) & 0.77 (0.55--0.94) & 0.87 (0.73--0.97) & 0.80 (0.64--0.92) & 0.16 & 0.40 & $0.000^\star$ \\
+Paci-2020 $g_{\mathrm{Kr}}$ (spont.) & 0.93 (0.80--1.00) & \textbf{0.88} (0.69--1.00) & 0.82 (0.66--0.95) & 0.80 (0.63--0.93) & 0.80 & 0.83 & $+0.442$ \\
+Paci-2013 MC (3-ch, spont.) & 0.92 (0.75--1.00) & 0.78 (0.54--0.96) & 0.87 (0.73--0.97) & 0.81 (0.65--0.95) & 0.81 & 0.71 & $-0.014$ \\
+Paci-2013 $g_{\mathrm{Kr}}$ (spont.) & 0.93 (0.80--1.00) & \textbf{0.88} (0.69--1.00) & 0.82 (0.66--0.95) & 0.80 (0.63--0.93) & 0.80 & 0.83 & $+0.595$ \\
+Kernik-2019 MC (spont.) & 0.92 (0.78--1.00) & 0.87 (0.65--1.00) & 0.84 (0.70--0.95) & 0.81 (0.65--0.93) & 0.68 & 0.93 & $+0.284$ \\
+Kernik-2019 $g_{\mathrm{Kr}}$ (spont.) & 0.92 (0.78--1.00) & \textbf{0.88} (0.69--1.00) & 0.81 (0.65--0.93) & 0.80 (0.62--0.93) & 0.61 & 0.83 & $+0.414$ \\
+Kernik-2019 Paced (1.0\,Hz, $g_f=0$) & 0.90 (0.76--1.00) & 0.87 (0.67--1.00) & 0.82 (0.66--0.94) & 0.80 (0.63--0.94) & 0.52 & 0.94 & $+0.346$ \\
+Kernik-2019 Paced (1.25\,Hz) & 0.90 (0.76--1.00) & 0.87 (0.67--1.00) & 0.81 (0.66--0.94) & 0.80 (0.64--0.94) & 0.52 & 0.94 & $+0.396$ \\
+Plain hERG Margin & 0.90 (0.76--1.00) & 0.87 (0.65--1.00) & 0.80 (0.63--0.93) & 0.77 (0.58--0.92) & 0.53 & 0.93 & $-0.562$ \\
+Paci-2020 $q_{\mathrm{Net}}$ (6-current, 1.0\,Hz) & 0.93 (0.80--1.00) & 0.80 (0.56--0.96) & 0.88 (0.74--0.98) & 0.81 (0.65--0.94) & 0.82 & 0.71 & $-0.317$ \\
+Paci-2020 $q_{\mathrm{Net}}$ (6-current, 0.5\,Hz) & 0.86 (0.61--1.00) & 0.76 (0.49--0.95) & 0.86 (0.71--0.98) & 0.80 (0.62--0.94) & 0.70 & 0.48 & $-0.627$ \\
+Kernik-2019 $q_{\mathrm{Net}}$ (spont.) & 0.73 (0.48--0.93) & 0.72 (0.47--0.93) & 0.82 (0.66--0.95) & 0.77 (0.59--0.91) & \textbf{0.006} & 0.07 & $-0.106$ \\
+Kernik-2019 $q_{\mathrm{Net}}$ (1.0\,Hz, $g_f=0$) & 0.71 (0.43--0.93) & 0.69 (0.41--0.91) & 0.80 (0.62--0.94) & 0.73 (0.53--0.90) & \textbf{0.007} & \textbf{0.03} & $-0.110$ \\
+Kernik-2019 $q_{\mathrm{Net}}$ (1.25\,Hz) & 0.72 (0.45--0.93) & 0.70 (0.42--0.92) & 0.80 (0.63--0.94) & 0.75 (0.55--0.91) & \textbf{0.007} & 0.07 & $-0.091$ \\
+Paci-2020 $q_{\mathrm{Net}}$ (6-current, spont.)$^\dagger$ & 0.19 (0.05--0.41) & 0.24 (0.08--0.48) & 0.33 (0.15--0.52) & 0.34 (0.18--0.52) & \textbf{$<$0.001} & \textbf{0.001} & $-0.616$ \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\raggedright{\scriptsize $^\star$Spontaneous Paci-2020 verapamil shortens $-12.0\%$ at $1\times$ and arrests quiescently at $2$--$4\times$ ($0.000$ under quiescence$\to 0$; $-0.120$ beating-only, rank 2/28 in both). $^\dagger$Spontaneous Paci-2020 $q_{\mathrm{Net}}$ maps quiescent doses to baseline $-q_{\mathrm{Net},0}$ ($-0.616$\,C/F); mapping quiescence to $-10$\,C/F yields blind c-index $0.42$--$0.43$ (still inverted).}
+\end{table}
+
+Three mechanistic tests explain why none of the ODE architectures outperforms $B_{\mathrm{net}}$:
+\begin{enumerate}
+\item \textbf{Beat-integrated $q_{\mathrm{Net}}$ requires fixed-CL pacing in Paci-2020 and fails at every rate in Kernik-2019.}
+In Kernik-2019 (lacking $I_{\mathrm{NaL}}$), White Oak blind-16 c-index drops to
+$0.73$ spontaneously (unadjusted $p = 0.006$ vs.\ \texttt{Bnet\_4ch}, unchanged with
+collapse override). External pacing does not rescue Kernik-2019 $q_{\mathrm{Net}}$. At
+1.0\,Hz ($g_f=0$), blind c-index is $0.71$ on \texttt{WO} ($p = 0.007$) and $0.69$ on
+\texttt{MAN} ($p = 0.030$). At 1.25\,Hz, blind c-index is $0.72$ ($p = 0.007$, raw
+$0.72$). Using the official CiPA mean across $1$--$4\times$ $C_{\max}$ degrades
+Kernik-2019 further: $0.66$ at 1.0\,Hz and $0.67$ at 1.25\,Hz. Raw scores drop to
+$0.64$--$0.65$ ($p = 0.003$).
+
+Sweeping pure $I_{\mathrm{Kr}}$ block from $0\%$ to $92\%$ at 1.25\,Hz explains why
+Kernik-2019 $q_{\mathrm{Net}}$ fails. Up to $50\%$ block, $q_{\mathrm{Net}}$ rises from
+$+0.0834$ (0\%) through $+0.0819$ (20\%) and $+0.0820$ (40\%) to $+0.0904$\,C/F (50\%).
+Spontaneous $0\% \to 50\%$ block likewise increases $q_{\mathrm{Net}}$ from $+0.0897$ to
+$+0.0929$\,C/F. From $60\%$ to $92\%$ block, 1.25\,Hz $q_{\mathrm{Net}}$ drops to
+$+0.0620$, $+0.0592$, $+0.0629$, and $+0.0663$\,C/F. Compensatory $I_{\mathrm{Ks}}$
+($+0.017 \to +0.131$\,C/F) and inactivating $I_{\mathrm{CaL}}$ ($-0.257 \to
+-0.133$\,C/F) outweigh lost $I_{\mathrm{Kr}}$.
+
+In Paci-2020 (native $I_{\mathrm{NaL}}$), spontaneous $q_{\mathrm{Net}}$ fails
+completely. Mapping quiescent doses to baseline $-q_{\mathrm{Net},0}$ gives blind
+c-index $0.19$ on \texttt{WO} ($p < 0.001$) and $0.24$ on \texttt{MAN} ($p = 0.0012$). A
+$-10$\,C/F quiescent override still inverts discrimination ($0.42$--$0.43$ across $-\min$
+and CiPA mean). The cause is a pure cycle-length integration artifact. As
+$I_{\mathrm{Kr}}$ block slows beating ($\mathrm{CL}$ $1711 \to 1884 \to 2071$\,ms at
+0, 50, and 75\% block), diastolic $I_{\mathrm{K1}}$ outward charge grows. That charge
+rises from $+0.709$ to $+0.757$ and $+0.810$\,C/F while $I_{\mathrm{NaL}}$ stays small
+($-0.013$\,C/F), lifting net outward charge ($+0.616 \to +0.636 \to +0.675$\,C/F).
+
+Fixing cycle length via external pacing eliminates that diastolic confound. Across
+0--50\% $I_{\mathrm{Kr}}$ block, 1.0\,Hz $q_{\mathrm{Net}}$ falls monotonically: $+0.308$,
+$+0.284$, $+0.248$, and $+0.242$\,C/F. Diastolic $I_{\mathrm{K1}}$ drops from $+0.316$
+to $+0.072$\,C/F. At 0.5\,Hz, $q_{\mathrm{Net}}$ likewise falls monotonically:
+$+0.617$, $+0.604$, $+0.587$, and $+0.575$\,C/F.
+
+Fixed 1.0\,Hz pacing lifts blind-16 c-index to $0.93$ (all-28 $0.88$ for $-\min$). Using CiPA mean yields $0.82$ with
+collapse override, vs.\ $0.66$ raw ($p = 0.010$). Pacing at 0.5\,Hz reaches $0.86$ blind
+($0.86$--$0.87$ all-28 with override; $0.71$ blind raw). Fixed-CL pacing and collapse
+handling are thus mandatory for hiPSC-CM $q_{\mathrm{Net}}$, yet rescued Paci-2020
+$q_{\mathrm{Net}}$ still trails \texttt{Bnet\_4ch} ($0.93$ vs.\ $0.95$, $p = 0.82$).
+
+\item \textbf{Paci-2013 and Paci-2020 resolve verapamil but still trail or tie
+$B_{\mathrm{net}}$; native $I_{\mathrm{NaL}}$ does not rescue ranolazine.} Both
+Paci-2013 ($-1.4\%$ \texttt{WO}, $-10.0\%$ \texttt{MAN}) and Paci-2020 rank verapamil in
+the lowest risk tier. Spontaneous Paci-2020 shortens $-12.0\%$ at $1\times$ and arrests
+quiescently at $2$--$4\times$ (rank 2/28). Paced Paci-2020 shows $+8.1\%$ prolongation at
+1.0\,Hz and $+8.2\%$ at 0.5\,Hz, ranking fifth to sixth overall. Verapamil's strong
+prolongation in Kernik-2019 ($+28.4\%$ spontaneous, $+34.6\%$ at 1.0\,Hz, $+39.6\%$ at
+1.25\,Hz) is specific to its plateau balance. Under $h=1.0$, verapamil ranks $18/28$ in
+Kernik-2019. In spontaneous Paci-2020, native $I_{\mathrm{NaL}}$ block lowers ranolazine
+prolongation only from $+40.3\%$ (3-ch) to $+38.4\%$ (4-ch), leaving blind-16 c-index
+at $0.88$.
+
+\item \textbf{Shallow White Oak Milnes Hill slopes modestly widen the \texttt{WO}--\texttt{MAN}
+gap without changing conclusions.} Fixing $h = 1.0$ removes sub-$\mathrm{IC}_{50}$
+inflation on shallow-slope drugs; for example, risperidone ($h = 0.37$) drops to $+0.9\%$
+prolongation in Kernik-2019. Under $h = 1.0$, blind-16 c-index moves to $0.89$
+(\texttt{WO}) and $0.86$ (\texttt{MAN}) in Kernik-2019 ($p = 0.38$--$1.00$ vs.\
+\texttt{Bnet\_4ch}). In Paci-2020, $h = 1.0$ gives $0.87$ on \texttt{WO} and $0.83$ on
+\texttt{MAN} ($p = 0.34$--$0.83$). That narrows the \texttt{WO}--\texttt{MAN} gap from
+$0.11$ to $0.05$ without altering conclusions.
+\end{enumerate}
+
+\textbf{Thresholded accuracy and tie degeneracy.}
+Tables~\ref{tab:s3_cm_lr}--\ref{tab:s4_lrs} report fitted cutpoints, Training-12 and
+Blind-16 accuracy, pairwise AUCs, $3\times 3$ confusion matrices, QWK, and All-28 tertile
+likelihood ratios. Fitting two cutpoints on $n=12$ training drugs yields 4 to 67 tied
+optimal pairs per model. Across those ties, blind-16 accuracy swings by 4--6 drugs. It spans 7--11/16 for
+\texttt{Kernik\_MC} on \texttt{WO} and 6--12/16 for \texttt{Kernik\_gKr} on
+\texttt{MAN}. At the first \texttt{WO} training optimum, \texttt{Kernik\_MC} predicts
+zero Low-risk drugs on the blind set, scoring 8/16 ($\mathrm{QWK} = 0.35$) near the
+trivial always-Intermediate baseline of 7/16. By contrast, \texttt{Bnet\_4ch} reaches
+12--14/16 ($\mathrm{QWK} = 0.80$) and \texttt{Bnet\_3ch} reaches 11/16 ($\mathrm{QWK} = 0.78$).
+
+\textbf{Metabolite sensitivity.}
+Excluding the three metabolite-confounded drugs (astemizole, risperidone,
+clarithromycin) leaves rankings and null tests unchanged ($n=25$ all, $n=13$ blind).
+On \texttt{WO} blind-13, \texttt{Bnet\_4ch} scores $0.95$, \texttt{Kernik\_MC} $0.91$,
+and \texttt{Kernik\_gKr} $0.89$ ($p = 0.74$--$1.00$ vs.\ \texttt{Kernik\_MC}).
+Substituting parent-plus-metabolite hERG block yields blind-16 c-indices of $0.93$ for
+\texttt{Bnet\_4ch} and $0.92$ for \texttt{Bnet\_3ch} on \texttt{WO}. Under the same
+substitution, \texttt{Kernik\_MC} and \texttt{Plain\_Margin} score $0.89$, and
+\texttt{Kernik\_gKr} scores $0.88$. All \texttt{MAN} c-indices span $0.84$--$0.88$, and
+every comparison remains null (\texttt{WO} $p = 0.66$--$1.00$; \texttt{MAN} $p =
+0.84$--$1.00$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_classification.pdf}
+\caption{\textbf{Threshold-free ordinal classification and Monte Carlo inter-laboratory
+potency noise.} (A) Blind-16 (filled circles) and all-28 (open squares) ordinal c-index
+with 95\% bootstrap CIs across 11 representative model variants under White Oak hERG
+inputs at 600\,s steady state. Simple $B_{\mathrm{net}}$ scores lead; fixed 1.0\,Hz
+pacing rescues Paci-2020 $q_{\mathrm{Net}}$ ($0.19 \to 0.93$) without exceeding
+$B_{\mathrm{net}}$, while Kernik $q_{\mathrm{Net}}$ remains degraded ($0.73$).
+(B) All-28 c-index distributions (median circle, interquartile box, 5--95\% whiskers)
+under Monte Carlo log-normal potency noise across all measured channels (500 draws for
+algebraic models; 40 paired 28-drug panels each for Paci-2020 and Kernik-2019, with
+individual ODE draws overlaid).}
+\label{fig:class}
+\end{figure}
+
+\subsection{Continuous repolarization readouts: Blinova (2018) and numeric Lee (2025)}\label{sec:cont}
+
+Under unified site-median Blinova aggregation at 600\,s steady state, multi-channel
+\texttt{Kernik\_MC} does not improve drug-mean Spearman correlation over
+\texttt{Kernik\_gKr} (Table~\ref{tab:cont}). Across Blinova et al.\ \cite{blinova2018}
+at true Supplemental Table~2 doses (Table~\ref{tab:s2_concs}), \texttt{WO} drug-mean
+$\rho$ is $0.66$ vs.\ $0.67$ ($p = 0.74$; CIs in Table~\ref{tab:cont}). On
+\texttt{MAN}, $\rho$ is $0.58$ vs.\ $0.59$ ($p = 0.77$). No individual dose level
+separates the two models: $c_1$ gives $0.61$ vs.\ $0.59$ ($p = 0.12$), and $c_2$
+gives $0.64$ vs.\ $0.59$ ($p = 0.16$). High doses match closely too: $c_3$ yields $0.64$
+vs.\ $0.62$ ($p = 0.59$), and $c_4$ yields $0.50$ vs.\ $0.50$ ($p = 0.87$).
+
+Simpler scores and alternate aggregation rules yield the same null result. Plain hERG
+margin ($\rho = 0.60$, $p = 0.71$ vs.\ \texttt{Kernik\_MC}) and three-channel
+$B_{\mathrm{net}}$ ($\rho = 0.51$, $p = 0.27$) do not differ statistically from
+\texttt{Kernik\_MC}. Varying the Fridericia exponent ($\alpha = 0, 0.20, 1/3, 0.50$)
+changes drug-mean $\rho$ by at most $0.01$ ($0.65$--$0.66$). Site-mean Blinova
+aggregation gives the same null pattern: \texttt{Kernik\_MC} $0.62$ vs.\ $0.63$ ($p =
+0.76$), and Paci-2020 $0.51$ vs.\ $0.60$ ($p = 0.66$).
+
+Twenty-one of 28 drugs collapse at $\ge 1$ high Blinova dose in Kernik-2019
+(Figure~\ref{fig:cont}A). Excluding collapsing doses before averaging drops
+\texttt{Kernik\_MC} $\rho$ from $0.66$ to $0.45$ (CI $0.06$--$0.73$). Blinova rank correlation therefore depends heavily on collapse-ceiling encoding.
+
+Across all alternate ODE protocols under site-median targets, correlations stay null (Table~\ref{tab:cont}).
+Paced Kernik-2019 gives $0.63$ vs.\ $0.67$ at 1.0\,Hz ($p = 0.17$). At 1.25\,Hz, it
+gives $0.63$ vs.\ $0.64$ ($p = 0.70$). Paci-2013 scores $0.52$ vs.\ $0.62$ ($p = 0.52$).
+Paci-2020 scores $0.46$ vs.\ $0.62$ ($p = 0.43$). Excluding quiescent doses across 14
+drugs in Paci-2020 yields $\rho = 0.48$ (CI $0.09$--$0.75$).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Concentration-matched continuous repolarization benchmarks at 600\,s
+steady state (White Oak primary hERG inputs, Fridericia $\alpha=1/3$, unified
+site-median Blinova targets).} Primary rank metric is drug-level mean Spearman $\rho$
+with 95\% bootstrap CIs ($n=28$ drugs) and paired drug-level bootstrap $p$-values for
+multi-channel vs.\ nested $g_{\mathrm{Kr}}$-only ($^\dagger$paired $p$ vs.\ spontaneous
+Kernik-2019 MC). CCB shortening counts how many of the four calcium-channel blockers
+(verapamil, diltiazem, nifedipine, nitrendipine) show negative drug-mean
+$\Delta\mathrm{APD}_{90c}$ ($<0$\,ms; identical under $<-5$\,ms) or negative net block
+for $B_{\mathrm{net}}$.}
+\label{tab:cont}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Dataset / Protocol & Model & Drug-mean $\rho$ MC (95\% CI) & Drug-mean $\rho$ $g_{\mathrm{Kr}}$ (95\% CI) & Paired $p$ & CCB shortening \\
+\midrule
+Blinova (2018), true $c_1$--$c_4$ & Kernik-2019 (spont.) & 0.66 (0.38--0.83) & 0.67 (0.37--0.85) & 0.74 & 3/4 (verapamil collapses) \\
+Blinova (2018), true $c_1$--$c_4$ & Kernik-2019 (MAN) & 0.58 (0.27--0.78) & 0.59 (0.30--0.78) & 0.77 & 2/4 \\
+Blinova (2018), true $c_1$--$c_4$ & Kernik-2019 (1.0\,Hz, $g_f=0$) & 0.63 (0.34--0.81) & 0.67 (0.37--0.84) & 0.17 & 1/4 (verapamil collapses) \\
+Blinova (2018), true $c_1$--$c_4$ & Kernik-2019 (1.25\,Hz) & 0.63 (0.34--0.81) & 0.64 (0.34--0.82) & 0.70 & 1/4 (verapamil collapses) \\
+Blinova (2018), true $c_1$--$c_4$ & Paci-2013 (spont.) & 0.52 (0.13--0.79) & 0.62 (0.30--0.82) & 0.52 & \textbf{4/4} (incl.\ verapamil) \\
+Blinova (2018), true $c_1$--$c_4$ & Paci-2020 (4-ch, spont.) & 0.46 (0.06--0.75) & 0.62 (0.30--0.82) & 0.43 & 3/4 (incl.\ verapamil; high-dose quiesc.) \\
+Blinova (2018), true $c_1$--$c_4$ & Plain hERG Margin & 0.60 (0.26--0.82) & -- & 0.71$^\dagger$ & 0/4 (static ratio) \\
+Blinova (2018), true $c_1$--$c_4$ & $B_{\mathrm{net}}$ (3-ch) & 0.51 (0.12--0.77) & -- & 0.27$^\dagger$ & \textbf{4/4} (negative net block) \\
+Lee (2025) Tables S2--S4, Blinova doses & Kernik-2019 (spont.) & 0.70 (0.42--0.86) & 0.71 (0.43--0.87) & 0.77 & Lee-10 dir: 9/10 vs.\ 6/10 \\
+Lee (2025) Tables S2--S4, $C_{\max}$ ratios & Kernik-2019 (spont.) & 0.77 (0.55--0.88) & 0.80 (0.61--0.91) & 0.12 & Lee-10 dir: 8/10 vs.\ 6/10 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+On transcribed numeric Tables S2--S4 of Lee et al.\ \cite{lee2025}, \texttt{Kernik\_MC}
+again ties \texttt{Kernik\_gKr}. At Blinova doses (100 measurable cells), drug-level
+Fridericia $\rho$ is $0.70$ vs.\ $0.71$ ($p = 0.77$). At $C_{\max}$ ratios (96
+measurable cells), $\rho$ is $0.77$ vs.\ $0.80$ ($p = 0.12$; full CIs in
+Table~\ref{tab:cont}). Per-level $C_{\max}$-ratio correlations under \texttt{WO}
+Fridericia are $\rho = 0.19$ at $0.1\times$ ($n=28$) and $0.66$ at $1\times$ ($n=27$).
+At higher doses, $\rho$ is $0.76$ at $10\times$ ($n=26$) and $0.50$ at $100\times$
+($n=15$). No single dose level separates multi-channel from $g_{\mathrm{Kr}}$-only ($p =
+0.13$--$0.80$).
+
+Where multi-channel pharmacology produces a reproducible mechanism-specific signal is
+\textbf{repolarization shortening in calcium-channel blockers} (Figure~\ref{fig:cont}B).
+By construction, $I_{\mathrm{Kr}}$-only block cannot shorten $\mathrm{APD}_{90}$
+($0/7$ Blinova shorteners: chlorpromazine, clozapine, diltiazem, nifedipine,
+nitrendipine, tamoxifen, verapamil). Three-channel $B_{\mathrm{net}}$ already recovers
+the shortening direction sign on all four calcium-channel blockers via negative net
+block. Multi-channel ODEs add quantitative millisecond $\Delta\mathrm{APD}_{90}$
+trajectories and waveform morphology. Adding $I_{\mathrm{CaL}}$ block in Kernik-2019
+recovers shortening on diltiazem, nifedipine, and nitrendipine ($3/7$ Blinova shorteners
+on \texttt{WO}) with one false shortener on near-zero loratadine. Drug-level direction
+agreement is $23/28$ vs.\ $21/28$ (discordant pairs $3$ vs.\ $1$, exact McNemar $p =
+0.625$).
+
+Point-level direction agrees on $92/112$ doses vs.\ $88/112$ for $g_{\mathrm{Kr}}$-only
+($92/112$ two-sided). Under a 5\,ms measured-side deadband, agreement rises to $82/92$
+vs.\ $72/92$ ($78/87$ two-sided). Under a 10\,ms deadband, agreement reaches $70/79$ vs.\
+$60/79$ ($67/75$ two-sided).
+
+External 1.0\,Hz and 1.25\,Hz pacing reduce Kernik-2019 CCB shortening to $1/4$ because
+fast fixed cycle lengths block rate adaptation and alter plateau calcium balance. At
+Blinova's top verapamil dose ($1\,\mu\mathrm{M} = 12.3\times$ CiPA free $C_{\max}$),
+measured $\Delta\Delta\mathrm{FPD}_c$ shortens by $-257.4$\,ms. Kernik-2019 instead
+prolongs across $10$--$100$\,nM and collapses at $1\,\mu\mathrm{M}$
+(Figure~\ref{fig:cont}A--B). By contrast, Paci-2013 beats cleanly at $1\,\mu\mathrm{M}$
+verapamil and shortens across all four calcium-channel blockers (verapamil, diltiazem,
+nifedipine, nitrendipine). Paci-2020 shortens on diltiazem, nifedipine, and verapamil
+before high-dose arrest, while nitrendipine is quiescent across all four Blinova doses.
+On the Lee-10 subset, \texttt{Kernik\_MC} agrees in direction on $9/10$ drugs at Blinova
+doses and $8/10$ at $C_{\max}$ ratios. By contrast, $g_{\mathrm{Kr}}$-only agrees on
+$6/10$, missing those same calcium-channel blockers.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_continuous_blinova_lee.pdf}
+\caption{\textbf{Concentration-matched Blinova (2018) validation and calcium-channel
+blocker dose responses (600\,s steady state, White Oak hERG inputs).}
+(A) Drug-mean measured $\Delta\Delta\mathrm{FPD}_c$ against Kernik-2019 multi-channel
+$\Delta\mathrm{APD}_{90c}$ across all 28 drugs, with drugs collapsing at $\ge 1$
+Blinova dose plotted on a separate off-axis strip rather than at an arbitrary numeric
+ceiling. Neutral encoding reflects beating vs.\ collapse status; CiPA risk classes are
+not color-coded because Blinova et al.\ showed class separation is dose-dependent.
+(B) Dose-response trajectories across the four Blinova concentrations ($c_1$--$c_4$) for
+the four calcium-channel blockers: Paci-2013 (green) tracks measured shortening across
+all four drugs including verapamil, Kernik-2019 multi-channel (blue) recovers three of
+four but prolongs and collapses on verapamil, and $g_{\mathrm{Kr}}$-only (orange) fails
+all four.}
+\label{fig:cont}
+\end{figure}
+
+\subsection{Diagnostic failure modes, exposure sensitivity, and assay noise}\label{sec:fail}
+
+\textbf{Exposure and potency sweeps.}
+Class calls are acutely sensitive to input uncertainty (Figure~\ref{fig:fail}B).
+Sweeping free $C_{\max}$ from $0.5\times$ to $2.0\times$ with frozen cutpoints flips
+11 of 28 drugs. That sweep pushes High-risk false positives from 0 to 6 and lowers all-28
+c-index from $0.85$ to $0.77$.
+
+Sweeping hERG $\mathrm{IC}_{50}$ across the fivefold inter-laboratory window
+($0.2\times$--$5.0\times$ \cite{ridder2020,five_lab2025}) flips 19 of 28 drugs.
+High-risk false positives fall from 12 ($0.2\times$) to 0 ($2\times$--$5\times$).
+Meanwhile, Kernik-2019 overall c-index rises from $0.75$ at $0.2\times$ to $0.84$ at
+$1\times$ and $0.88$ at $5\times$. It then matches \texttt{Bnet\_3ch} and Paci-2020 as
+over-potent hERG block recedes.
+
+\textbf{Monte Carlo inter-laboratory potency noise.}
+Under independent log-normal potency noise across all channels (Figure~\ref{fig:class}B),
+\texttt{Bnet\_4ch} keeps the highest median c-index in both regimes. In regime one
+(fivefold 95\% spread, $\sigma_{\log 10}=0.18$), \texttt{Bnet\_4ch} scores $0.88$
+overall (IQR $0.86$--$0.89$) and $0.94$ blinded. In regime two ($\sigma_{\log 10}=0.36$),
+it scores $0.85$ overall (IQR $0.81$--$0.87$) and $0.90$ blinded. Next is
+\texttt{Bnet\_3ch}, scoring $0.87$ overall (IQR $0.85$--$0.88$) and $0.94$ blinded in
+regime one. In regime two, \texttt{Bnet\_3ch} scores $0.83$ overall (IQR $0.80$--$0.86$)
+and $0.90$ blinded.
+
+Across 40 paired ODE panels in regime one, four-channel Paci-2020 scores $0.86$ overall
+(IQR $0.85$--$0.87$) and $0.87$ blinded. In regime two, Paci-2020 drops to $0.83$
+overall (IQR $0.79$--$0.85$) and $0.85$ blinded. Under regime-one noise,
+\texttt{Kernik\_MC} drops to $0.82$ overall (IQR $0.80$--$0.85$) and $0.90$ blinded. In
+regime two, \texttt{Kernik\_MC} drops to $0.80$ overall (IQR $0.77$--$0.83$) and $0.89$
+blinded. That tracks \texttt{Plain\_Margin} in regime one ($0.80$, IQR $0.78$--$0.81$;
+blinded $0.89$). In regime two, \texttt{Plain\_Margin} gives $0.78$ overall (IQR
+$0.76$--$0.81$) and $0.87$ blinded.
+
+\textbf{Collapse calibration.}
+At $1$--$4\times$ free $C_{\max}$, five drugs trigger repolarization collapse in
+Kernik-2019: bepridil, dofetilide, ibutilide, quinidine, and vandetanib. All five show
+EADs in Blinova et al., where 27 of 28 drugs show at least one EAD across sites and doses
+(only loratadine has zero). The resulting $2\times 2$ Fisher exact test is completely
+uninformative ($p = 1.00$), because a binary collapse flag restates the 96.4\% base rate.
+With only one negative drug, binary ROC AUC is undefined as a population estimator.
+Instead, continuous model severity correlates positively with per-drug experimental EAD
+incidence ($\rho = 0.70$, 95\% CI $0.43$--$0.85$, $p = 3.2\times 10^{-5}$).
+
+\textbf{Population-of-models overconfidence.}
+We tested $N=20$ healthy beating Kernik-2019 cells on \texttt{WO} inputs at 600\,s
+(Figure~\ref{fig:fail}A). Every cell (20 independent and 20 correlated) fell inside all
+four Doss et al.\ \cite{doss2012} experimental bounds. Under the first Training-12
+optimum, deterministic accuracy is $16/28$. Population argmax accuracy is $17/28$
+independent ($r = 0.07$) and $15/28$ correlated ($r = 0.32$). The highest-confidence
+band (agreement $\ge 0.90$) contains 18 drugs with $97.2\%$ mean agreement. Accuracy in
+that band is $12/18$ independent ($66.7\%$, CI $41.0$--$86.7\%$). Correlated accuracy
+is $11/18$ ($61.1\%$, CI $35.8$--$82.7\%$).
+
+Separating cutpoint failure from conductance scatter confirms that overconfidence persists
+across splits and thresholds. On Blind-16 at the first optimum, top-band accuracy is
+$7/11 = 63.6\%$ (CI $30.8$--$89.1\%$ vs.\ $97.3\%$ agreement). Under the non-degenerate
+Training-12 optimum, Blind-16 top-band accuracy is $7/12$ ($58.3\%$, CI $27.7$--$84.8\%$
+vs.\ $97.5\%$ agreement). All-28 top-band accuracy on that optimum is $57.9\%$.
+
+Using All-28 population-median tertiles ($+0.135, +0.295$; distinct from Table~\ref{tab:s4_lrs})
+raises top-band accuracy only to $80.0\%$. Blind-16 reaches $8/10$ (CI $44.4$--$97.5\%$).
+All-28 reaches $12/15$ (CI $51.9$--$95.7\%$ vs.\ $98.0\%$ agreement). Conductance
+variability thus reflects cell-to-cell scatter, not model error, cutpoint failure, or
+potency bias.
+
+\textbf{$I_{\mathrm{Ks}}$ and $I_{\mathrm{NaL}}$ additions.}
+Adding $I_{\mathrm{Ks}}$ block from \texttt{newCiPA.csv} shifts maximum risk score by at
+most $0.0021$ and flips only cisapride. Adding uncalibrated $I_{\mathrm{NaL}}$
+($g_{\mathrm{NaL}} = 0.10$\,nS/pF) inflates baseline $\mathrm{APD}_{90}$ by $+43.3\%$ to
+$592.2$\,ms, confirming thin repolarization reserve in Kernik-2019. Refitting cutpoints
+at that new baseline yields 10/16 blind accuracy (c-index $0.86$ all-28, $0.92$
+blind-16). It calls mexiletine Low but keeps ranolazine Intermediate and verapamil High.
+Scaling $g_{\mathrm{NaL}}$ to $0.015$\,nS/pF yields a $+5.2\%$ baseline shift
+($\mathrm{APD}_{90} = 435.0$\,ms). That calibrated run scores c-index $0.85$ overall
+($0.92$ blinded) and 8/16 blind accuracy, still calling ranolazine, mexiletine, and
+verapamil Intermediate.
+
+\textbf{Inverse mechanism-recovery self-test (identifiability).}
+We tested whether Kernik-2019's five-biomarker AP vector ($\mathrm{APD}_{90}$,
+$\mathrm{APD}_{50}$, $\mathrm{MDP}$, $\mathrm{d}V/\mathrm{d}t_{\max}$, beat rate) can
+invert its own block across 56 targets ($1\times$ and $4\times$ $C_{\max}$). Seven
+targets collapse and three show $<5\%$ block across all channels (loratadine
+$1\times$/$4\times$, tamoxifen $1\times$), leaving 46 measurable targets
+(Figure~\ref{fig:fail}C). A single-channel grid over six conductances identifies
+$24/27$ ($89\%$) true one-channel targets but $0/19$ ($0\%$) two-channel targets.
+
+Expanding to a two-channel pair grid recovers $14/19$ ($74\%$) two-channel targets
+exactly. It also captures the true channel(s) on $41/46$ ($89\%$) targets. However,
+it appends a spurious nuisance $g_{\mathrm{Ks}}$ block on $20/46$ ($43\%$) targets,
+mainly true one-channel hERG blockers. That error reflects biophysical coupling plus
+unpenalized grid interpolation. Without noise or model mismatch, five-biomarker AP
+inversion is not uniquely identifiable.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_failure_modes.pdf}
+\caption{\textbf{Diagnostic failure-mode audit in Kernik-2019 at 600\,s steady state.}
+(A) Population-of-models reliability diagram ($N=20$ independent and correlated cells)
+with exact Clopper-Pearson binomial 95\% CIs; in the $\ge 0.90$ confidence band ($n=18$,
+mean agreement 97.2\%), accuracy is 66.7\% (41--87\%) and 61.1\% (36--83\%).
+(B) High-risk false positives across $0.2\times$--$5\times$ hERG $\mathrm{IC}_{50}$ and
+$0.5\times$--$2\times$ free $C_{\max}$ sweeps. (C) Self-consistency inverse mechanism recovery (five-biomarker AP vector over six
+conductances) across 46 beating targets (56 total minus 7 collapse and 3 $<5\%$ block).}
+\label{fig:fail}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+Three decades of cardiac safety research and a dedicated international consortium since
+2012 have not settled whether multi-channel simulation beats simpler potency rules
+across clinical drugs \cite{redfern2003,mirams2011,mistry2018,li2019,leishman2020_jptm}.
+One 28-drug benchmark cannot settle that question alone. However, this audit establishes
+four concrete findings for groups deploying hiPSC-CM models in early screening.
+
+First, \textbf{simple algebraic net-block scores remain the essential baseline}.
+Extending Mistry \cite{mistry2018} and Han et al.\ \cite{han2019} on audited FDA/CiPA
+inputs, four-channel and three-channel $B_{\mathrm{net}}$ lead the blinded 16-drug
+validation split (c-index $0.95$). They also hold that lead under fivefold Monte Carlo
+inter-laboratory potency noise (Figure~\ref{fig:class}). Neither Kernik-2019, Paci-2013,
+nor Paci-2020 outperforms $B_{\mathrm{net}}$ or separates statistically from plain hERG
+margins on this panel. Any claim that an hiPSC-CM AP model adds classification value
+must therefore benchmark directly against $B_{\mathrm{net}}$ and plain hERG margin using
+threshold-free metrics and paired uncertainty intervals
+\cite{zweig1993,deeks2004,bossuyt2015}.
+
+Second, \textbf{biophysical model structure, pacing protocol, and biomarker choice cannot
+be mixed casually across cell types}. Transplanting CiPA's adult ORd biomarker
+$q_{\mathrm{Net}}$ \cite{dutta2017} onto hiPSC-CM models exposes two failure modes. In
+Kernik-2019 (lacking $I_{\mathrm{NaL}}$), $q_{\mathrm{Net}}$ degrades blinded
+discrimination across every pacing rate: spontaneous, 1.0\,Hz, and 1.25\,Hz, under both
+$-\min$ and CiPA mean. Compensatory $I_{\mathrm{Ks}}$ and inactivating
+$I_{\mathrm{CaL}}$ make beat charge non-monotonic under hERG block. In Paci-2020 (with
+native $I_{\mathrm{NaL}}$), spontaneous $q_{\mathrm{Net}}$ inverts completely (c-index
+$0.19$) because slow cycle lengths integrate extra diastolic outward $I_{\mathrm{K1}}$.
+Fixed-CL external pacing rescues Paci-2020 $q_{\mathrm{Net}}$ to $0.93$ at 1.0\,Hz and
+$0.86$ at 0.5\,Hz, matching but never exceeding $B_{\mathrm{net}}$.
+
+Cross-model comparison across Kernik-2019, Paci-2013 \cite{paci2013}, and Paci-2020
+\cite{paci2020} resolves verapamil's behavior. Verapamil's false prolongation and
+$1\,\mu\mathrm{M}$ collapse stem from Kernik-2019's specific calcium-potassium plateau
+balance, echoing Paci et al.\ \cite{paci2021}. Paci-2020's native $I_{\mathrm{NaL}}$
+lowers ranolazine prolongation only from $+40.3\%$ to $+38.4\%$. On experimental MEA
+assays, multi-channel ODEs supply millisecond $\Delta\mathrm{APD}_{90}$ trajectories
+and waveform shapes for CCB shortening \cite{blinova2018,lee2025}. Three-channel
+$B_{\mathrm{net}}$ already recovers that shortening sign on all four blockers, while
+hERG-only models miss all of them.
+
+Third, \textbf{the CiPA 28-drug risk label cannot act as a neutral, exposure-free
+arbiter}. Expert consensus assigned CiPA classes using hERG potency and clinical QT
+evidence, so labels are not independent of hERG predictors \cite{colatsky2016}. High and
+Intermediate drugs often share one mechanism and differ mainly in clinical exposure at
+onset \cite{leishman2020_jptm}. Scoring every drug on $1$--$4\times$ free $C_{\max}$
+mismatches true hazard windows.
+
+Terfenadine TdP occurs at $14$--$40\times$ exposure under CYP3A4 inhibition
+\cite{leishman2020_jptm}, while astemizole and risperidone act through hERG-blocking
+metabolites \cite{leishman2020_jptm,alvarezbaron2025}. Even for dofetilide, FDA
+labeling \cite{tikosyn_fda} shows TdP incidence falling from $10.5\%$ ($4/38$) at
+$>500\,\mu$g BID and $3.3\%$ ($25/762$) in DIAMOND-CHF. Incidence drops to $0.8\%$ once
+renal and QTc dosing rules apply. Because twofold exposure shifts flip 11/28 calls and
+fivefold $\mathrm{IC}_{50}$ shifts flip 19/28 calls, a risk call without assumed
+exposure and potency provenance is under-specified.
+
+Fourth, \textbf{protocol discipline and diagnostic calibration matter as much as model
+equations}. Ten-second pre-pacing left 22 of 23 beating drugs out of steady state by
+$>5$\,ms (up to $+71.9$\,ms). Unverified summary columns (\texttt{wendyhERGIC50})
+silently introduced a tenfold potency error on astemizole and ibutilide. Matching Blinova
+indices ($1$--$4$) to $1$--$4\times$ $C_{\max}$ instead of Supplemental Table~2's
+nanomolar doses likewise distorted continuous fits. Publishing audited input tables
+(Tables~S1--S2), verifying steady state, reporting threshold-free metrics and likelihood
+ratios (Tables~S3--S4), and auditing population calibration and identifiability
+(Figure~\ref{fig:fail}) convert a fragile single-accuracy score into a reproducible
+benchmark.
+
+\section{Limitations}\label{sec:limits}
+
+This study evaluates static Hill block in three published hiPSC-CM models (Kernik-2019,
+Paci-2013, and Paci-2020). It does not include dynamic state-dependent hERG binding
+\cite{li2017} or adult CiPAORdv1.0 simulation \cite{li2019}. Findings therefore apply
+specifically to static-Hill hiPSC-CM implementations on the 28-drug CiPA panel.
+Unconstrained Milnes fits yield shallow slopes ($h < 0.5$) on five drugs, though fixed
+$h = 1.0$ ODE runs confirm every core conclusion. Simulated $\mathrm{APD}_{90}$ and
+experimental $\mathrm{FPD}_c$ remain distinct observables. Fridericia sensitivity
+($\alpha \in [0, 0.5]$) and fixed pacing (0.5, 1.0, and 1.25\,Hz) rule out
+rate-correction artifacts, yet single-cell models omit tissue conduction and syncytial
+coupling.
+
+Experimental exposure uncertainty also affects continuous fits. Blinova et al.\ tested
+nominal added concentrations in MEA medium; plastic adsorption and serum binding for
+lipophilic drugs (astemizole, pimozide, terfenadine, chlorpromazine, bepridil) can lower
+free well concentrations below nominal levels. That gap likely drives high-dose
+single-cell collapse ($21/28$ drugs in Figure~\ref{fig:cont}A) and makes Blinova rank
+correlation depend on collapse encoding ($0.66$ vs.\ $0.45$ beating-only). In addition,
+600\,s pre-pacing converged Kernik-2019 ($\le 1.1$\,ms) and Paci-2020 ($\le 1.3$\,ms).
+Slow-spontaneous Paci-2013 still drifted $6$--$21$\,ms between 600\,s and 1200\,s under
+strong $I_{\mathrm{CaL}}$ block.
+
+Finally, our diagnostic sample sizes limit fine-grained uncertainty bounds. Population
+calibration used $N=20$ synthetic cells per mode (all 20/20 inside Doss et al.\ ranges,
+with $\rho=1.0$ scaling leaving pumps and exchangers unscaled). Overconfidence persisted
+across Blind-16 and non-degenerate cutpoints, yet larger experimental populations with
+kinetic variation \cite{kernik2019,paci2020} could refine per-drug intervals. Likewise,
+ODE Monte Carlo propagation used $N=40$ paired 28-drug panels per regime across
+Kernik-2019 and Paci-2020 (17,920 runs total) vs.\ 500 draws for algebraic scores, so
+ODE tail quantiles remain coarser.
+
+\section*{Data and Code Availability}
+
+All simulation scripts, audited primary input tables (\texttt{audited\_28drug\_inputs.csv}),
+transcribed numeric Lee et al.\ Tables S2--S4 (\texttt{lee\_tables\_s2\_s4.csv}),
+automated provenance and manuscript test scripts (\texttt{provenance\_check\_v2.py},
+\texttt{run\_paper\_tests.py}), steady-state JSON outputs, and figure generation code
+are archived at \texttt{https://github.com/Perturb-Bio-Inc/cipa-validation} (release
+tag \texttt{v2.0.0}) and OSF, DOI \texttt{10.17605/OSF.IO/JV4DZ}. Primary FDA/CiPA
+files trace to \texttt{FDA/CiPA} (\texttt{Model-Validation-2018}, commit
+\texttt{a0924b5}); Paci-2013 traces to \texttt{Chaste/cellml} commit
+\texttt{8c9c042e33bb}; Paci-2020 traces to \texttt{myokit/models} commit
+\texttt{e6d2105e87c5}.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public,
+commercial, or not-for-profit sectors; all work was internally funded by Perturb Bio,
+Inc.
+
+\section*{CRediT Authorship Contribution Statement}
+
+\textbf{Daniel Reda:} Conceptualization, Methodology, Software, Validation, Formal
+analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \&
+editing, Visualization.
+
+\section*{Ethics Statement}
+
+This study is a purely in silico computational analysis of published mathematical
+models and publicly available de-identified in vitro pharmacology datasets; no human
+subjects, clinical trials, or live animal experiments were performed.
+
+\section*{Declaration of Competing Interest}
+
+Daniel Reda is the founder and sole shareholder of Perturb Bio, Inc., which evaluates
+mechanistic hiPSC-CM action-potential models as candidate early cardiac safety tools.
+The evaluated models are unmodified published implementations (Kernik-2019, Paci-2013,
+and Paci-2020) coupled to public CiPA Hill block parameters, and the principal conclusions
+of this study run counter to the company's commercial interest in complex multi-channel
+AP simulation over simple algebraic block scores.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+During the preparation of this work, the author used an AI coding and writing assistant
+to execute automated simulation pipelines, verify primary-source provenance and citations,
+and refine manuscript prose. After using this tool, the author reviewed and verified all
+scientific design choices, numerical outputs, statistical tests, and interpretations
+against primary data and code, and takes full responsibility for the content of the
+published article.
+
+\begin{thebibliography}{36}
+
+\bibitem{colatsky2016}
+T.~Colatsky, B.~Fermini, G.~Gintant, J.~Pierson, P.~Sager, Y.~Sekino, D.G.~Strauss, N.~Stockbridge,
+The Comprehensive in Vitro Proarrhythmia Assay (CiPA) initiative -- Update on progress,
+J. Pharmacol. Toxicol. Methods 81 (2016) 15--20. \url{https://doi.org/10.1016/j.vascn.2016.06.002}
+
+\bibitem{fermini2016}
+B.~Fermini, J.C.~Hancox, N.~Abi-Gerges, M.~Bridgland-Taylor, K.W.~Chaudhary, T.~Colatsky, et al.,
+A new perspective in the field of cardiac safety testing through the Comprehensive in Vitro Proarrhythmia Assay paradigm,
+J. Biomol. Screen. 21 (2016) 1--11. \url{https://doi.org/10.1177/1087057115594589}
+
+\bibitem{ohara2011}
+T.~O'Hara, L.~Vir\'ag, A.~Varr\'o, Y.~Rudy,
+Simulation of the undiseased human cardiac ventricular action potential: model formulation and experimental validation,
+PLoS Comput. Biol. 7 (2011) e1002061. \url{https://doi.org/10.1371/journal.pcbi.1002061}
+
+\bibitem{li2017}
+Z.~Li, S.~Dutta, J.~Sheng, P.N.~Tran, W.~Wu, K.~Chang, T.~Mdluli, D.G.~Strauss, T.~Colatsky,
+Improving the in silico assessment of proarrhythmia risk by combining hERG (human ether-\`a-go-go-related gene) channel-drug binding kinetics and multichannel pharmacology,
+Circ. Arrhythm. Electrophysiol. 10 (2017) e004628. \url{https://doi.org/10.1161/CIRCEP.116.004628}
+
+\bibitem{dutta2017}
+S.~Dutta, K.C.~Chang, K.A.~Beattie, J.~Sheng, P.N.~Tran, W.W.~Wu, M.~Wu, D.G.~Strauss, T.~Colatsky, Z.~Li,
+Optimization of an in silico cardiac cell model for proarrhythmia risk assessment,
+Front. Physiol. 8 (2017) 616. \url{https://doi.org/10.3389/fphys.2017.00616}
+
+\bibitem{chang2017}
+K.C.~Chang, S.~Dutta, G.R.~Mirams, K.A.~Beattie, J.~Sheng, P.N.~Tran, M.~Wu, W.W.~Wu, T.~Colatsky, D.G.~Strauss, Z.~Li,
+Uncertainty quantification reveals the importance of data variability and experimental design considerations for in silico proarrhythmia risk assessment,
+Front. Physiol. 8 (2017) 917. \url{https://doi.org/10.3389/fphys.2017.00917}
+
+\bibitem{li2019}
+Z.~Li, B.J.~Ridder, X.~Han, W.W.~Wu, J.~Sheng, P.N.~Tran, et al.,
+Assessment of an in silico mechanistic model for proarrhythmia risk prediction under the CiPA initiative,
+Clin. Pharmacol. Ther. 105 (2019) 466--475. \url{https://doi.org/10.1002/cpt.1184}
+
+\bibitem{li2020_cpt}
+Z.~Li, G.R.~Mirams, T.~Yoshinaga, B.J.~Ridder, X.~Han, J.E.~Chen, et al.,
+General principles for the validation of proarrhythmia risk prediction models: an extension of the CiPA in silico strategy,
+Clin. Pharmacol. Ther. 107 (2020) 102--111. \url{https://doi.org/10.1002/cpt.1647}
+
+\bibitem{blinova2018}
+K.~Blinova, Q.~Dang, D.~Millard, G.~Smith, J.~Pierson, L.~Guo, et al.,
+International multisite study of human-induced pluripotent stem cell-derived cardiomyocytes for drug proarrhythmic potential assessment,
+Cell Rep. 24 (2018) 3582--3592. \url{https://doi.org/10.1016/j.celrep.2018.08.079}
+
+\bibitem{paci2013}
+M.~Paci, J.~Hyttinen, K.~Aalto-Set\"al\"a, S.~Severi,
+Computational models of ventricular- and atrial-like human induced pluripotent stem cell derived cardiomyocytes,
+Ann. Biomed. Eng. 41 (2013) 2334--2348. \url{https://doi.org/10.1007/s10439-013-0833-3}
+
+\bibitem{paci2018}
+M.~Paci, R.-P.~P\"ol\"onen, D.~Cori, K.~Penttinen, K.~Aalto-Set\"al\"a, S.~Severi, J.~Hyttinen,
+Automatic optimization of an in silico model of human iPSC derived cardiomyocytes recapitulating calcium handling abnormalities,
+Front. Physiol. 9 (2018) 709. \url{https://doi.org/10.3389/fphys.2018.00709}
+
+\bibitem{paci2020}
+M.~Paci, E.~Passini, A.~Klimas, S.~Severi, J.~Hyttinen, B.~Rodriguez, E.~Entcheva,
+All-optical electrophysiology refines populations of in silico human iPSC-CMs for drug evaluation,
+Biophys. J. 118 (2020) 2596--2611. \url{https://doi.org/10.1016/j.bpj.2020.03.018}
+
+\bibitem{paci2021}
+M.~Paci, J.T.~Koivum\"aki, H.R.~Lu, D.J.~Gallacher, E.~Passini, B.~Rodriguez,
+Comparison of the simulated response of three in silico human stem cell-derived cardiomyocytes models and in vitro data under 15 drug actions,
+Front. Pharmacol. 12 (2021) 604713. \url{https://doi.org/10.3389/fphar.2021.604713}
+
+\bibitem{kernik2019}
+D.C.~Kernik, S.~Morotti, H.~Wu, P.~Garg, H.J.~Duff, J.~Kurokawa, et al.,
+A computational model of induced pluripotent stem-cell derived cardiomyocytes incorporating experimental variability from multiple data sources,
+J. Physiol. 597 (2019) 4533--4564. \url{https://doi.org/10.1113/JP277724}
+
+\bibitem{lee2025}
+S.-G.~Lee, M.W.~Kim, S.~Park, J.~Seok, J.~Kim, Y.~Kim, et al.,
+Dual-cardiotoxicity evaluation of torsadogenic risk drugs using human iPSC-derived cardiomyocytes,
+Biochem. Biophys. Res. Commun. 786 (2025) 152756. \url{https://doi.org/10.1016/j.bbrc.2025.152756}
+
+\bibitem{redfern2003}
+W.S.~Redfern, L.~Carlsson, A.S.~Davis, W.G.~Lynch, I.~MacKenzie, S.~Palethorpe, et al.,
+Relationships between preclinical cardiac electrophysiology, clinical QT interval prolongation and torsade de pointes for a broad range of drugs: evidence for a provisional safety margin in drug development,
+Cardiovasc. Res. 58 (2003) 32--45. \url{https://doi.org/10.1016/S0008-6363(02)00846-5}
+
+\bibitem{gintant2011}
+G.~Gintant,
+An evaluation of hERG current assay performance: translating preclinical safety studies to clinical QT prolongation,
+Pharmacol. Ther. 129 (2011) 109--119. \url{https://doi.org/10.1016/j.pharmthera.2010.08.008}
+
+\bibitem{mirams2011}
+G.R.~Mirams, Y.~Cui, A.~Sher, M.~Fink, J.~Cooper, B.M.~Heath, N.C.~McMahon, D.J.~Gavaghan, D.~Noble,
+Simulation of multiple ion channel block provides improved early prediction of compounds' clinical torsadogenic risk,
+Cardiovasc. Res. 91 (2011) 53--61. \url{https://doi.org/10.1093/cvr/cvr044}
+
+\bibitem{mirams2014}
+G.R.~Mirams, M.R.~Davies, S.J.~Brough, M.H.~Bridgland-Taylor, Y.~Cui, D.J.~Gavaghan, N.~Abi-Gerges,
+Prediction of Thorough QT study results using action potential simulations based on ion channel screens,
+J. Pharmacol. Toxicol. Methods 70 (2014) 246--254. \url{https://doi.org/10.1016/j.vascn.2014.07.002}
+
+\bibitem{mistry2018}
+H.B.~Mistry,
+Complex versus simple models: ion-channel cardiac toxicity prediction,
+PeerJ 6 (2018) e4352. \url{https://doi.org/10.7717/peerj.4352}
+
+\bibitem{han2019}
+S.~Han, S.~Han, K.-S.~Kim, H.-A.~Lee, D.-S.~Yim,
+Usefulness of $B_{\mathrm{net}}$, a simple linear metric in discerning torsades de pointes risks in 28 CiPA drugs,
+Front. Pharmacol. 10 (2019) 1419. \url{https://doi.org/10.3389/fphar.2019.01419}
+
+\bibitem{crumb2016}
+W.J.~Crumb, J.~Vicente, L.~Johannesen, D.G.~Strauss,
+An evaluation of 30 clinical drugs against the comprehensive in vitro proarrhythmia assay (CiPA) proposed ion channel panel,
+J. Pharmacol. Toxicol. Methods 81 (2016) 251--262. \url{https://doi.org/10.1016/j.vascn.2016.03.009}
+
+\bibitem{ridder2020}
+B.J.~Ridder, D.J.~Leishman, M.~Bridgland-Taylor, M.~Samieegohar, X.~Han, W.W.~Wu, et al.,
+A systematic strategy for estimating hERG block potency and its implications in a new cardiac safety paradigm,
+Toxicol. Appl. Pharmacol. 394 (2020) 114961. \url{https://doi.org/10.1016/j.taap.2020.114961}
+
+\bibitem{alvarezbaron2025}
+C.~Alvarez Baron, J.~Zhao, D.~Guo, S.~Mistry, R.~De Palma, O.A.~Ismaiel, et al.,
+Reassessing the conduct of patch clamp cardiac ion channel assays to improve nonclinical data translation to clinical ECG changes and proarrhythmia risk,
+Clin. Transl. Sci. 18 (2025) e70451. \url{https://doi.org/10.1111/cts.70451}
+
+\bibitem{five_lab2025}
+C.~Alvarez Baron, J.~Zhao, H.~Yu, M.~Ren, N.~Thiebaud, D.~Guo, et al.,
+Multi-laboratory comparisons of manual patch clamp hERG data generated using standardized protocols and following ICH S7B Q\&A 2.1 best practices,
+Sci. Rep. 15 (2025) 29995. \url{https://doi.org/10.1038/s41598-025-15761-8}
+
+\bibitem{leishman2020_jptm}
+D.J.~Leishman, M.M.~Abernathy, E.B.~Wang,
+Does CiPA appropriately account for clinical exposure in predicting the risk of torsade de pointes?,
+J. Pharmacol. Toxicol. Methods 105 (2020) 106799. \url{https://doi.org/10.1016/j.vascn.2020.106799}
+
+\bibitem{zweig1993}
+M.H.~Zweig, G.~Campbell,
+Receiver-operating characteristic (ROC) plots: a fundamental evaluation tool in clinical medicine,
+Clin. Chem. 39 (1993) 561--577. \url{https://doi.org/10.1093/clinchem/39.4.561}
+
+\bibitem{altman1994_jnci}
+D.G.~Altman, B.~Lausen, W.~Sauerbrei, M.~Schumacher,
+Dangers of using ``optimal'' cutpoints in the evaluation of prognostic factors,
+J. Natl. Cancer Inst. 86 (1994) 829--835. \url{https://doi.org/10.1093/jnci/86.11.829}
+
+\bibitem{deeks2004}
+J.J.~Deeks, D.G.~Altman,
+Diagnostic tests 4: likelihood ratios,
+BMJ 329 (2004) 168--169. \url{https://doi.org/10.1136/bmj.329.7458.168}
+
+\bibitem{leeflang2008_cc}
+M.M.G.~Leeflang, K.G.M.~Moons, J.B.~Reitsma, A.H.~Zwinderman,
+Bias in sensitivity and specificity caused by data-driven selection of optimal cutoff values: mechanisms, magnitude, and solutions,
+Clin. Chem. 54 (2008) 729--737. \url{https://doi.org/10.1373/clinchem.2007.096032}
+
+\bibitem{bossuyt2015}
+P.M.~Bossuyt, J.B.~Reitsma, D.E.~Bruns, C.A.~Gatsonis, P.P.~Glasziou, L.~Irwig, J.G.~Lijmer, D.~Moher, D.~Rennie, H.C.W.~de Vet, et al.,
+STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies,
+BMJ 351 (2015) h5527. \url{https://doi.org/10.1136/bmj.h5527}
+
+\bibitem{doss2012}
+M.X.~Doss, J.M.~Di Diego, R.J.~Goodrow, Y.~Wu, J.M.~Cordeiro, V.V.~Nesterenko, et al.,
+Maximum diastolic potential of human induced pluripotent stem cell-derived cardiomyocytes depends critically on $I_{\mathrm{Kr}}$,
+PLoS ONE 7 (2012) e40288. \url{https://doi.org/10.1371/journal.pone.0040288}
+
+\bibitem{britton2013}
+O.J.~Britton, A.~Bueno-Orovio, K.~Van Ammel, H.R.~Lu, R.~Towart, D.J.~Gallacher, B.~Rodriguez,
+Experimentally calibrated population of models predicts and explains intersubject variability in cardiac cellular electrophysiology,
+Proc. Natl. Acad. Sci. USA 110 (2013) E2098--E2105. \url{https://doi.org/10.1073/pnas.1304382110}
+
+\bibitem{passini2017}
+E.~Passini, O.J.~Britton, H.R.~Lu, J.~Rohrbacher, A.N.~Hermans, D.J.~Gallacher, R.J.H.~Greig, A.~Bueno-Orovio, B.~Rodriguez,
+Human in silico drug trials demonstrate higher accuracy than animal models in predicting clinical pro-arrhythmic cardiotoxicity,
+Front. Physiol. 8 (2017) 668. \url{https://doi.org/10.3389/fphys.2017.00668}
+
+\bibitem{fridericia1920}
+L.S.~Fridericia,
+Die Systolendauer im Elektrokardiogramm bei normalen Menschen und bei Herzkranken,
+Acta Med. Scand. 53 (1920) 469--486. \url{https://doi.org/10.1111/j.0954-6820.1920.tb18266.x}
+
+\bibitem{tikosyn_fda}
+U.S.~Food and Drug Administration,
+Tikosyn (dofetilide) capsules: U.S.\ Prescribing Information (NDA 020931, revised 2019),
+Pfizer Inc., New York, NY. \url{https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/020931s017lbl.pdf}
+
+\end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+\section*{Supplementary Tables}
+\input{tables/table_s1_inputs.tex}
+\clearpage
+\input{tables/table_s2_concs.tex}
+\clearpage
+\input{tables/table_s3_cm_lr.tex}
+\input{tables/table_s4_lrs.tex}
+
+\end{document}

@@ -1,0 +1,254 @@
+{
+  "per_drug": [
+    {
+      "drug": "bepridil",
+      "tdp_class": "High",
+      "obs_mean": 55.76,
+      "pred_mean_beat": 32.7,
+      "any_collapse": true,
+      "n_collapse": 3
+    },
+    {
+      "drug": "dofetilide",
+      "tdp_class": "High",
+      "obs_mean": 80.99,
+      "pred_mean_beat": 34.33,
+      "any_collapse": true,
+      "n_collapse": 1
+    },
+    {
+      "drug": "quinidine",
+      "tdp_class": "High",
+      "obs_mean": 89.33,
+      "pred_mean_beat": 129.5,
+      "any_collapse": true,
+      "n_collapse": 3
+    },
+    {
+      "drug": "sotalol",
+      "tdp_class": "High",
+      "obs_mean": 27.43,
+      "pred_mean_beat": 40.81,
+      "any_collapse": false,
+      "n_collapse": 0
+    },
+    {
+      "drug": "chlorpromazine",
+      "tdp_class": "Intermediate",
+      "obs_mean": -9.62,
+      "pred_mean_beat": 66.54,
+      "any_collapse": true,
+      "n_collapse": 1
+    },
+    {
+      "drug": "cisapride",
+      "tdp_class": "Intermediate",
+      "obs_mean": 51.25,
+      "pred_mean_beat": 100.93,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "ondansetron",
+      "tdp_class": "Intermediate",
+      "obs_mean": 87.48,
+      "pred_mean_beat": 20.89,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "terfenadine",
+      "tdp_class": "Intermediate",
+      "obs_mean": 1.14,
+      "pred_mean_beat": 57.21,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "diltiazem",
+      "tdp_class": "Low",
+      "obs_mean": -104.61,
+      "pred_mean_beat": -33.35,
+      "any_collapse": false,
+      "n_collapse": 0
+    },
+    {
+      "drug": "mexiletine",
+      "tdp_class": "Low",
+      "obs_mean": 25.88,
+      "pred_mean_beat": 16.22,
+      "any_collapse": true,
+      "n_collapse": 1
+    },
+    {
+      "drug": "ranolazine",
+      "tdp_class": "Low",
+      "obs_mean": 22.99,
+      "pred_mean_beat": 67.63,
+      "any_collapse": true,
+      "n_collapse": 1
+    },
+    {
+      "drug": "verapamil",
+      "tdp_class": "Low",
+      "obs_mean": -98.04,
+      "pred_mean_beat": 10.6,
+      "any_collapse": true,
+      "n_collapse": 1
+    },
+    {
+      "drug": "azimilide",
+      "tdp_class": "High",
+      "obs_mean": 107.93,
+      "pred_mean_beat": 46.95,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "disopyramide",
+      "tdp_class": "High",
+      "obs_mean": 104.05,
+      "pred_mean_beat": 39.66,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "ibutilide",
+      "tdp_class": "High",
+      "obs_mean": 56.79,
+      "pred_mean_beat": 40.3,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "vandetanib",
+      "tdp_class": "High",
+      "obs_mean": 44.69,
+      "pred_mean_beat": 43.68,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "astemizole",
+      "tdp_class": "Intermediate",
+      "obs_mean": 43.97,
+      "pred_mean_beat": 43.43,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "clarithromycin",
+      "tdp_class": "Intermediate",
+      "obs_mean": 27.24,
+      "pred_mean_beat": 31.98,
+      "any_collapse": true,
+      "n_collapse": 1
+    },
+    {
+      "drug": "clozapine",
+      "tdp_class": "Intermediate",
+      "obs_mean": -12.92,
+      "pred_mean_beat": 36.24,
+      "any_collapse": true,
+      "n_collapse": 1
+    },
+    {
+      "drug": "domperidone",
+      "tdp_class": "Intermediate",
+      "obs_mean": 123.99,
+      "pred_mean_beat": 59.36,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "droperidol",
+      "tdp_class": "Intermediate",
+      "obs_mean": 140.98,
+      "pred_mean_beat": 119.23,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "pimozide",
+      "tdp_class": "Intermediate",
+      "obs_mean": 68.55,
+      "pred_mean_beat": 135.91,
+      "any_collapse": true,
+      "n_collapse": 2
+    },
+    {
+      "drug": "risperidone",
+      "tdp_class": "Intermediate",
+      "obs_mean": 19.44,
+      "pred_mean_beat": 52.09,
+      "any_collapse": false,
+      "n_collapse": 0
+    },
+    {
+      "drug": "loratadine",
+      "tdp_class": "Low",
+      "obs_mean": 3.69,
+      "pred_mean_beat": -5.13,
+      "any_collapse": false,
+      "n_collapse": 0
+    },
+    {
+      "drug": "metoprolol",
+      "tdp_class": "Low",
+      "obs_mean": 23.25,
+      "pred_mean_beat": 102.32,
+      "any_collapse": false,
+      "n_collapse": 0
+    },
+    {
+      "drug": "nifedipine",
+      "tdp_class": "Low",
+      "obs_mean": -83.82,
+      "pred_mean_beat": -60.16,
+      "any_collapse": false,
+      "n_collapse": 0
+    },
+    {
+      "drug": "nitrendipine",
+      "tdp_class": "Low",
+      "obs_mean": -106.9,
+      "pred_mean_beat": -50.4,
+      "any_collapse": false,
+      "n_collapse": 0
+    },
+    {
+      "drug": "tamoxifen",
+      "tdp_class": "Low",
+      "obs_mean": -11.35,
+      "pred_mean_beat": 48.4,
+      "any_collapse": true,
+      "n_collapse": 2
+    }
+  ],
+  "paci_ccb": {
+    "verapamil": [
+      -0.0,
+      -1.9,
+      -8.5,
+      -143.6
+    ],
+    "diltiazem": [
+      -49.0,
+      -100.0,
+      -197.6,
+      -257.7
+    ],
+    "nifedipine": [
+      -53.7,
+      -102.2,
+      -190.2,
+      -253.4
+    ],
+    "nitrendipine": [
+      -103.8,
+      -102.3,
+      -127.4,
+      -172.2
+    ]
+  }
+}

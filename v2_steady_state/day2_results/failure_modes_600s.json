@@ -1,0 +1,65 @@
+{
+  "collapse_calibration": {
+    "table_2x2": [
+      [
+        5,
+        0
+      ],
+      [
+        22,
+        1
+      ]
+    ],
+    "fisher_p": 1.0,
+    "n_ead_drugs": 27,
+    "n_collapsed": 5,
+    "collapsed_drugs": [
+      "bepridil",
+      "dofetilide",
+      "ibutilide",
+      "quinidine",
+      "vandetanib"
+    ],
+    "severity_vs_ead_rate_rho": 0.7014,
+    "severity_vs_ead_rate_p": 3.203688080938239e-05
+  },
+  "iks_addition": {
+    "max_risk_diff": 0.002143,
+    "n_flips": 1,
+    "flips": [
+      "cisapride"
+    ]
+  },
+  "inal_addition": {
+    "gNaL_0.10_orig": {
+      "base_apd90_ms": 592.23,
+      "base_shift_pct": 43.3,
+      "c_index_all28": 0.8552,
+      "c_index_blind16": 0.9157,
+      "refit_cuts": [
+        0.0596,
+        0.1736
+      ],
+      "acc_all28": 18,
+      "acc_blind16": 10,
+      "ranolazine_pred": "Intermediate",
+      "mexiletine_pred": "Low",
+      "verapamil_pred": "High"
+    },
+    "gNaL_0.015_cal": {
+      "base_apd90_ms": 435.0,
+      "base_shift_pct": 5.2,
+      "c_index_all28": 0.8494,
+      "c_index_blind16": 0.9157,
+      "refit_cuts": [
+        -0.0632,
+        0.3564
+      ],
+      "acc_all28": 16,
+      "acc_blind16": 8,
+      "ranolazine_pred": "Intermediate",
+      "mexiletine_pred": "Intermediate",
+      "verapamil_pred": "Intermediate"
+    }
+  }
+}

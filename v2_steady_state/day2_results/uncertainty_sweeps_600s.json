@@ -1,0 +1,512 @@
+{
+  "cmax_sweep": {
+    "cuts": [
+      -0.0827,
+      0.3444
+    ],
+    "by_factor": {
+      "0.5x": {
+        "acc": 15,
+        "high_sens": "4/8",
+        "high_fp": 0,
+        "c_index": 0.8494
+      },
+      "0.75x": {
+        "acc": 16,
+        "high_sens": "5/8",
+        "high_fp": 0,
+        "c_index": 0.8456
+      },
+      "1.0x": {
+        "acc": 16,
+        "high_sens": "5/8",
+        "high_fp": 1,
+        "c_index": 0.8417
+      },
+      "1.5x": {
+        "acc": 15,
+        "high_sens": "6/8",
+        "high_fp": 6,
+        "c_index": 0.7838
+      },
+      "2.0x": {
+        "acc": 16,
+        "high_sens": "7/8",
+        "high_fp": 6,
+        "c_index": 0.7683
+      }
+    },
+    "per_drug": {
+      "bepridil": {
+        "0.5x": "High",
+        "0.75x": "High",
+        "1.0x": "High",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "dofetilide": {
+        "0.5x": "Intermediate",
+        "0.75x": "High",
+        "1.0x": "High",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "quinidine": {
+        "0.5x": "High",
+        "0.75x": "High",
+        "1.0x": "High",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "sotalol": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "High"
+      },
+      "chlorpromazine": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "cisapride": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "ondansetron": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "terfenadine": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "diltiazem": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Low",
+        "1.5x": "Low",
+        "2.0x": "Low"
+      },
+      "mexiletine": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "ranolazine": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "verapamil": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "azimilide": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "disopyramide": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "ibutilide": {
+        "0.5x": "High",
+        "0.75x": "High",
+        "1.0x": "High",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "vandetanib": {
+        "0.5x": "High",
+        "0.75x": "High",
+        "1.0x": "High",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "astemizole": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "clarithromycin": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "clozapine": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "domperidone": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "High",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "droperidol": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "pimozide": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "High",
+        "2.0x": "High"
+      },
+      "risperidone": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "loratadine": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "metoprolol": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "nifedipine": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Low",
+        "2.0x": "Low"
+      },
+      "nitrendipine": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      },
+      "tamoxifen": {
+        "0.5x": "Intermediate",
+        "0.75x": "Intermediate",
+        "1.0x": "Intermediate",
+        "1.5x": "Intermediate",
+        "2.0x": "Intermediate"
+      }
+    },
+    "n_stable": 17,
+    "n_flipped": 11,
+    "flipped_drugs": [
+      "azimilide",
+      "cisapride",
+      "diltiazem",
+      "dofetilide",
+      "domperidone",
+      "nifedipine",
+      "pimozide",
+      "ranolazine",
+      "sotalol",
+      "terfenadine",
+      "verapamil"
+    ]
+  },
+  "ic50_5fold_sweep": {
+    "cuts": [
+      -0.0827,
+      0.3444
+    ],
+    "by_factor": {
+      "0.2x": {
+        "acc": 11,
+        "high_sens": "8/8",
+        "high_fp": 12,
+        "c_index": 0.7529
+      },
+      "0.5x": {
+        "acc": 14,
+        "high_sens": "7/8",
+        "high_fp": 7,
+        "c_index": 0.7683
+      },
+      "1.0x": {
+        "acc": 16,
+        "high_sens": "5/8",
+        "high_fp": 1,
+        "c_index": 0.8417
+      },
+      "2.0x": {
+        "acc": 16,
+        "high_sens": "4/8",
+        "high_fp": 0,
+        "c_index": 0.861
+      },
+      "5.0x": {
+        "acc": 14,
+        "high_sens": "2/8",
+        "high_fp": 0,
+        "c_index": 0.8803
+      }
+    },
+    "per_drug": {
+      "bepridil": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "High",
+        "2.0x": "High",
+        "5.0x": "Intermediate"
+      },
+      "dofetilide": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "High",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "quinidine": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "High",
+        "2.0x": "High",
+        "5.0x": "High"
+      },
+      "sotalol": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "chlorpromazine": {
+        "0.2x": "Intermediate",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "cisapride": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "ondansetron": {
+        "0.2x": "High",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "terfenadine": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "diltiazem": {
+        "0.2x": "Intermediate",
+        "0.5x": "Intermediate",
+        "1.0x": "Low",
+        "2.0x": "Low",
+        "5.0x": "Low"
+      },
+      "mexiletine": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "ranolazine": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "verapamil": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "azimilide": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "disopyramide": {
+        "0.2x": "High",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "ibutilide": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "High",
+        "2.0x": "High",
+        "5.0x": "High"
+      },
+      "vandetanib": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "High",
+        "2.0x": "High",
+        "5.0x": "Intermediate"
+      },
+      "astemizole": {
+        "0.2x": "High",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "clarithromycin": {
+        "0.2x": "High",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "clozapine": {
+        "0.2x": "Intermediate",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "domperidone": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "High",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "droperidol": {
+        "0.2x": "High",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "pimozide": {
+        "0.2x": "High",
+        "0.5x": "High",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "risperidone": {
+        "0.2x": "Intermediate",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "loratadine": {
+        "0.2x": "Intermediate",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "metoprolol": {
+        "0.2x": "High",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "nifedipine": {
+        "0.2x": "Intermediate",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "nitrendipine": {
+        "0.2x": "Intermediate",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      },
+      "tamoxifen": {
+        "0.2x": "Intermediate",
+        "0.5x": "Intermediate",
+        "1.0x": "Intermediate",
+        "2.0x": "Intermediate",
+        "5.0x": "Intermediate"
+      }
+    },
+    "n_stable": 9,
+    "n_flipped": 19,
+    "flipped_drugs": [
+      "astemizole",
+      "azimilide",
+      "bepridil",
+      "cisapride",
+      "clarithromycin",
+      "diltiazem",
+      "disopyramide",
+      "dofetilide",
+      "domperidone",
+      "droperidol",
+      "metoprolol",
+      "mexiletine",
+      "ondansetron",
+      "pimozide",
+      "ranolazine",
+      "sotalol",
+      "terfenadine",
+      "vandetanib",
+      "verapamil"
+    ]
+  }
+}

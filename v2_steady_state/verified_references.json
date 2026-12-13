@@ -1,0 +1,776 @@
+{
+  "kernik2019": {
+    "source": "crossref",
+    "doi": "10.1113/jp277724",
+    "authors": [
+      "Kernik, Divya C.",
+      "Morotti, Stefano",
+      "Wu, HaoDi",
+      "Garg, Priyanka",
+      "Duff, Henry J.",
+      "Kurokawa, Junko"
+    ],
+    "n_authors": 10,
+    "year": 2019,
+    "title": "A computational model of induced pluripotent stem\u2010cell derived cardiomyocytes incorporating experimental variability from multiple data sources",
+    "journal": "The Journal of Physiology",
+    "volume": "597",
+    "issue": "17",
+    "page": "4533-4564"
+  },
+  "paci2013": {
+    "source": "crossref",
+    "doi": "10.1007/s10439-013-0833-3",
+    "authors": [
+      "Paci, Michelangelo",
+      "Hyttinen, Jari",
+      "Aalto-Set\u00e4l\u00e4, Katriina",
+      "Severi, Stefano"
+    ],
+    "n_authors": 4,
+    "year": 2013,
+    "title": "Computational Models of Ventricular- and Atrial-Like Human Induced Pluripotent Stem Cell Derived Cardiomyocytes",
+    "journal": "Annals of Biomedical Engineering",
+    "volume": "41",
+    "issue": "11",
+    "page": "2334-2348"
+  },
+  "paci2018": {
+    "source": "crossref",
+    "doi": "10.3389/fphys.2018.00709",
+    "authors": [
+      "Paci, Michelangelo",
+      "P\u00f6l\u00f6nen, Risto-Pekka",
+      "Cori, Dario",
+      "Penttinen, Kirsi",
+      "Aalto-Set\u00e4l\u00e4, Katriina",
+      "Severi, Stefano"
+    ],
+    "n_authors": 7,
+    "year": 2018,
+    "title": "Automatic Optimization of an in Silico Model of Human iPSC Derived Cardiomyocytes Recapitulating Calcium Handling Abnormalities",
+    "journal": "Frontiers in Physiology",
+    "volume": "9",
+    "issue": null,
+    "page": null
+  },
+  "blinova2018": {
+    "source": "crossref",
+    "doi": "10.1016/j.celrep.2018.08.079",
+    "authors": [
+      "Blinova, Ksenia",
+      "Dang, Qianyu",
+      "Millard, Daniel",
+      "Smith, Godfrey",
+      "Pierson, Jennifer",
+      "Guo, Liang"
+    ],
+    "n_authors": 22,
+    "year": 2018,
+    "title": "International Multisite Study of Human-Induced Pluripotent Stem Cell-Derived Cardiomyocytes for Drug Proarrhythmic Potential Assessment",
+    "journal": "Cell Reports",
+    "volume": "24",
+    "issue": "13",
+    "page": "3582-3592"
+  },
+  "li2017": {
+    "source": "crossref",
+    "doi": "10.1161/circep.116.004628",
+    "authors": [
+      "Li, Zhihua",
+      "Dutta, Sara",
+      "Sheng, Jiansong",
+      "Tran, Phu N.",
+      "Wu, Wendy",
+      "Chang, Kelly"
+    ],
+    "n_authors": 9,
+    "year": 2017,
+    "title": "Improving the In Silico Assessment of Proarrhythmia Risk by Combining hERG (Human Ether-\u00e0-go-go-Related Gene) Channel\u2013Drug Binding Kinetics and Multichannel Pharmacology",
+    "journal": "Circulation: Arrhythmia and Electrophysiology",
+    "volume": "10",
+    "issue": "2",
+    "page": null
+  },
+  "dutta2017": {
+    "source": "crossref",
+    "doi": "10.3389/fphys.2017.00616",
+    "authors": [
+      "Dutta, Sara",
+      "Chang, Kelly C.",
+      "Beattie, Kylie A.",
+      "Sheng, Jiansong",
+      "Tran, Phu N.",
+      "Wu, Wendy W."
+    ],
+    "n_authors": 10,
+    "year": 2017,
+    "title": "Optimization of an In silico Cardiac Cell Model for Proarrhythmia Risk Assessment",
+    "journal": "Frontiers in Physiology",
+    "volume": "8",
+    "issue": null,
+    "page": null
+  },
+  "chang2017": {
+    "source": "crossref",
+    "doi": "10.3389/fphys.2017.00917",
+    "authors": [
+      "Chang, Kelly C.",
+      "Dutta, Sara",
+      "Mirams, Gary R.",
+      "Beattie, Kylie A.",
+      "Sheng, Jiansong",
+      "Tran, Phu N."
+    ],
+    "n_authors": 11,
+    "year": 2017,
+    "title": "Uncertainty Quantification Reveals the Importance of Data Variability and Experimental Design Considerations for in Silico Proarrhythmia Risk Assessment",
+    "journal": "Frontiers in Physiology",
+    "volume": "8",
+    "issue": null,
+    "page": null
+  },
+  "li2019": {
+    "source": "crossref",
+    "doi": "10.1002/cpt.1184",
+    "authors": [
+      "Li, Zhihua",
+      "Ridder, Bradley J.",
+      "Han, Xiaomei",
+      "Wu, Wendy W.",
+      "Sheng, Jiansong",
+      "Tran, Phu N."
+    ],
+    "n_authors": 15,
+    "year": 2019,
+    "title": "Assessment of an <i>In Silico</i> Mechanistic Model for Proarrhythmia Risk Prediction Under the Ci<scp>PA</scp> Initiative",
+    "journal": "Clinical Pharmacology &amp; Therapeutics",
+    "volume": "105",
+    "issue": "2",
+    "page": "466-475"
+  },
+  "crumb2016": {
+    "source": "crossref",
+    "doi": "10.1016/j.vascn.2016.03.009",
+    "authors": [
+      "Crumb, William J.",
+      "Vicente, Jose",
+      "Johannesen, Lars",
+      "Strauss, David G."
+    ],
+    "n_authors": 4,
+    "year": 2016,
+    "title": "An evaluation of 30 clinical drugs against the comprehensive in vitro proarrhythmia assay (CiPA) proposed ion channel panel",
+    "journal": "Journal of Pharmacological and Toxicological Methods",
+    "volume": "81",
+    "issue": null,
+    "page": "251-262"
+  },
+  "colatsky2016": {
+    "source": "crossref",
+    "doi": "10.1016/j.vascn.2016.06.002",
+    "authors": [
+      "Colatsky, Thomas",
+      "Fermini, Bernard",
+      "Gintant, Gary",
+      "Pierson, Jennifer B.",
+      "Sager, Philip",
+      "Sekino, Yuko"
+    ],
+    "n_authors": 8,
+    "year": 2016,
+    "title": "The Comprehensive in Vitro Proarrhythmia Assay (CiPA) initiative \u2014 Update on progress",
+    "journal": "Journal of Pharmacological and Toxicological Methods",
+    "volume": "81",
+    "issue": null,
+    "page": "15-20"
+  },
+  "fermini2016": {
+    "source": "crossref",
+    "doi": "10.1177/1087057115594589",
+    "authors": [
+      "Fermini, Bernard",
+      "Hancox, Jules C.",
+      "Abi-Gerges, Najah",
+      "Bridgland-Taylor, Matthew",
+      "Chaudhary, Khuram W.",
+      "Colatsky, Thomas"
+    ],
+    "n_authors": 22,
+    "year": 2016,
+    "title": "A New Perspective in the Field of Cardiac Safety Testing through the Comprehensive In Vitro Proarrhythmia Assay Paradigm",
+    "journal": "SLAS Discovery",
+    "volume": "21",
+    "issue": "1",
+    "page": "1-11"
+  },
+  "redfern2003": {
+    "source": "crossref",
+    "doi": "10.1016/s0008-6363(02)00846-5",
+    "authors": [
+      "REDFERN, W",
+      "CARLSSON, L",
+      "DAVIS, A",
+      "LYNCH, W",
+      "MACKENZIE, I",
+      "PALETHORPE, S"
+    ],
+    "n_authors": 10,
+    "year": 2003,
+    "title": "Relationships between preclinical cardiac electrophysiology, clinical QT interval prolongation and torsade de pointes for a broad range of drugs: evidence for a provisional safety margin in drug development",
+    "journal": "Cardiovascular Research",
+    "volume": "58",
+    "issue": "1",
+    "page": "32-45"
+  },
+  "mirams2011": {
+    "source": "crossref",
+    "doi": "10.1093/cvr/cvr044",
+    "authors": [
+      "Mirams, Gary R.",
+      "Cui, Yi",
+      "Sher, Anna",
+      "Fink, Martin",
+      "Cooper, Jonathan",
+      "Heath, Bronagh M."
+    ],
+    "n_authors": 9,
+    "year": 2011,
+    "title": "Simulation of multiple ion channel block provides improved early prediction of compounds\u2019 clinical torsadogenic risk",
+    "journal": "Cardiovascular Research",
+    "volume": "91",
+    "issue": "1",
+    "page": "53-61"
+  },
+  "mistry2018": {
+    "source": "pubmed",
+    "pmid": "29423349",
+    "doi": "10.7717/peerj.4352",
+    "authors": [
+      "Mistry HB"
+    ],
+    "n_authors": 1,
+    "pubdate": "2018",
+    "title": "Complex versus simple models: ion-channel cardiac toxicity prediction.",
+    "journal": "PeerJ",
+    "volume": "6",
+    "issue": "",
+    "page": "e4352"
+  },
+  "ohara2011": {
+    "source": "crossref",
+    "doi": "10.1371/journal.pcbi.1002061",
+    "authors": [
+      "O'Hara, Thomas",
+      "Vir\u00e1g, L\u00e1szl\u00f3",
+      "Varr\u00f3, Andr\u00e1s",
+      "Rudy, Yoram"
+    ],
+    "n_authors": 4,
+    "year": 2011,
+    "title": "Simulation of the Undiseased Human Cardiac Ventricular Action Potential: Model Formulation and Experimental Validation",
+    "journal": "PLoS Computational Biology",
+    "volume": "7",
+    "issue": "5",
+    "page": "e1002061"
+  },
+  "doss2012": {
+    "source": "crossref",
+    "doi": "10.1371/journal.pone.0040288",
+    "authors": [
+      "Doss, Michael Xavier",
+      "Di Diego, Jos\u00e9 M.",
+      "Goodrow, Robert J.",
+      "Wu, Yuesheng",
+      "Cordeiro, Jonathan M.",
+      "Nesterenko, Vladislav V."
+    ],
+    "n_authors": 13,
+    "year": 2012,
+    "title": "Maximum Diastolic Potential of Human Induced Pluripotent Stem Cell-Derived Cardiomyocytes Depends Critically on IKr",
+    "journal": "PLoS ONE",
+    "volume": "7",
+    "issue": "7",
+    "page": "e40288"
+  },
+  "deeks2004": {
+    "source": "crossref",
+    "doi": "10.1136/bmj.329.7458.168",
+    "authors": [
+      "Deeks, Jonathan J",
+      "Altman, Douglas G"
+    ],
+    "n_authors": 2,
+    "year": 2004,
+    "title": "Diagnostic tests 4: likelihood ratios",
+    "journal": "BMJ",
+    "volume": "329",
+    "issue": "7458",
+    "page": "168-169"
+  },
+  "bossuyt2015": {
+    "source": "crossref",
+    "doi": "10.1136/bmj.h5527",
+    "authors": [
+      "Bossuyt, Patrick M",
+      "Reitsma, Johannes B",
+      "Bruns, David E",
+      "Gatsonis, Constantine A",
+      "Glasziou, Paul P",
+      "Irwig, Les"
+    ],
+    "n_authors": 17,
+    "year": 2015,
+    "title": "STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies",
+    "journal": "BMJ",
+    "volume": null,
+    "issue": null,
+    "page": "h5527"
+  },
+  "leeflang2008": {
+    "source": "crossref",
+    "doi": "10.7326/0003-4819-149-12-200812160-00008",
+    "authors": [
+      "Leeflang, Mariska M.G.",
+      "Deeks, Jonathan J.",
+      "Gatsonis, Constantine",
+      "Bossuyt, Patrick M.M."
+    ],
+    "n_authors": 4,
+    "year": 2008,
+    "title": "Systematic Reviews of Diagnostic Test Accuracy",
+    "journal": "Annals of Internal Medicine",
+    "volume": "149",
+    "issue": "12",
+    "page": "889-897"
+  },
+  "zweig1993": {
+    "source": "crossref",
+    "doi": "10.1093/clinchem/39.4.561",
+    "authors": [
+      "Zweig, M H",
+      "Campbell, G"
+    ],
+    "n_authors": 2,
+    "year": 1993,
+    "title": "Receiver-operating characteristic (ROC) plots: a fundamental evaluation tool in clinical medicine",
+    "journal": "Clinical Chemistry",
+    "volume": "39",
+    "issue": "4",
+    "page": "561-577"
+  },
+  "britton2013": {
+    "source": "crossref",
+    "doi": "10.1073/pnas.1304382110",
+    "authors": [
+      "Britton, Oliver J.",
+      "Bueno-Orovio, Alfonso",
+      "Van Ammel, Karel",
+      "Lu, Hua Rong",
+      "Towart, Rob",
+      "Gallacher, David J."
+    ],
+    "n_authors": 7,
+    "year": 2013,
+    "title": "Experimentally calibrated population of models predicts and explains intersubject variability in cardiac cellular electrophysiology",
+    "journal": "Proceedings of the National Academy of Sciences",
+    "volume": "110",
+    "issue": "23",
+    "page": null
+  },
+  "passini2017": {
+    "source": "crossref",
+    "doi": "10.3389/fphys.2017.00668",
+    "authors": [
+      "Passini, Elisa",
+      "Britton, Oliver J.",
+      "Lu, Hua Rong",
+      "Rohrbacher, Jutta",
+      "Hermans, An N.",
+      "Gallacher, David J."
+    ],
+    "n_authors": 9,
+    "year": 2017,
+    "title": "Human In Silico Drug Trials Demonstrate Higher Accuracy than Animal Models in Predicting Clinical Pro-Arrhythmic Cardiotoxicity",
+    "journal": "Frontiers in Physiology",
+    "volume": "8",
+    "issue": null,
+    "page": null
+  },
+  "han2020_bnet": {
+    "source": "crossref",
+    "doi": "10.1002/psp4.12490",
+    "authors": [
+      "Nagase, Mario",
+      "Aksenov, Sergey",
+      "Yan, Hong",
+      "Dunyak, James",
+      "Al\u2010Huniti, Nidal"
+    ],
+    "n_authors": 5,
+    "year": 2020,
+    "title": "Modeling Tumor Growth and Treatment Resistance Dynamics Characterizes Different Response to Gefitinib or Chemotherapy in Non\u2010Small Cell Lung Cancer",
+    "journal": "CPT: Pharmacometrics &amp; Systems Pharmacology",
+    "volume": "9",
+    "issue": "3",
+    "page": "143-152"
+  },
+  "lee2025": {
+    "source": "pubmed",
+    "pmid": "41043280",
+    "doi": "10.1016/j.bbrc.2025.152756",
+    "authors": [
+      "Lee SG",
+      "Kim MW",
+      "Park S",
+      "Seok J",
+      "Kim J",
+      "Kim Y"
+    ],
+    "n_authors": 12,
+    "pubdate": "2025 Oct 30",
+    "title": "Dual-cardiotoxicity evaluation of torsadogenic risk drugs using human iPSC-derived cardiomyocytes.",
+    "journal": "Biochemical and biophysical research communications",
+    "volume": "786",
+    "issue": "",
+    "page": "152756",
+    "all_pmids": [
+      "41043280"
+    ]
+  },
+  "leishman2020": {
+    "source": "pubmed",
+    "pmid": "39019200",
+    "doi": "10.1016/j.vascn.2024.107543",
+    "authors": [
+      "Boulay E",
+      "Authier S",
+      "Bartko T",
+      "Greiter-Wilke A",
+      "Leishman D",
+      "Li D"
+    ],
+    "n_authors": 14,
+    "pubdate": "2024 Sep-Oct",
+    "title": "Assessment of corrected JT-peak (JTpc) and Tpeak-to-Tend (TpTec) as proarrhythmia biomarkers in non-human primates: Outcome from a HESI consortium.",
+    "journal": "Journal of pharmacological and toxicological methods",
+    "volume": "129",
+    "issue": "",
+    "page": "107543"
+  },
+  "ridder2020": {
+    "source": "pubmed",
+    "pmid": "32209365",
+    "doi": "10.1016/j.taap.2020.114961",
+    "authors": [
+      "Ridder BJ",
+      "Leishman DJ",
+      "Bridgland-Taylor M",
+      "Samieegohar M",
+      "Han X",
+      "Wu WW"
+    ],
+    "n_authors": 43,
+    "pubdate": "2020 May 1",
+    "title": "A systematic strategy for estimating hERG block potency and its implications in a new cardiac safety paradigm.",
+    "journal": "Toxicology and applied pharmacology",
+    "volume": "394",
+    "issue": "",
+    "page": "114961"
+  },
+  "alvarezbaron2025": {
+    "source": "pubmed",
+    "pmid": "41423856",
+    "doi": "10.1111/cts.70451",
+    "authors": [
+      "Alvarez Baron C",
+      "Zhao J",
+      "Guo D",
+      "Mistry S",
+      "De Palma R",
+      "Ismaiel OA"
+    ],
+    "n_authors": 7,
+    "pubdate": "2025 Dec",
+    "title": "Reassessing the Conduct of Patch Clamp Cardiac Ion Channel Assays to Improve Nonclinical Data Translation to Clinical ECG Changes and Proarrythmia Risk.",
+    "journal": "Clinical and translational science",
+    "volume": "18",
+    "issue": "12",
+    "page": "e70451",
+    "all_pmids": [
+      "41423856"
+    ]
+  },
+  "five_lab2025": {
+    "source": "pubmed",
+    "pmid": "40819150",
+    "doi": "10.1038/s41598-025-15761-8",
+    "authors": [
+      "Alvarez Baron C",
+      "Zhao J",
+      "Yu H",
+      "Ren M",
+      "Thiebaud N",
+      "Guo D"
+    ],
+    "n_authors": 26,
+    "pubdate": "2025 Aug 16",
+    "title": "Multi-laboratory comparisons of manual patch clamp hERG data generated using standardized protocols and following ICH S7B Q&A 2.1 best practices.",
+    "journal": "Scientific reports",
+    "volume": "15",
+    "issue": "1",
+    "page": "29995",
+    "all_pmids": [
+      "40819150"
+    ]
+  },
+  "paci2020": {
+    "source": "pubmed",
+    "pmid": "32298635",
+    "doi": "10.1016/j.bpj.2020.03.018",
+    "authors": [
+      "Paci M",
+      "Passini E",
+      "Klimas A",
+      "Severi S",
+      "Hyttinen J",
+      "Rodriguez B"
+    ],
+    "n_authors": 7,
+    "pubdate": "2020 May 19",
+    "title": "All-Optical Electrophysiology Refines Populations of In Silico Human iPSC-CMs for Drug Evaluation.",
+    "journal": "Biophysical journal",
+    "volume": "118",
+    "issue": "10",
+    "page": "2596-2611"
+  },
+  "li2020_cipa": {
+    "error": "HTTP Error 429: Too Many Requests",
+    "query": "Li[au] AND 2020[dp] AND \"hERG\"[tiab] AND \"systematic\"[tiab]"
+  },
+  "han2020_check": {
+    "source": "pubmed",
+    "pmid": "31849669",
+    "doi": "10.3389/fphar.2019.01419",
+    "authors": [
+      "Han S",
+      "Han S",
+      "Kim KS",
+      "Lee HA",
+      "Yim DS"
+    ],
+    "n_authors": 5,
+    "pubdate": "2019",
+    "title": "Usefulness of Bnet, a Simple Linear Metric in Discerning Torsades De Pointes Risks in 28 CiPA Drugs.",
+    "journal": "Frontiers in pharmacology",
+    "volume": "10",
+    "issue": "",
+    "page": "1419",
+    "all_pmids": [
+      "31849669"
+    ]
+  },
+  "li2020_herg": {
+    "source": "pubmed",
+    "pmid": "32247767",
+    "doi": "10.1016/j.taap.2020.114983",
+    "authors": [
+      "Ridder BJ",
+      "Leishman DJ",
+      "Bridgland-Taylor M",
+      "Samieegohar M",
+      "Han X",
+      "Wu WW"
+    ],
+    "n_authors": 43,
+    "pubdate": "2020 May 15",
+    "title": "Corrigendum to \"A systematic strategy for estimating hERG block potency and its implications in a new cardiac safety paradigm\" [Toxicology and Applied Pharmacology volume 394C (2020) 114961].",
+    "journal": "Toxicology and applied pharmacology",
+    "volume": "395",
+    "issue": "",
+    "page": "114983"
+  },
+  "fridericia1920": {
+    "source": "crossref",
+    "doi": "10.1111/j.0954-6820.1920.tb18266.x",
+    "authors": [
+      "FRIDERICIA, L. S."
+    ],
+    "n_authors": 1,
+    "year": 1920,
+    "title": "Die Systolendauer im Elektrokardiogramm bei normalen Menschen und bei Herzkranken",
+    "journal": "Acta Medica Scandinavica",
+    "volume": "53",
+    "issue": "1",
+    "page": "469-486"
+  },
+  "altman1994": {
+    "source": "crossref",
+    "doi": "10.1136/bmj.308.6943.1552",
+    "authors": [
+      "Altman, D G",
+      "Bland, J M"
+    ],
+    "n_authors": 2,
+    "year": 1994,
+    "title": "Statistics Notes: Diagnostic tests 1: sensitivity and specificity",
+    "journal": "BMJ",
+    "volume": "308",
+    "issue": "6943",
+    "page": "1552"
+  },
+  "bazett1920": {
+    "source": "crossref",
+    "doi": "10.1111/j.1542-474x.1997.tb00325.x",
+    "authors": [
+      "BAZETT, H. C."
+    ],
+    "n_authors": 1,
+    "year": 1997,
+    "title": "AN ANALYSIS OF THE TIME\u2010RELATIONS OF ELECTROCARDIOGRAMS.",
+    "journal": "Annals of Noninvasive Electrocardiology",
+    "volume": "2",
+    "issue": "2",
+    "page": "177-194"
+  },
+  "vargas2021": {
+    "source": "crossref",
+    "doi": "10.1002/cpt.2029",
+    "authors": [
+      "Vargas, Hugo M.",
+      "Rolf, Michael G.",
+      "Wisialowski, Todd A.",
+      "Achanzar, William",
+      "Bahinski, Anthony",
+      "Bass, Alan"
+    ],
+    "n_authors": 34,
+    "year": 2021,
+    "title": "Time for a Fully Integrated Nonclinical\u2013Clinical Risk Assessment to Streamline QT Prolongation Liability Determinations: A Pharma Industry Perspective",
+    "journal": "Clinical Pharmacology &amp; Therapeutics",
+    "volume": "109",
+    "issue": "2",
+    "page": "310-318"
+  },
+  "altman1994_jnci": {
+    "source": "crossref",
+    "doi": "10.1093/jnci/86.11.829",
+    "authors": [
+      "Altman, D. G.",
+      "Lausen, B.",
+      "Sauerbrei, W.",
+      "Schumacher, M."
+    ],
+    "n_authors": 4,
+    "year": 1994,
+    "title": "Dangers of Using \"Optimal\" Cutpoints in the Evaluation of Prognostic Factors",
+    "journal": "JNCI Journal of the National Cancer Institute",
+    "volume": "86",
+    "issue": "11",
+    "page": "829-835"
+  },
+  "leeflang2008_cc": {
+    "source": "crossref",
+    "doi": "10.1373/clinchem.2007.096032",
+    "authors": [
+      "Leeflang, Mariska M G",
+      "Moons, Karel G M",
+      "Reitsma, Johannes B",
+      "Zwinderman, Aielko H"
+    ],
+    "n_authors": 4,
+    "year": 2008,
+    "title": "Bias in Sensitivity and Specificity Caused by Data-Driven Selection of Optimal Cutoff Values: Mechanisms, Magnitude, and Solutions",
+    "journal": "Clinical Chemistry",
+    "volume": "54",
+    "issue": "4",
+    "page": "729-737"
+  },
+  "leishman2020_jptm": {
+    "source": "crossref",
+    "doi": "10.1016/j.vascn.2020.106799",
+    "authors": [
+      "Leishman, Derek J.",
+      "Abernathy, Matthew M.",
+      "Wang, Evan B."
+    ],
+    "n_authors": 3,
+    "year": 2020,
+    "title": "Does CiPA appropriately account for clinical exposure in predicting the risk of torsade de pointes?",
+    "journal": "Journal of Pharmacological and Toxicological Methods",
+    "volume": "105",
+    "issue": null,
+    "page": "106799"
+  },
+  "paci2021": {
+    "source": "crossref",
+    "doi": "10.3389/fphar.2021.604713",
+    "authors": [
+      "Paci, Michelangelo",
+      "Koivum\u00e4ki, Jussi T.",
+      "Lu, Hua Rong",
+      "Gallacher, David J.",
+      "Passini, Elisa",
+      "Rodriguez, Blanca"
+    ],
+    "n_authors": 6,
+    "year": 2021,
+    "title": "Comparison of the Simulated Response of Three in Silico Human Stem Cell-Derived Cardiomyocytes Models and in Vitro Data Under 15 Drug Actions",
+    "journal": "Frontiers in Pharmacology",
+    "volume": "12",
+    "issue": null,
+    "page": null
+  },
+  "li2020_cpt": {
+    "source": "crossref",
+    "doi": "10.1002/cpt.1647",
+    "authors": [
+      "Li, Zhihua",
+      "Mirams, Gary R.",
+      "Yoshinaga, Takashi",
+      "Ridder, Bradley J.",
+      "Han, Xiaomei",
+      "Chen, Janell E."
+    ],
+    "n_authors": 42,
+    "year": 2020,
+    "title": "General Principles for the Validation of Proarrhythmia Risk Prediction Models: An Extension of the CiPA <i>In Silico</i> Strategy",
+    "journal": "Clinical Pharmacology &amp; Therapeutics",
+    "volume": "107",
+    "issue": "1",
+    "page": "102-111"
+  },
+  "mirams2014": {
+    "source": "crossref",
+    "doi": "10.1016/j.vascn.2014.07.002",
+    "authors": [
+      "Mirams, Gary R.",
+      "Davies, Mark R.",
+      "Brough, Stephen J.",
+      "Bridgland-Taylor, Matthew H.",
+      "Cui, Yi",
+      "Gavaghan, David J."
+    ],
+    "n_authors": 7,
+    "year": 2014,
+    "title": "Prediction of Thorough QT study results using action potential simulations based on ion channel screens",
+    "journal": "Journal of Pharmacological and Toxicological Methods",
+    "volume": "70",
+    "issue": "3",
+    "page": "246-254"
+  },
+  "gintant2011": {
+    "source": "crossref",
+    "doi": "10.1016/j.pharmthera.2010.08.008",
+    "authors": [
+      "Gintant, Gary"
+    ],
+    "n_authors": 1,
+    "year": 2011,
+    "title": "An evaluation of hERG current assay performance: Translating preclinical safety studies to clinical QT prolongation",
+    "journal": "Pharmacology &amp; Therapeutics",
+    "volume": "129",
+    "issue": "2",
+    "page": "109-119"
+  }
+}

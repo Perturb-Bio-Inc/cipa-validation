@@ -1,0 +1,714 @@
+{
+  "n_pop": 20,
+  "sigma": 0.25,
+  "cuts": [
+    -0.0827,
+    0.3444
+  ],
+  "independent": {
+    "n_healthy_cells": 20,
+    "tries": 20,
+    "argmax_acc": "17/28",
+    "det_acc": "16/28",
+    "point_biserial_r": 0.0719,
+    "n_bracket_cut": 15,
+    "reliability_bands": [
+      {
+        "band": "<0.70",
+        "n": 6,
+        "k_correct": 4,
+        "mean_conf": 0.5417,
+        "acc": 0.6667,
+        "acc_ci95": [
+          0.2228,
+          0.9567
+        ]
+      },
+      {
+        "band": "0.70-0.89",
+        "n": 4,
+        "k_correct": 1,
+        "mean_conf": 0.75,
+        "acc": 0.25,
+        "acc_ci95": [
+          0.0063,
+          0.8059
+        ]
+      },
+      {
+        "band": ">=0.90",
+        "n": 18,
+        "k_correct": 12,
+        "mean_conf": 0.9722,
+        "acc": 0.6667,
+        "acc_ci95": [
+          0.4099,
+          0.8666
+        ]
+      }
+    ],
+    "per_drug": [
+      {
+        "drug": "bepridil",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 1.9342,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": false
+      },
+      {
+        "drug": "dofetilide",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 0.3942,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": false
+      },
+      {
+        "drug": "quinidine",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 2.0,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": false
+      },
+      {
+        "drug": "sotalol",
+        "true_class": "High",
+        "argmax_pred": "Intermediate",
+        "conf": 0.9,
+        "correct": 0,
+        "risk_p5": 0.1901,
+        "risk_med": 0.2121,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "chlorpromazine",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 0.067,
+        "risk_med": 0.0725,
+        "risk_p95": 0.0977,
+        "brackets_cut": false
+      },
+      {
+        "drug": "cisapride",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.5,
+        "correct": 1,
+        "risk_p5": 0.2925,
+        "risk_med": 0.3386,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "ondansetron",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.9,
+        "correct": 1,
+        "risk_p5": 0.1342,
+        "risk_med": 0.1479,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "terfenadine",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.75,
+        "correct": 1,
+        "risk_p5": 0.2521,
+        "risk_med": 0.2813,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "diltiazem",
+        "true_class": "Low",
+        "argmax_pred": "Low",
+        "conf": 0.6,
+        "correct": 1,
+        "risk_p5": -0.1183,
+        "risk_med": -0.0913,
+        "risk_p95": -0.0387,
+        "brackets_cut": true
+      },
+      {
+        "drug": "mexiletine",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 0.9,
+        "correct": 0,
+        "risk_p5": 0.1368,
+        "risk_med": 0.1608,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "ranolazine",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 0.5,
+        "correct": 0,
+        "risk_p5": 0.2891,
+        "risk_med": 0.3389,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "verapamil",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 0.7,
+        "correct": 0,
+        "risk_p5": 0.2029,
+        "risk_med": 0.2511,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "azimilide",
+        "true_class": "High",
+        "argmax_pred": "Intermediate",
+        "conf": 0.7,
+        "correct": 0,
+        "risk_p5": 0.2623,
+        "risk_med": 0.3066,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "disopyramide",
+        "true_class": "High",
+        "argmax_pred": "Intermediate",
+        "conf": 0.85,
+        "correct": 0,
+        "risk_p5": 0.1969,
+        "risk_med": 0.2211,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "ibutilide",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 2.0,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": false
+      },
+      {
+        "drug": "vandetanib",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 1.9347,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": false
+      },
+      {
+        "drug": "astemizole",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.9,
+        "correct": 1,
+        "risk_p5": 0.1504,
+        "risk_med": 0.1654,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "clarithromycin",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 0.1056,
+        "risk_med": 0.1175,
+        "risk_p95": 0.1869,
+        "brackets_cut": false
+      },
+      {
+        "drug": "clozapine",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 0.0583,
+        "risk_med": 0.0644,
+        "risk_p95": 0.0852,
+        "brackets_cut": false
+      },
+      {
+        "drug": "domperidone",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.5,
+        "correct": 1,
+        "risk_p5": 0.2727,
+        "risk_med": 0.359,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "droperidol",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.9,
+        "correct": 1,
+        "risk_p5": 0.1783,
+        "risk_med": 0.1972,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "pimozide",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.55,
+        "correct": 1,
+        "risk_p5": 0.2764,
+        "risk_med": 0.3192,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "risperidone",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 0.0782,
+        "risk_med": 0.0852,
+        "risk_p95": 0.1163,
+        "brackets_cut": false
+      },
+      {
+        "drug": "loratadine",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 0,
+        "risk_p5": -0.0029,
+        "risk_med": -0.0023,
+        "risk_p95": -0.001,
+        "brackets_cut": false
+      },
+      {
+        "drug": "metoprolol",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 0,
+        "risk_p5": 0.1166,
+        "risk_med": 0.1337,
+        "risk_p95": 0.1758,
+        "brackets_cut": false
+      },
+      {
+        "drug": "nifedipine",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 0.6,
+        "correct": 0,
+        "risk_p5": -0.1001,
+        "risk_med": -0.0781,
+        "risk_p95": -0.0427,
+        "brackets_cut": true
+      },
+      {
+        "drug": "nitrendipine",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 0,
+        "risk_p5": -0.049,
+        "risk_med": -0.0386,
+        "risk_p95": -0.0292,
+        "brackets_cut": false
+      },
+      {
+        "drug": "tamoxifen",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 0,
+        "risk_p5": 0.0485,
+        "risk_med": 0.0535,
+        "risk_p95": 0.0698,
+        "brackets_cut": false
+      }
+    ]
+  },
+  "correlated": {
+    "n_healthy_cells": 20,
+    "tries": 20,
+    "argmax_acc": "15/28",
+    "det_acc": "16/28",
+    "point_biserial_r": 0.3175,
+    "n_bracket_cut": 12,
+    "reliability_bands": [
+      {
+        "band": "<0.70",
+        "n": 8,
+        "k_correct": 2,
+        "mean_conf": 0.5437,
+        "acc": 0.25,
+        "acc_ci95": [
+          0.0319,
+          0.6509
+        ]
+      },
+      {
+        "band": "0.70-0.89",
+        "n": 2,
+        "k_correct": 2,
+        "mean_conf": 0.775,
+        "acc": 1.0,
+        "acc_ci95": [
+          0.1581,
+          1.0
+        ]
+      },
+      {
+        "band": ">=0.90",
+        "n": 18,
+        "k_correct": 11,
+        "mean_conf": 0.9722,
+        "acc": 0.6111,
+        "acc_ci95": [
+          0.3575,
+          0.827
+        ]
+      }
+    ],
+    "per_drug": [
+      {
+        "drug": "bepridil",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 2.0,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": false
+      },
+      {
+        "drug": "dofetilide",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 0.85,
+        "correct": 1,
+        "risk_p5": 0.3225,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "quinidine",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 2.0,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": false
+      },
+      {
+        "drug": "sotalol",
+        "true_class": "High",
+        "argmax_pred": "Intermediate",
+        "conf": 0.95,
+        "correct": 0,
+        "risk_p5": 0.1722,
+        "risk_med": 0.2227,
+        "risk_p95": 0.362,
+        "brackets_cut": true
+      },
+      {
+        "drug": "chlorpromazine",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 0.0615,
+        "risk_med": 0.0776,
+        "risk_p95": 0.0986,
+        "brackets_cut": false
+      },
+      {
+        "drug": "cisapride",
+        "true_class": "Intermediate",
+        "argmax_pred": "High",
+        "conf": 0.5,
+        "correct": 0,
+        "risk_p5": 0.247,
+        "risk_med": 0.3461,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "ondansetron",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.95,
+        "correct": 1,
+        "risk_p5": 0.1204,
+        "risk_med": 0.1564,
+        "risk_p95": 0.2813,
+        "brackets_cut": false
+      },
+      {
+        "drug": "terfenadine",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.7,
+        "correct": 1,
+        "risk_p5": 0.2124,
+        "risk_med": 0.2969,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "diltiazem",
+        "true_class": "Low",
+        "argmax_pred": "Low",
+        "conf": 0.5,
+        "correct": 1,
+        "risk_p5": -0.156,
+        "risk_med": -0.0824,
+        "risk_p95": 0.0744,
+        "brackets_cut": true
+      },
+      {
+        "drug": "mexiletine",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 0.95,
+        "correct": 0,
+        "risk_p5": 0.0927,
+        "risk_med": 0.1627,
+        "risk_p95": 0.327,
+        "brackets_cut": false
+      },
+      {
+        "drug": "ranolazine",
+        "true_class": "Low",
+        "argmax_pred": "High",
+        "conf": 0.5,
+        "correct": 0,
+        "risk_p5": 0.2489,
+        "risk_med": 0.3423,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "verapamil",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 0.6,
+        "correct": 0,
+        "risk_p5": 0.0648,
+        "risk_med": 0.2854,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "azimilide",
+        "true_class": "High",
+        "argmax_pred": "Intermediate",
+        "conf": 0.6,
+        "correct": 0,
+        "risk_p5": 0.2219,
+        "risk_med": 0.3108,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "disopyramide",
+        "true_class": "High",
+        "argmax_pred": "Intermediate",
+        "conf": 0.9,
+        "correct": 0,
+        "risk_p5": 0.1617,
+        "risk_med": 0.2354,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "ibutilide",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 2.0,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": false
+      },
+      {
+        "drug": "vandetanib",
+        "true_class": "High",
+        "argmax_pred": "High",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 2.0,
+        "risk_med": 2.0,
+        "risk_p95": 2.0,
+        "brackets_cut": false
+      },
+      {
+        "drug": "astemizole",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.95,
+        "correct": 1,
+        "risk_p5": 0.1386,
+        "risk_med": 0.1736,
+        "risk_p95": 0.3117,
+        "brackets_cut": false
+      },
+      {
+        "drug": "clarithromycin",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.95,
+        "correct": 1,
+        "risk_p5": 0.0864,
+        "risk_med": 0.1254,
+        "risk_p95": 0.2511,
+        "brackets_cut": false
+      },
+      {
+        "drug": "clozapine",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 0.0518,
+        "risk_med": 0.069,
+        "risk_p95": 0.09,
+        "brackets_cut": false
+      },
+      {
+        "drug": "domperidone",
+        "true_class": "Intermediate",
+        "argmax_pred": "High",
+        "conf": 0.55,
+        "correct": 0,
+        "risk_p5": 0.1476,
+        "risk_med": 0.3707,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "droperidol",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.95,
+        "correct": 1,
+        "risk_p5": 0.1624,
+        "risk_med": 0.2072,
+        "risk_p95": 0.3401,
+        "brackets_cut": false
+      },
+      {
+        "drug": "pimozide",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 0.55,
+        "correct": 1,
+        "risk_p5": 0.2189,
+        "risk_med": 0.332,
+        "risk_p95": 2.0,
+        "brackets_cut": true
+      },
+      {
+        "drug": "risperidone",
+        "true_class": "Intermediate",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 1,
+        "risk_p5": 0.071,
+        "risk_med": 0.0904,
+        "risk_p95": 0.1163,
+        "brackets_cut": false
+      },
+      {
+        "drug": "loratadine",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 0,
+        "risk_p5": -0.0031,
+        "risk_med": -0.0021,
+        "risk_p95": -0.0008,
+        "brackets_cut": false
+      },
+      {
+        "drug": "metoprolol",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 0.95,
+        "correct": 0,
+        "risk_p5": 0.1155,
+        "risk_med": 0.1414,
+        "risk_p95": 0.2559,
+        "brackets_cut": false
+      },
+      {
+        "drug": "nifedipine",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 0.55,
+        "correct": 0,
+        "risk_p5": -0.1268,
+        "risk_med": -0.0726,
+        "risk_p95": 0.0665,
+        "brackets_cut": true
+      },
+      {
+        "drug": "nitrendipine",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 0.95,
+        "correct": 0,
+        "risk_p5": -0.0573,
+        "risk_med": -0.036,
+        "risk_p95": 0.0848,
+        "brackets_cut": false
+      },
+      {
+        "drug": "tamoxifen",
+        "true_class": "Low",
+        "argmax_pred": "Intermediate",
+        "conf": 1.0,
+        "correct": 0,
+        "risk_p5": 0.0444,
+        "risk_med": 0.0569,
+        "risk_p95": 0.0737,
+        "brackets_cut": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "model": "Paci et al. 2020 hiPSC-CM (myokit/models commit e6d2105e87c5)",
+  "baseline": {
+    "apd90_ms": 403.7,
+    "cl_ms": 1711.4,
+    "apd90c_ms": 337.5,
+    "mdp_mV": -74.87,
+    "qnet": 0.61599
+  },
+  "n_solver_errors": 0,
+  "tables": {
+    "WO": {
+      "mc4": {
+        "c_blind16": 0.8795,
+        "ci_blind16": [
+          0.7143,
+          0.9918
+        ],
+        "c_all28": 0.8764,
+        "ci_all28": [
+          0.7439,
+          0.9731
+        ],
+        "p_vs_bnet4_blind16": 0.1596,
+        "p_vs_bnet4_all28": 0.8622,
+        "acc_blind16": 11,
+        "acc_all28": 21,
+        "verapamil_pred": "Low",
+        "verapamil_score": 0.0,
+        "ranolazine_pred": "Intermediate",
+        "ranolazine_score": 0.3839,
+        "n_collapse": 0,
+        "collapsed_drugs": []
+      },
+      "mc3": {
+        "c_blind16": 0.8795,
+        "ci_blind16": [
+          0.7143,
+          0.9918
+        ],
+        "c_all28": 0.8726,
+        "ci_all28": [
+          0.7336,
+          0.9731
+        ],
+        "p_vs_bnet4_blind16": 0.1596,
+        "p_vs_bnet4_all28": 0.8386,
+        "acc_blind16": 11,
+        "acc_all28": 21,
+        "verapamil_pred": "Low",
+        "verapamil_score": 0.0,
+        "ranolazine_pred": "High",
+        "ranolazine_score": 0.4027,
+        "n_collapse": 0,
+        "collapsed_drugs": []
+      },
+      "gkr": {
+        "c_blind16": 0.9277,
+        "ci_blind16": [
+          0.8025,
+          1.0
+        ],
+        "c_all28": 0.8224,
+        "ci_all28": [
+          0.6614,
+          0.9451
+        ],
+        "p_vs_bnet4_blind16": 0.7988,
+        "p_vs_bnet4_all28": 0.4886,
+        "acc_blind16": 10,
+        "acc_all28": 18,
+        "verapamil_pred": "High",
+        "verapamil_score": 0.442,
+        "ranolazine_pred": "High",
+        "ranolazine_score": 0.4036,
+        "n_collapse": 0,
+        "collapsed_drugs": []
+      },
+      "qnet_mc4": {
+        "c_blind16": 0.1928,
+        "ci_blind16": [
+          0.05,
+          0.4058
+        ],
+        "c_all28": 0.3263,
+        "ci_all28": [
+          0.1514,
+          0.5231
+        ],
+        "p_vs_bnet4_blind16": 0.0,
+        "p_vs_bnet4_all28": 0.0008,
+        "acc_blind16": 1,
+        "acc_all28": 8,
+        "verapamil_pred": "High",
+        "verapamil_score": -0.616,
+        "ranolazine_pred": "High",
+        "ranolazine_score": -0.6193
+      }
+    },
+    "MAN": {
+      "mc4": {
+        "c_blind16": 0.7711,
+        "ci_blind16": [
+          0.55,
+          0.9405
+        ],
+        "c_all28": 0.7992,
+        "ci_all28": [
+          0.6425,
+          0.9237
+        ],
+        "p_vs_bnet4_blind16": 0.3954,
+        "p_vs_bnet4_all28": 0.4984,
+        "acc_blind16": 9,
+        "acc_all28": 18,
+        "verapamil_pred": "Low",
+        "verapamil_score": 0.0,
+        "ranolazine_pred": "High",
+        "ranolazine_score": 0.4432,
+        "n_collapse": 0,
+        "collapsed_drugs": []
+      },
+      "mc3": {
+        "c_blind16": 0.7711,
+        "ci_blind16": [
+          0.55,
+          0.9405
+        ],
+        "c_all28": 0.7992,
+        "ci_all28": [
+          0.6425,
+          0.9237
+        ],
+        "p_vs_bnet4_blind16": 0.3954,
+        "p_vs_bnet4_all28": 0.4984,
+        "acc_blind16": 9,
+        "acc_all28": 18,
+        "verapamil_pred": "Low",
+        "verapamil_score": 0.0,
+        "ranolazine_pred": "High",
+        "ranolazine_score": 0.4615,
+        "n_collapse": 0,
+        "collapsed_drugs": []
+      },
+      "gkr": {
+        "c_blind16": 0.8795,
+        "ci_blind16": [
+          0.6901,
+          1.0
+        ],
+        "c_all28": 0.7954,
+        "ci_all28": [
+          0.6289,
+          0.93
+        ],
+        "p_vs_bnet4_blind16": 0.8324,
+        "p_vs_bnet4_all28": 0.5268,
+        "acc_blind16": 11,
+        "acc_all28": 18,
+        "verapamil_pred": "High",
+        "verapamil_score": 0.2933,
+        "ranolazine_pred": "High",
+        "ranolazine_score": 0.4622,
+        "n_collapse": 0,
+        "collapsed_drugs": []
+      },
+      "qnet_mc4": {
+        "c_blind16": 0.241,
+        "ci_blind16": [
+          0.0774,
+          0.4816
+        ],
+        "c_all28": 0.3378,
+        "ci_all28": [
+          0.1751,
+          0.5172
+        ],
+        "p_vs_bnet4_blind16": 0.0012,
+        "p_vs_bnet4_all28": 0.0,
+        "acc_blind16": 4,
+        "acc_all28": 10,
+        "verapamil_pred": "High",
+        "verapamil_score": -0.616,
+        "ranolazine_pred": "Intermediate",
+        "ranolazine_score": -0.6207
+      }
+    }
+  },
+  "blinova_wo": {
+    "mc4": {
+      "drug_mean_rho": 0.5052,
+      "drug_mean_p": 0.006104205058968969,
+      "ccb_shortening": "3/4",
+      "ccb_drugs": [
+        "diltiazem",
+        "nifedipine",
+        "verapamil"
+      ]
+    },
+    "gkr": {
+      "drug_mean_rho": 0.5955,
+      "drug_mean_p": 0.0008279385073480419,
+      "ccb_shortening": "0/4",
+      "ccb_drugs": []
+    }
+  },
+  "blinova_ccb_mc4": {
+    "diltiazem": {
+      "per_dose_ms": [
+        -45.6,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "states": [
+        "beat",
+        "quiescent",
+        "quiescent",
+        "quiescent"
+      ]
+    },
+    "verapamil": {
+      "per_dose_ms": [
+        0.1,
+        -2.8,
+        -58.9,
+        0.0
+      ],
+      "states": [
+        "beat",
+        "beat",
+        "beat",
+        "quiescent"
+      ]
+    },
+    "nifedipine": {
+      "per_dose_ms": [
+        -49.9,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "states": [
+        "beat",
+        "quiescent",
+        "quiescent",
+        "quiescent"
+      ]
+    },
+    "nitrendipine": {
+      "per_dose_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "states": [
+        "quiescent",
+        "quiescent",
+        "quiescent",
+        "quiescent"
+      ]
+    }
+  }
+}

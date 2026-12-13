@@ -1,0 +1,43 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Full audited pharmacological input panel for all 28 CiPA drugs.} Free $C_{\max}$ is taken from \texttt{AP\_simulation/data/newCiPA.csv} (column \texttt{therapeutic}, FDA/CiPA Model-Validation-2018 commit \texttt{a0924b5}). Primary hERG potency ($I_{\mathrm{Kr}}$ WO) is fitted to White Oak Milnes sweep-10 end-of-pulse block (\texttt{WO\_hERG\_block.csv} for 12 training drugs; \texttt{hERG\_fitting/data/*.csv} for 16 validation drugs). Manual hERG ($I_{\mathrm{Kr}}$ Man) is fitted to \texttt{manual\_trainingdrug\_block.csv} (Crumb et al., 2016) and \texttt{manual\_validationdrug\_block.csv} (Li et al., 2019). Non-hERG potencies and Hill coefficients ($I_{\mathrm{CaL}}$, peak $I_{\mathrm{Na}}$, $I_{\mathrm{NaL}}$) are from the same manual patch files; dashes denote absent or unmeasurable inhibition ($\mathrm{IC}_{50}=\infty$, 0\% block). The deprecated \texttt{wendyhERGIC50} column from \texttt{newCiPA.csv} (unused by FDA\textquotesingle s \texttt{AP\_simulation.R}) is shown for auditability.}
+\label{tab:s1_inputs}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+Drug & Set & CiPA & $C_{\max}$ & $I_{\mathrm{Kr}}$ WO ($h$) & $I_{\mathrm{Kr}}$ Man ($h$) & Old Wendy & $I_{\mathrm{CaL}}$ ($h$) & $I_{\mathrm{Na}}$ ($h$) & $I_{\mathrm{NaL}}$ ($h$) \\
+ & & & (nM) & (nM) & (nM) & (nM) & (nM) & (nM) & (nM) \\
+\midrule
+Bepridil & Tr & High & 33.0 & 51.3 (0.93) & 149.3 (0.88) & 50.0 & 2,808 (0.65) & 2,929 (1.16) & 1,814 (1.42) \\
+Dofetilide & Tr & High & 2.00 & 6.13 (1.08) & 1.46 (0.63) & 4.87 & 260.3 (1.16) & 380.5 (0.89) & 7.53e5 (0.26) \\
+Quinidine & Tr & High & 3,237 & 986.3 (0.84) & 343.4 (1.03) & 992.0 & 51,592 (0.59) & 12,329 (1.49) & 9,417 (1.34) \\
+Sotalol & Tr & High & 14,690 & 1.07e5 (0.79) & 86,369 (0.94) & 1.11e5 & 7.06e6 (0.87) & 1.14e9 (0.51) & -- \\
+Chlorpromazine & Tr & Inte & 38.0 & 975.2 (0.83) & 1,118 (0.89) & 929.2 & 8,192 (0.84) & 4,536 (2.00) & 4,560 (0.94) \\
+Cisapride & Tr & Inte & 2.60 & 11.3 (0.62) & 11.8 (1.34) & 10.1 & 9.26e6 (0.43) & -- & -- \\
+Ondansetron & Tr & Inte & 139.0 & 1,325 (0.92) & 1,492 (0.96) & 1,320 & 22,551 (0.75) & 57,666 (1.02) & 19,181 (1.03) \\
+Terfenadine & Tr & Inte & 4.00 & 20.4 (0.61) & 18.5 (0.59) & 23.0 & 700.4 (0.66) & 4,803 (1.02) & 20,056 (0.60) \\
+Diltiazem & Tr & Low & 122.0 & 13,138 (0.91) & 6,569 (0.79) & 13,150 & 112.1 (0.71) & 1.11e5 (0.70) & 21,868 (0.68) \\
+Mexiletine & Tr & Low & 4,129 & 29,070 (0.89) & 24,368 (2.59) & 28,880 & 38,244 (1.03) & -- & 8,957 (1.41) \\
+Ranolazine & Tr & Low & 1,948 & 8,208 (0.86) & 6,490 (0.84) & 8,270 & -- & 68,775 (1.42) & 7,884 (0.94) \\
+Verapamil & Tr & Low & 81.0 & 295.6 (0.94) & 498.6 (1.10) & 288.0 & 201.8 (1.10) & -- & 7,028 (1.03) \\
+Azimilide & Val & High & 70.0 & 340.9 (0.57) & 827.1 (0.75) & 233.0 & 12,966 (0.70) & 6.09e5 (0.59) & 3.54e6 (0.45) \\
+Disopyramide & Val & High & 742.0 & 5,682 (0.49) & 11,200 (0.84) & 6,653 & 32,717 (0.68) & 1.92e5 (1.29) & 3.67e5 (2.02) \\
+Ibutilide & Val & High & 100.0 & 3.45 (0.68) & 14.8 (1.09) & 35.5 & 38,663 (0.83) & 35,213 (1.60) & -- \\
+Vandetanib & Val & High & 255.4 & 267.7 (0.70) & 251.9 (0.80) & 280.9 & 6,058 (0.72) & 1.75e5 (1.05) & 2.15e8 (0.29) \\
+Astemizole & Val & Inte & 0.26 & 3.27 (0.65) & 10.1 (0.53) & 33.3 & 557.2 (1.22) & 5,498 (0.73) & -- \\
+Clarithromycin & Val & Inte & 1,206 & 20,880 (0.63) & 61,932 (0.71) & 14,910 & 38,012 (0.87) & 1.09e6 (0.89) & 3.00e6 (1.31) \\
+Clozapine & Val & Inte & 71.0 & 1,800 (0.87) & 2,620 (0.73) & 1,820 & 5,465 (0.92) & 2.55e5 (0.58) & 76,920 (1.34) \\
+Domperidone & Val & Inte & 19.0 & 47.2 (0.40) & 131.4 (0.78) & 23.8 & 74.1 (0.49) & 69,487 (0.88) & 1.16e6 (0.57) \\
+Droperidol & Val & Inte & 6.33 & 95.0 (0.42) & 40.5 (1.11) & 71.3 & 3,320 (1.15) & -- & -- \\
+Pimozide & Val & Inte & 0.43 & 1.74 (0.39) & 33.8 (0.70) & 1.91 & 64.3 (0.45) & 10,440 (0.45) & 7,473 (0.91) \\
+Risperidone & Val & Inte & 1.81 & 304.9 (0.37) & 137.3 (0.67) & 298.0 & 1,465 (0.58) & 2.41e7 (0.37) & -- \\
+Loratadine & Val & Low & 0.45 & 5,206 (0.78) & 26,825 (0.62) & 4,388 & 703.0 (0.56) & 5.20e5 (0.54) & -- \\
+Metoprolol & Val & Low & 1,800 & 29,213 (0.68) & 20,120 (0.88) & 29,570 & 3.26e6 (0.53) & 30,103 (0.60) & 6.27e5 (0.66) \\
+Nifedipine & Val & Low & 7.70 & 2.64e6 (0.55) & 1.41e5 (0.74) & 0 & 11.5 (0.67) & 28,441 (1.11) & 69,958 (1.59) \\
+Nitrendipine & Val & Low & 3.02 & 1.08e5 (0.79) & 19,745 (0.52) & 0 & 38.4 (0.48) & 21,939 (0.58) & -- \\
+Tamoxifen & Val & Low & 21.0 & 578.8 (0.95) & 3,503 (0.77) & 609.0 & 5,704 (0.76) & 1.22e5 (0.66) & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

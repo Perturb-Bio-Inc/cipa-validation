@@ -1,0 +1,133 @@
+{
+  "base_apd90_ms": 399.95,
+  "cl_ms": 800.0,
+  "amp_AF": -5.0,
+  "dur_ms": 5.0,
+  "tables": {
+    "wo": {
+      "mc": {
+        "c_all28": 0.8127,
+        "ci_all28": [
+          0.6559,
+          0.9368
+        ],
+        "c_blind16": 0.9036,
+        "ci_blind16": [
+          0.7632,
+          1.0
+        ],
+        "p_vs_bnet4_all28": 0.4168,
+        "acc_all28": 16,
+        "acc_blind16": 8,
+        "verapamil_pred": "High",
+        "verapamil_score": 0.3957,
+        "n_collapse": 6,
+        "collapsed_drugs": [
+          "bepridil",
+          "dofetilide",
+          "domperidone",
+          "ibutilide",
+          "quinidine",
+          "vandetanib"
+        ],
+        "p_vs_bnet4_blind16": 0.5202
+      },
+      "gkr": {
+        "c_all28": 0.8012,
+        "ci_all28": [
+          0.6329,
+          0.9375
+        ],
+        "c_blind16": 0.9157,
+        "ci_blind16": [
+          0.7875,
+          1.0
+        ],
+        "acc_all28": 18,
+        "acc_blind16": 10,
+        "verapamil_pred": "High",
+        "verapamil_score": 2.0,
+        "n_collapse": 7,
+        "collapsed_drugs": [
+          "bepridil",
+          "dofetilide",
+          "domperidone",
+          "ibutilide",
+          "quinidine",
+          "vandetanib",
+          "verapamil"
+        ]
+      }
+    },
+    "man": {
+      "mc": {
+        "c_all28": 0.8031,
+        "ci_all28": [
+          0.6371,
+          0.9382
+        ],
+        "c_blind16": 0.8675,
+        "ci_blind16": [
+          0.6667,
+          1.0
+        ],
+        "p_vs_bnet4_all28": 0.576,
+        "acc_all28": 16,
+        "acc_blind16": 9,
+        "verapamil_pred": "High",
+        "verapamil_score": 0.1623,
+        "n_collapse": 5,
+        "collapsed_drugs": [
+          "dofetilide",
+          "ibutilide",
+          "quinidine",
+          "ranolazine",
+          "vandetanib"
+        ],
+        "p_vs_bnet4_blind16": 0.9392
+      },
+      "gkr": {
+        "c_all28": 0.7876,
+        "ci_all28": [
+          0.6144,
+          0.9305
+        ],
+        "c_blind16": 0.8795,
+        "ci_blind16": [
+          0.6914,
+          1.0
+        ],
+        "acc_all28": 18,
+        "acc_blind16": 11,
+        "verapamil_pred": "High",
+        "verapamil_score": 0.2408,
+        "n_collapse": 5,
+        "collapsed_drugs": [
+          "dofetilide",
+          "ibutilide",
+          "quinidine",
+          "ranolazine",
+          "vandetanib"
+        ]
+      }
+    }
+  },
+  "blinova_wo": {
+    "mc": {
+      "drug_mean_rho": 0.5791,
+      "drug_mean_p": 0.0012429213604453215,
+      "shortening_recovered": "1/5",
+      "short_drugs": [
+        "nitrendipine"
+      ],
+      "verapamil_top_state": "collapse"
+    },
+    "gkr": {
+      "drug_mean_rho": 0.6086,
+      "drug_mean_p": 0.0005886970616569905,
+      "shortening_recovered": "0/5",
+      "short_drugs": [],
+      "verapamil_top_state": "collapse"
+    }
+  }
+}

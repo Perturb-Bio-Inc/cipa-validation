@@ -1,0 +1,1892 @@
+{
+  "baselines": {
+    "kernik_spont_600s_apd90": 413.34,
+    "kernik_spont_10s_apd90": 413.37,
+    "kernik_base_drift_10_600_ms": -0.03,
+    "kernik_raw_apd90_drift_gt5_count": 12,
+    "paci20_spont": {
+      "apd90": 403.7,
+      "cl": 1711.4,
+      "qnet": 0.616
+    },
+    "paci20_1Hz": {
+      "apd90": 486.0,
+      "captured": true,
+      "qnet": 0.3077
+    },
+    "paci20_0p5Hz_gf0": {
+      "apd90": 556.8,
+      "captured": true,
+      "qnet": 0.6168
+    }
+  },
+  "paci20_paced_and_qnet": {
+    "spont": {
+      "WO": {
+        "n_collapse_doses": 0,
+        "n_quiescent_doses": 17,
+        "n_capture_fails": 0,
+        "apd90_quiesc0": {
+          "c_blind16": 0.8795,
+          "ci_blind16": [
+            0.7143,
+            0.9918
+          ],
+          "c_all28": 0.8764,
+          "ci_all28": [
+            0.7439,
+            0.9731
+          ],
+          "p_vs_bnet4_blind16": 0.159,
+          "p_vs_bnet4_all28": 0.8536,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9375,
+            "low_vs_rest": 0.8727,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.925,
+            "low_vs_rest": 0.8655,
+            "high_vs_low": 0.9583
+          },
+          "verapamil_score": 0.0,
+          "verapamil_rank_of_28": 2
+        },
+        "apd90_beat_only": {
+          "c_blind16": 0.8675,
+          "ci_blind16": [
+            0.6957,
+            0.9881
+          ],
+          "c_all28": 0.8726,
+          "ci_all28": [
+            0.7385,
+            0.9721
+          ],
+          "p_vs_bnet4_blind16": 0.1612,
+          "p_vs_bnet4_all28": 0.8284,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9375,
+            "low_vs_rest": 0.8545,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.925,
+            "low_vs_rest": 0.8596,
+            "high_vs_low": 0.9583
+          },
+          "verapamil_score": -0.1199,
+          "verapamil_rank_of_28": 2
+        },
+        "qnet_min_override": {
+          "c_blind16": 0.4217,
+          "ci_blind16": [
+            0.1765,
+            0.6835
+          ],
+          "c_all28": 0.5367,
+          "ci_all28": [
+            0.3386,
+            0.7259
+          ],
+          "p_vs_bnet4_blind16": 0.0,
+          "p_vs_bnet4_all28": 0.0002,
+          "aucs_blind16": {
+            "high_vs_rest": 0.2708,
+            "low_vs_rest": 0.5273,
+            "high_vs_low": 0.35
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.4437,
+            "low_vs_rest": 0.6491,
+            "high_vs_low": 0.5972
+          },
+          "verapamil_score": -0.6927,
+          "verapamil_rank_of_28": 5
+        },
+        "qnet_min_raw": {
+          "c_blind16": 0.4217,
+          "ci_blind16": [
+            0.1765,
+            0.6835
+          ],
+          "c_all28": 0.5367,
+          "ci_all28": [
+            0.3386,
+            0.7259
+          ],
+          "p_vs_bnet4_blind16": 0.0,
+          "p_vs_bnet4_all28": 0.0002,
+          "aucs_blind16": {
+            "high_vs_rest": 0.2708,
+            "low_vs_rest": 0.5273,
+            "high_vs_low": 0.35
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.4437,
+            "low_vs_rest": 0.6491,
+            "high_vs_low": 0.5972
+          },
+          "verapamil_score": -0.6927,
+          "verapamil_rank_of_28": 5
+        },
+        "qnet_cipa_mean_override": {
+          "c_blind16": 0.4337,
+          "ci_blind16": [
+            0.1765,
+            0.6849
+          ],
+          "c_all28": 0.5097,
+          "ci_all28": [
+            0.3152,
+            0.693
+          ],
+          "p_vs_bnet4_blind16": 0.0,
+          "p_vs_bnet4_all28": 0.0002,
+          "aucs_blind16": {
+            "high_vs_rest": 0.3125,
+            "low_vs_rest": 0.5273,
+            "high_vs_low": 0.4
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.3875,
+            "low_vs_rest": 0.6433,
+            "high_vs_low": 0.5556
+          },
+          "verapamil_score": -7.6732,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_cipa_mean_raw": {
+          "c_blind16": 0.4337,
+          "ci_blind16": [
+            0.1765,
+            0.6849
+          ],
+          "c_all28": 0.5097,
+          "ci_all28": [
+            0.3152,
+            0.693
+          ],
+          "p_vs_bnet4_blind16": 0.0,
+          "p_vs_bnet4_all28": 0.0002,
+          "aucs_blind16": {
+            "high_vs_rest": 0.3125,
+            "low_vs_rest": 0.5273,
+            "high_vs_low": 0.4
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.3875,
+            "low_vs_rest": 0.6433,
+            "high_vs_low": 0.5556
+          },
+          "verapamil_score": -7.6732,
+          "verapamil_rank_of_28": 4
+        }
+      },
+      "MAN": {
+        "n_collapse_doses": 0,
+        "n_quiescent_doses": 17,
+        "n_capture_fails": 0,
+        "apd90_quiesc0": {
+          "c_blind16": 0.7711,
+          "ci_blind16": [
+            0.55,
+            0.9405
+          ],
+          "c_all28": 0.7992,
+          "ci_all28": [
+            0.6425,
+            0.9237
+          ],
+          "p_vs_bnet4_blind16": 0.3914,
+          "p_vs_bnet4_all28": 0.4856,
+          "aucs_blind16": {
+            "high_vs_rest": 0.875,
+            "low_vs_rest": 0.7455,
+            "high_vs_low": 0.95
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8688,
+            "low_vs_rest": 0.7895,
+            "high_vs_low": 0.9306
+          },
+          "verapamil_score": 0.0,
+          "verapamil_rank_of_28": 6
+        },
+        "apd90_beat_only": {
+          "c_blind16": 0.759,
+          "ci_blind16": [
+            0.5316,
+            0.9286
+          ],
+          "c_all28": 0.7954,
+          "ci_all28": [
+            0.6384,
+            0.9228
+          ],
+          "p_vs_bnet4_blind16": 0.266,
+          "p_vs_bnet4_all28": 0.4556,
+          "aucs_blind16": {
+            "high_vs_rest": 0.875,
+            "low_vs_rest": 0.7273,
+            "high_vs_low": 0.95
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8688,
+            "low_vs_rest": 0.7836,
+            "high_vs_low": 0.9306
+          },
+          "verapamil_score": -0.1828,
+          "verapamil_rank_of_28": 3
+        },
+        "qnet_min_override": {
+          "c_blind16": 0.4337,
+          "ci_blind16": [
+            0.1928,
+            0.6849
+          ],
+          "c_all28": 0.5097,
+          "ci_all28": [
+            0.3214,
+            0.6953
+          ],
+          "p_vs_bnet4_blind16": 0.0002,
+          "p_vs_bnet4_all28": 0.0,
+          "aucs_blind16": {
+            "high_vs_rest": 0.2917,
+            "low_vs_rest": 0.5273,
+            "high_vs_low": 0.35
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.3563,
+            "low_vs_rest": 0.655,
+            "high_vs_low": 0.5139
+          },
+          "verapamil_score": -0.7023,
+          "verapamil_rank_of_28": 6
+        },
+        "qnet_min_raw": {
+          "c_blind16": 0.4337,
+          "ci_blind16": [
+            0.1928,
+            0.6849
+          ],
+          "c_all28": 0.5097,
+          "ci_all28": [
+            0.3214,
+            0.6953
+          ],
+          "p_vs_bnet4_blind16": 0.0002,
+          "p_vs_bnet4_all28": 0.0,
+          "aucs_blind16": {
+            "high_vs_rest": 0.2917,
+            "low_vs_rest": 0.5273,
+            "high_vs_low": 0.35
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.3563,
+            "low_vs_rest": 0.655,
+            "high_vs_low": 0.5139
+          },
+          "verapamil_score": -0.7023,
+          "verapamil_rank_of_28": 6
+        },
+        "qnet_cipa_mean_override": {
+          "c_blind16": 0.4337,
+          "ci_blind16": [
+            0.1765,
+            0.6849
+          ],
+          "c_all28": 0.5019,
+          "ci_all28": [
+            0.3065,
+            0.6844
+          ],
+          "p_vs_bnet4_blind16": 0.0002,
+          "p_vs_bnet4_all28": 0.0,
+          "aucs_blind16": {
+            "high_vs_rest": 0.3125,
+            "low_vs_rest": 0.5273,
+            "high_vs_low": 0.4
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.3688,
+            "low_vs_rest": 0.655,
+            "high_vs_low": 0.5694
+          },
+          "verapamil_score": -7.6756,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_cipa_mean_raw": {
+          "c_blind16": 0.4337,
+          "ci_blind16": [
+            0.1765,
+            0.6849
+          ],
+          "c_all28": 0.5019,
+          "ci_all28": [
+            0.3065,
+            0.6844
+          ],
+          "p_vs_bnet4_blind16": 0.0002,
+          "p_vs_bnet4_all28": 0.0,
+          "aucs_blind16": {
+            "high_vs_rest": 0.3125,
+            "low_vs_rest": 0.5273,
+            "high_vs_low": 0.4
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.3688,
+            "low_vs_rest": 0.655,
+            "high_vs_low": 0.5694
+          },
+          "verapamil_score": -7.6756,
+          "verapamil_rank_of_28": 4
+        }
+      }
+    },
+    "1.0Hz": {
+      "WO": {
+        "n_collapse_doses": 10,
+        "n_quiescent_doses": 3,
+        "n_capture_fails": 0,
+        "apd90_quiesc0": {
+          "c_blind16": 0.9277,
+          "ci_blind16": [
+            0.8,
+            1.0
+          ],
+          "c_all28": 0.8687,
+          "ci_all28": [
+            0.7246,
+            0.971
+          ],
+          "p_vs_bnet4_blind16": 0.8063,
+          "p_vs_bnet4_all28": 0.8048,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9375,
+            "low_vs_rest": 0.9455,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.9,
+            "low_vs_rest": 0.8713,
+            "high_vs_low": 0.9444
+          },
+          "verapamil_score": 0.0805,
+          "verapamil_rank_of_28": 5
+        },
+        "apd90_beat_only": {
+          "c_blind16": 0.9277,
+          "ci_blind16": [
+            0.8,
+            1.0
+          ],
+          "c_all28": 0.8687,
+          "ci_all28": [
+            0.7246,
+            0.971
+          ],
+          "p_vs_bnet4_blind16": 0.8063,
+          "p_vs_bnet4_all28": 0.8048,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9375,
+            "low_vs_rest": 0.9455,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.9,
+            "low_vs_rest": 0.8713,
+            "high_vs_low": 0.9444
+          },
+          "verapamil_score": 0.0805,
+          "verapamil_rank_of_28": 5
+        },
+        "qnet_min_override": {
+          "c_blind16": 0.9277,
+          "ci_blind16": [
+            0.8,
+            1.0
+          ],
+          "c_all28": 0.8803,
+          "ci_all28": [
+            0.7374,
+            0.9808
+          ],
+          "p_vs_bnet4_blind16": 0.8179,
+          "p_vs_bnet4_all28": 0.9278,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9375,
+            "low_vs_rest": 0.9455,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.9062,
+            "low_vs_rest": 0.883,
+            "high_vs_low": 0.9444
+          },
+          "verapamil_score": -0.317,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_min_raw": {
+          "c_blind16": 0.9277,
+          "ci_blind16": [
+            0.8,
+            1.0
+          ],
+          "c_all28": 0.8649,
+          "ci_all28": [
+            0.7131,
+            0.9747
+          ],
+          "p_vs_bnet4_blind16": 0.8179,
+          "p_vs_bnet4_all28": 0.7912,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9375,
+            "low_vs_rest": 0.9455,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8812,
+            "low_vs_rest": 0.8772,
+            "high_vs_low": 0.9306
+          },
+          "verapamil_score": -0.317,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_cipa_mean_override": {
+          "c_blind16": 0.9277,
+          "ci_blind16": [
+            0.8,
+            1.0
+          ],
+          "c_all28": 0.8224,
+          "ci_all28": [
+            0.6393,
+            0.9659
+          ],
+          "p_vs_bnet4_blind16": 0.8179,
+          "p_vs_bnet4_all28": 0.5358,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9375,
+            "low_vs_rest": 0.9455,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8,
+            "low_vs_rest": 0.8538,
+            "high_vs_low": 0.8472
+          },
+          "verapamil_score": -0.3229,
+          "verapamil_rank_of_28": 5
+        },
+        "qnet_cipa_mean_raw": {
+          "c_blind16": 0.9157,
+          "ci_blind16": [
+            0.7794,
+            1.0
+          ],
+          "c_all28": 0.6602,
+          "ci_all28": [
+            0.4413,
+            0.8736
+          ],
+          "p_vs_bnet4_blind16": 0.6675,
+          "p_vs_bnet4_all28": 0.01,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9167,
+            "low_vs_rest": 0.9455,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.5375,
+            "low_vs_rest": 0.7485,
+            "high_vs_low": 0.5972
+          },
+          "verapamil_score": -0.3229,
+          "verapamil_rank_of_28": 7
+        }
+      },
+      "MAN": {
+        "n_collapse_doses": 10,
+        "n_quiescent_doses": 4,
+        "n_capture_fails": 0,
+        "apd90_quiesc0": {
+          "c_blind16": 0.8434,
+          "ci_blind16": [
+            0.6267,
+            0.9867
+          ],
+          "c_all28": 0.834,
+          "ci_all28": [
+            0.6766,
+            0.9538
+          ],
+          "p_vs_bnet4_blind16": 0.9981,
+          "p_vs_bnet4_all28": 0.8476,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9167,
+            "low_vs_rest": 0.8182,
+            "high_vs_low": 0.95
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.875,
+            "low_vs_rest": 0.8304,
+            "high_vs_low": 0.9167
+          },
+          "verapamil_score": -0.0965,
+          "verapamil_rank_of_28": 4
+        },
+        "apd90_beat_only": {
+          "c_blind16": 0.8434,
+          "ci_blind16": [
+            0.6267,
+            0.9867
+          ],
+          "c_all28": 0.834,
+          "ci_all28": [
+            0.6766,
+            0.9538
+          ],
+          "p_vs_bnet4_blind16": 0.9981,
+          "p_vs_bnet4_all28": 0.8476,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9167,
+            "low_vs_rest": 0.8182,
+            "high_vs_low": 0.95
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.875,
+            "low_vs_rest": 0.8304,
+            "high_vs_low": 0.9167
+          },
+          "verapamil_score": -0.0965,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_min_override": {
+          "c_blind16": 0.7952,
+          "ci_blind16": [
+            0.5556,
+            0.963
+          ],
+          "c_all28": 0.8147,
+          "ci_all28": [
+            0.6531,
+            0.9429
+          ],
+          "p_vs_bnet4_blind16": 0.7143,
+          "p_vs_bnet4_all28": 0.6544,
+          "aucs_blind16": {
+            "high_vs_rest": 0.875,
+            "low_vs_rest": 0.7636,
+            "high_vs_low": 0.9
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8562,
+            "low_vs_rest": 0.8129,
+            "high_vs_low": 0.9028
+          },
+          "verapamil_score": -0.3334,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_min_raw": {
+          "c_blind16": 0.7952,
+          "ci_blind16": [
+            0.5556,
+            0.963
+          ],
+          "c_all28": 0.8031,
+          "ci_all28": [
+            0.6386,
+            0.9373
+          ],
+          "p_vs_bnet4_blind16": 0.7143,
+          "p_vs_bnet4_all28": 0.5606,
+          "aucs_blind16": {
+            "high_vs_rest": 0.875,
+            "low_vs_rest": 0.7636,
+            "high_vs_low": 0.9
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8375,
+            "low_vs_rest": 0.807,
+            "high_vs_low": 0.8889
+          },
+          "verapamil_score": -0.3334,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_cipa_mean_override": {
+          "c_blind16": 0.7831,
+          "ci_blind16": [
+            0.5385,
+            0.9589
+          ],
+          "c_all28": 0.749,
+          "ci_all28": [
+            0.549,
+            0.918
+          ],
+          "p_vs_bnet4_blind16": 0.7091,
+          "p_vs_bnet4_all28": 0.345,
+          "aucs_blind16": {
+            "high_vs_rest": 0.8542,
+            "low_vs_rest": 0.7636,
+            "high_vs_low": 0.9
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.75,
+            "low_vs_rest": 0.7661,
+            "high_vs_low": 0.7917
+          },
+          "verapamil_score": -0.3533,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_cipa_mean_raw": {
+          "c_blind16": 0.6386,
+          "ci_blind16": [
+            0.3457,
+            0.9014
+          ],
+          "c_all28": 0.6718,
+          "ci_all28": [
+            0.4563,
+            0.873
+          ],
+          "p_vs_bnet4_blind16": 0.2352,
+          "p_vs_bnet4_all28": 0.1492,
+          "aucs_blind16": {
+            "high_vs_rest": 0.6042,
+            "low_vs_rest": 0.6727,
+            "high_vs_low": 0.65
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.625,
+            "low_vs_rest": 0.7135,
+            "high_vs_low": 0.6667
+          },
+          "verapamil_score": -0.3533,
+          "verapamil_rank_of_28": 5
+        }
+      }
+    },
+    "0.5Hz_gf0": {
+      "WO": {
+        "n_collapse_doses": 6,
+        "n_quiescent_doses": 1,
+        "n_capture_fails": 0,
+        "apd90_quiesc0": {
+          "c_blind16": 0.9398,
+          "ci_blind16": [
+            0.8148,
+            1.0
+          ],
+          "c_all28": 0.8996,
+          "ci_all28": [
+            0.7723,
+            0.9846
+          ],
+          "p_vs_bnet4_blind16": 1.0,
+          "p_vs_bnet4_all28": 0.9444,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9583,
+            "low_vs_rest": 0.9455,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.9313,
+            "low_vs_rest": 0.8947,
+            "high_vs_low": 0.9583
+          },
+          "verapamil_score": 0.0821,
+          "verapamil_rank_of_28": 6
+        },
+        "apd90_beat_only": {
+          "c_blind16": 0.9398,
+          "ci_blind16": [
+            0.8148,
+            1.0
+          ],
+          "c_all28": 0.8996,
+          "ci_all28": [
+            0.7723,
+            0.9846
+          ],
+          "p_vs_bnet4_blind16": 1.0,
+          "p_vs_bnet4_all28": 0.9444,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9583,
+            "low_vs_rest": 0.9455,
+            "high_vs_low": 1.0
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.9313,
+            "low_vs_rest": 0.8947,
+            "high_vs_low": 0.9583
+          },
+          "verapamil_score": 0.0821,
+          "verapamil_rank_of_28": 6
+        },
+        "qnet_min_override": {
+          "c_blind16": 0.8554,
+          "ci_blind16": [
+            0.6076,
+            1.0
+          ],
+          "c_all28": 0.8649,
+          "ci_all28": [
+            0.707,
+            0.9831
+          ],
+          "p_vs_bnet4_blind16": 0.7047,
+          "p_vs_bnet4_all28": 0.8402,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9167,
+            "low_vs_rest": 0.8364,
+            "high_vs_low": 0.95
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.9125,
+            "low_vs_rest": 0.848,
+            "high_vs_low": 0.9306
+          },
+          "verapamil_score": -0.6271,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_min_raw": {
+          "c_blind16": 0.8554,
+          "ci_blind16": [
+            0.6076,
+            1.0
+          ],
+          "c_all28": 0.8649,
+          "ci_all28": [
+            0.707,
+            0.9831
+          ],
+          "p_vs_bnet4_blind16": 0.7047,
+          "p_vs_bnet4_all28": 0.8402,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9167,
+            "low_vs_rest": 0.8364,
+            "high_vs_low": 0.95
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.9125,
+            "low_vs_rest": 0.848,
+            "high_vs_low": 0.9306
+          },
+          "verapamil_score": -0.6271,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_cipa_mean_override": {
+          "c_blind16": 0.8554,
+          "ci_blind16": [
+            0.6076,
+            1.0
+          ],
+          "c_all28": 0.8726,
+          "ci_all28": [
+            0.7273,
+            0.9799
+          ],
+          "p_vs_bnet4_blind16": 0.7047,
+          "p_vs_bnet4_all28": 0.8872,
+          "aucs_blind16": {
+            "high_vs_rest": 0.9167,
+            "low_vs_rest": 0.8364,
+            "high_vs_low": 0.95
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.9125,
+            "low_vs_rest": 0.8655,
+            "high_vs_low": 0.9444
+          },
+          "verapamil_score": -0.6354,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_cipa_mean_raw": {
+          "c_blind16": 0.7108,
+          "ci_blind16": [
+            0.3913,
+            0.9765
+          ],
+          "c_all28": 0.7954,
+          "ci_all28": [
+            0.5939,
+            0.9563
+          ],
+          "p_vs_bnet4_blind16": 0.225,
+          "p_vs_bnet4_all28": 0.434,
+          "aucs_blind16": {
+            "high_vs_rest": 0.6667,
+            "low_vs_rest": 0.7455,
+            "high_vs_low": 0.7
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.7875,
+            "low_vs_rest": 0.8129,
+            "high_vs_low": 0.8194
+          },
+          "verapamil_score": -0.6354,
+          "verapamil_rank_of_28": 5
+        }
+      },
+      "MAN": {
+        "n_collapse_doses": 7,
+        "n_quiescent_doses": 2,
+        "n_capture_fails": 0,
+        "apd90_quiesc0": {
+          "c_blind16": 0.8554,
+          "ci_blind16": [
+            0.6232,
+            1.0
+          ],
+          "c_all28": 0.8533,
+          "ci_all28": [
+            0.6961,
+            0.973
+          ],
+          "p_vs_bnet4_blind16": 1.0,
+          "p_vs_bnet4_all28": 0.9986,
+          "aucs_blind16": {
+            "high_vs_rest": 0.8958,
+            "low_vs_rest": 0.8364,
+            "high_vs_low": 0.9
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8875,
+            "low_vs_rest": 0.848,
+            "high_vs_low": 0.9167
+          },
+          "verapamil_score": -0.0555,
+          "verapamil_rank_of_28": 4
+        },
+        "apd90_beat_only": {
+          "c_blind16": 0.8554,
+          "ci_blind16": [
+            0.6232,
+            1.0
+          ],
+          "c_all28": 0.8533,
+          "ci_all28": [
+            0.6961,
+            0.973
+          ],
+          "p_vs_bnet4_blind16": 1.0,
+          "p_vs_bnet4_all28": 0.9986,
+          "aucs_blind16": {
+            "high_vs_rest": 0.8958,
+            "low_vs_rest": 0.8364,
+            "high_vs_low": 0.9
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8875,
+            "low_vs_rest": 0.848,
+            "high_vs_low": 0.9167
+          },
+          "verapamil_score": -0.0555,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_min_override": {
+          "c_blind16": 0.759,
+          "ci_blind16": [
+            0.4938,
+            0.9474
+          ],
+          "c_all28": 0.7992,
+          "ci_all28": [
+            0.6224,
+            0.9385
+          ],
+          "p_vs_bnet4_blind16": 0.475,
+          "p_vs_bnet4_all28": 0.5478,
+          "aucs_blind16": {
+            "high_vs_rest": 0.8542,
+            "low_vs_rest": 0.7273,
+            "high_vs_low": 0.9
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8562,
+            "low_vs_rest": 0.7836,
+            "high_vs_low": 0.8889
+          },
+          "verapamil_score": -0.6352,
+          "verapamil_rank_of_28": 5
+        },
+        "qnet_min_raw": {
+          "c_blind16": 0.759,
+          "ci_blind16": [
+            0.4938,
+            0.9474
+          ],
+          "c_all28": 0.7992,
+          "ci_all28": [
+            0.6224,
+            0.9385
+          ],
+          "p_vs_bnet4_blind16": 0.475,
+          "p_vs_bnet4_all28": 0.5478,
+          "aucs_blind16": {
+            "high_vs_rest": 0.8542,
+            "low_vs_rest": 0.7273,
+            "high_vs_low": 0.9
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.8562,
+            "low_vs_rest": 0.7836,
+            "high_vs_low": 0.8889
+          },
+          "verapamil_score": -0.6352,
+          "verapamil_rank_of_28": 5
+        },
+        "qnet_cipa_mean_override": {
+          "c_blind16": 0.747,
+          "ci_blind16": [
+            0.4795,
+            0.9398
+          ],
+          "c_all28": 0.7259,
+          "ci_all28": [
+            0.5184,
+            0.9061
+          ],
+          "p_vs_bnet4_blind16": 0.4018,
+          "p_vs_bnet4_all28": 0.2538,
+          "aucs_blind16": {
+            "high_vs_rest": 0.8333,
+            "low_vs_rest": 0.7273,
+            "high_vs_low": 0.9
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.725,
+            "low_vs_rest": 0.7427,
+            "high_vs_low": 0.7639
+          },
+          "verapamil_score": -0.6487,
+          "verapamil_rank_of_28": 4
+        },
+        "qnet_cipa_mean_raw": {
+          "c_blind16": 0.6024,
+          "ci_blind16": [
+            0.3014,
+            0.8734
+          ],
+          "c_all28": 0.6486,
+          "ci_all28": [
+            0.4303,
+            0.8616
+          ],
+          "p_vs_bnet4_blind16": 0.118,
+          "p_vs_bnet4_all28": 0.1052,
+          "aucs_blind16": {
+            "high_vs_rest": 0.5833,
+            "low_vs_rest": 0.6364,
+            "high_vs_low": 0.65
+          },
+          "aucs_all28": {
+            "high_vs_rest": 0.6,
+            "low_vs_rest": 0.6901,
+            "high_vs_low": 0.6389
+          },
+          "verapamil_score": -0.6487,
+          "verapamil_rank_of_28": 5
+        }
+      }
+    }
+  },
+  "kernik_paced_capture_and_qnet": {
+    "1.0Hz_gf0": {
+      "n_beat_captured_1to1": 96,
+      "n_collapse": 16,
+      "n_quiescent": 0,
+      "qnet_min_override": {
+        "c_blind16": 0.7108,
+        "ci_blind16": [
+          0.4348,
+          0.9277
+        ],
+        "c_all28": 0.7973,
+        "ci_all28": [
+          0.6192,
+          0.9402
+        ],
+        "p_vs_bnet4_blind16": 0.0098,
+        "p_vs_bnet4_all28": 0.3446,
+        "aucs_blind16": {
+          "high_vs_rest": 0.7083,
+          "low_vs_rest": 0.7455,
+          "high_vs_low": 0.8
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.8219,
+          "low_vs_rest": 0.8129,
+          "high_vs_low": 0.8889
+        },
+        "verapamil_score": -0.1097,
+        "verapamil_rank_of_28": 3
+      },
+      "qnet_cipa_mean_override": {
+        "c_blind16": 0.6627,
+        "ci_blind16": [
+          0.3646,
+          0.9157
+        ],
+        "c_all28": 0.7838,
+        "ci_all28": [
+          0.6,
+          0.9305
+        ],
+        "p_vs_bnet4_blind16": 0.0156,
+        "p_vs_bnet4_all28": 0.3026,
+        "aucs_blind16": {
+          "high_vs_rest": 0.6458,
+          "low_vs_rest": 0.6909,
+          "high_vs_low": 0.7
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.8125,
+          "low_vs_rest": 0.7953,
+          "high_vs_low": 0.875
+        },
+        "verapamil_score": -0.119,
+        "verapamil_rank_of_28": 3
+      },
+      "qnet_cipa_mean_raw": {
+        "c_blind16": 0.6386,
+        "ci_blind16": [
+          0.3478,
+          0.8824
+        ],
+        "c_all28": 0.7568,
+        "ci_all28": [
+          0.5714,
+          0.908
+        ],
+        "p_vs_bnet4_blind16": 0.0028,
+        "p_vs_bnet4_all28": 0.2146,
+        "aucs_blind16": {
+          "high_vs_rest": 0.6875,
+          "low_vs_rest": 0.6182,
+          "high_vs_low": 0.7
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.8063,
+          "low_vs_rest": 0.7485,
+          "high_vs_low": 0.8472
+        },
+        "verapamil_score": -0.119,
+        "verapamil_rank_of_28": 3
+      }
+    },
+    "1.25Hz": {
+      "n_beat_captured_1to1": 96,
+      "n_collapse": 16,
+      "n_quiescent": 0,
+      "qnet_min_override": {
+        "c_blind16": 0.7229,
+        "ci_blind16": [
+          0.45,
+          0.9277
+        ],
+        "c_all28": 0.8012,
+        "ci_all28": [
+          0.627,
+          0.9405
+        ],
+        "p_vs_bnet4_blind16": 0.007,
+        "p_vs_bnet4_all28": 0.3552,
+        "aucs_blind16": {
+          "high_vs_rest": 0.7292,
+          "low_vs_rest": 0.7636,
+          "high_vs_low": 0.85
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.8281,
+          "low_vs_rest": 0.8187,
+          "high_vs_low": 0.9028
+        },
+        "verapamil_score": -0.0906,
+        "verapamil_rank_of_28": 4
+      },
+      "qnet_cipa_mean_override": {
+        "c_blind16": 0.6747,
+        "ci_blind16": [
+          0.3803,
+          0.9178
+        ],
+        "c_all28": 0.7915,
+        "ci_all28": [
+          0.6115,
+          0.9344
+        ],
+        "p_vs_bnet4_blind16": 0.0156,
+        "p_vs_bnet4_all28": 0.3296,
+        "aucs_blind16": {
+          "high_vs_rest": 0.6667,
+          "low_vs_rest": 0.7091,
+          "high_vs_low": 0.75
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.8187,
+          "low_vs_rest": 0.807,
+          "high_vs_low": 0.8889
+        },
+        "verapamil_score": -0.0997,
+        "verapamil_rank_of_28": 3
+      },
+      "qnet_cipa_mean_raw": {
+        "c_blind16": 0.6506,
+        "ci_blind16": [
+          0.3614,
+          0.8861
+        ],
+        "c_all28": 0.7683,
+        "ci_all28": [
+          0.5869,
+          0.915
+        ],
+        "p_vs_bnet4_blind16": 0.0028,
+        "p_vs_bnet4_all28": 0.2452,
+        "aucs_blind16": {
+          "high_vs_rest": 0.7083,
+          "low_vs_rest": 0.6364,
+          "high_vs_low": 0.75
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.8187,
+          "low_vs_rest": 0.7661,
+          "high_vs_low": 0.875
+        },
+        "verapamil_score": -0.0997,
+        "verapamil_rank_of_28": 3
+      }
+    }
+  },
+  "paci20_ikr_sweeps": {
+    "1.0Hz": [
+      {
+        "block_pct": 0,
+        "state": "beat",
+        "apd90": 486.0,
+        "qnet": 0.30771,
+        "comps": {
+          "ikr.IKr": 0.20409,
+          "iks.IKs": 0.00538,
+          "ik1.IK1": 0.31648,
+          "ito.Ito": 0.013,
+          "ical.ICaL": -0.21046,
+          "inal.INaL": -0.02071
+        }
+      },
+      {
+        "block_pct": 20,
+        "state": "beat",
+        "apd90": 585.3,
+        "qnet": 0.28423,
+        "comps": {
+          "ikr.IKr": 0.18919,
+          "iks.IKs": 0.00986,
+          "ik1.IK1": 0.27438,
+          "ito.Ito": 0.01321,
+          "ical.ICaL": -0.18423,
+          "inal.INaL": -0.01812
+        }
+      },
+      {
+        "block_pct": 40,
+        "state": "beat",
+        "apd90": 761.2,
+        "qnet": 0.24836,
+        "comps": {
+          "ikr.IKr": 0.17175,
+          "iks.IKs": 0.02031,
+          "ik1.IK1": 0.19343,
+          "ito.Ito": 0.01266,
+          "ical.ICaL": -0.13654,
+          "inal.INaL": -0.01313
+        }
+      },
+      {
+        "block_pct": 50,
+        "state": "beat",
+        "apd90": 844.6,
+        "qnet": 0.2418,
+        "comps": {
+          "ikr.IKr": 0.15514,
+          "iks.IKs": 0.04084,
+          "ik1.IK1": 0.07201,
+          "ito.Ito": 0.01336,
+          "ical.ICaL": -0.11168,
+          "inal.INaL": -0.01375
+        }
+      },
+      {
+        "block_pct": 60,
+        "state": "collapse",
+        "apd90": null,
+        "qnet": 0.27632,
+        "comps": {
+          "ikr.IKr": 0.12177,
+          "iks.IKs": 0.04592,
+          "ik1.IK1": 0.05211,
+          "ito.Ito": 0.01319,
+          "ical.ICaL": -0.12415,
+          "inal.INaL": -0.01336
+        }
+      },
+      {
+        "block_pct": 75,
+        "state": "quiescent",
+        "apd90": null,
+        "qnet": null,
+        "comps": null
+      },
+      {
+        "block_pct": 85,
+        "state": "collapse",
+        "apd90": null,
+        "qnet": 0.22221,
+        "comps": {
+          "ikr.IKr": 0.05391,
+          "iks.IKs": 0.15081,
+          "ik1.IK1": 0.00979,
+          "ito.Ito": 0.00782,
+          "ical.ICaL": -7e-05,
+          "inal.INaL": -1e-05
+        }
+      },
+      {
+        "block_pct": 92,
+        "state": "collapse",
+        "apd90": null,
+        "qnet": 0.214,
+        "comps": {
+          "ikr.IKr": 0.0277,
+          "iks.IKs": 0.17466,
+          "ik1.IK1": 0.00505,
+          "ito.Ito": 0.00664,
+          "ical.ICaL": -1e-05,
+          "inal.INaL": -0.0
+        }
+      }
+    ],
+    "0.5Hz_gf0": [
+      {
+        "block_pct": 0,
+        "state": "beat",
+        "apd90": 556.8,
+        "qnet": 0.61679,
+        "comps": {
+          "ikr.IKr": 0.21729,
+          "iks.IKs": 0.00845,
+          "ik1.IK1": 0.60191,
+          "ito.Ito": 0.01597,
+          "ical.ICaL": -0.19354,
+          "inal.INaL": -0.0332
+        }
+      },
+      {
+        "block_pct": 20,
+        "state": "beat",
+        "apd90": 635.8,
+        "qnet": 0.60411,
+        "comps": {
+          "ikr.IKr": 0.19455,
+          "iks.IKs": 0.01258,
+          "ik1.IK1": 0.5922,
+          "ito.Ito": 0.0165,
+          "ical.ICaL": -0.17976,
+          "inal.INaL": -0.03188
+        }
+      },
+      {
+        "block_pct": 40,
+        "state": "beat",
+        "apd90": 744.2,
+        "qnet": 0.58709,
+        "comps": {
+          "ikr.IKr": 0.16689,
+          "iks.IKs": 0.02004,
+          "ik1.IK1": 0.57341,
+          "ito.Ito": 0.01716,
+          "ical.ICaL": -0.16067,
+          "inal.INaL": -0.02968
+        }
+      },
+      {
+        "block_pct": 50,
+        "state": "beat",
+        "apd90": 819.9,
+        "qnet": 0.57534,
+        "comps": {
+          "ikr.IKr": 0.15101,
+          "iks.IKs": 0.02635,
+          "ik1.IK1": 0.55717,
+          "ito.Ito": 0.01756,
+          "ical.ICaL": -0.14851,
+          "inal.INaL": -0.02813
+        }
+      },
+      {
+        "block_pct": 60,
+        "state": "quiescent",
+        "apd90": null,
+        "qnet": null,
+        "comps": null
+      },
+      {
+        "block_pct": 75,
+        "state": "quiescent",
+        "apd90": null,
+        "qnet": null,
+        "comps": null
+      },
+      {
+        "block_pct": 85,
+        "state": "quiescent",
+        "apd90": null,
+        "qnet": null,
+        "comps": null
+      },
+      {
+        "block_pct": 92,
+        "state": "quiescent",
+        "apd90": null,
+        "qnet": null,
+        "comps": null
+      }
+    ]
+  },
+  "fixed_h1_ode_sensitivity": {
+    "Kernik_MC_h1": {
+      "WO": {
+        "c_blind16": 0.8916,
+        "ci_blind16": [
+          0.7469,
+          0.9916
+        ],
+        "c_all28": 0.8205,
+        "ci_all28": [
+          0.6796,
+          0.931
+        ],
+        "p_vs_bnet4_blind16": 0.382,
+        "p_vs_bnet4_all28": 0.4246,
+        "aucs_blind16": {
+          "high_vs_rest": 0.8958,
+          "low_vs_rest": 0.9273,
+          "high_vs_low": 1.0
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.8844,
+          "low_vs_rest": 0.807,
+          "high_vs_low": 0.9306
+        },
+        "verapamil_score": 0.2884,
+        "verapamil_rank_of_28": 18,
+        "risperidone_score": 0.0088,
+        "pimozide_score": 0.3563
+      },
+      "MAN": {
+        "c_blind16": 0.8554,
+        "ci_blind16": [
+          0.6176,
+          1.0
+        ],
+        "c_all28": 0.7799,
+        "ci_all28": [
+          0.6,
+          0.9277
+        ],
+        "p_vs_bnet4_blind16": 1.0,
+        "p_vs_bnet4_all28": 0.4456,
+        "aucs_blind16": {
+          "high_vs_rest": 0.875,
+          "low_vs_rest": 0.8545,
+          "high_vs_low": 0.9
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.8562,
+          "low_vs_rest": 0.7427,
+          "high_vs_low": 0.8611
+        },
+        "verapamil_score": 0.1294,
+        "verapamil_rank_of_28": 15,
+        "risperidone_score": 0.0205,
+        "pimozide_score": 0.0166
+      }
+    },
+    "Paci20_MC4_h1": {
+      "WO": {
+        "c_blind16": 0.8735,
+        "ci_blind16": [
+          0.6835,
+          0.9941
+        ],
+        "c_all28": 0.8784,
+        "ci_all28": [
+          0.7532,
+          0.9689
+        ],
+        "p_vs_bnet4_blind16": 0.338,
+        "p_vs_bnet4_all28": 0.8678,
+        "aucs_blind16": {
+          "high_vs_rest": 0.9583,
+          "low_vs_rest": 0.8455,
+          "high_vs_low": 1.0
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.925,
+          "low_vs_rest": 0.8684,
+          "high_vs_low": 0.9583
+        },
+        "verapamil_score": 0.0,
+        "verapamil_rank_of_28": 4,
+        "risperidone_score": 0.0099,
+        "pimozide_score": 0.3891
+      },
+      "MAN": {
+        "c_blind16": 0.8253,
+        "ci_blind16": [
+          0.5926,
+          0.987
+        ],
+        "c_all28": 0.8243,
+        "ci_all28": [
+          0.6679,
+          0.9486
+        ],
+        "p_vs_bnet4_blind16": 0.8319,
+        "p_vs_bnet4_all28": 0.7398,
+        "aucs_blind16": {
+          "high_vs_rest": 0.9167,
+          "low_vs_rest": 0.7727,
+          "high_vs_low": 0.9
+        },
+        "aucs_all28": {
+          "high_vs_rest": 0.8875,
+          "low_vs_rest": 0.8041,
+          "high_vs_low": 0.9167
+        },
+        "verapamil_score": 0.0,
+        "verapamil_rank_of_28": 5,
+        "risperidone_score": 0.0267,
+        "pimozide_score": 0.0073
+      }
+    }
+  },
+  "unified_blinova_table2": {
+    "site_median_primary": {
+      "kernik_spont_wo": {
+        "rho_mc": 0.6623,
+        "ci_mc": [
+          0.3754,
+          0.8333
+        ],
+        "rho_gkr": 0.6689,
+        "ci_gkr": [
+          0.3733,
+          0.8456
+        ],
+        "p_paired": 0.727,
+        "n_coll_drugs": 21,
+        "ccb_neg": 3
+      },
+      "kernik_spont_wo_beat_only": {
+        "rho_mc": 0.4516,
+        "ci_mc": [
+          0.0577,
+          0.7266
+        ],
+        "rho_gkr": 0.6689,
+        "ci_gkr": [
+          0.3733,
+          0.8456
+        ],
+        "p_paired": 0.0264
+      },
+      "kernik_1hz_wo": {
+        "rho_mc": 0.6262,
+        "ci_mc": [
+          0.3379,
+          0.8052
+        ],
+        "rho_gkr": 0.6672,
+        "ci_gkr": [
+          0.3733,
+          0.8393
+        ],
+        "p_paired": 0.1732,
+        "ccb_neg": 1
+      },
+      "kernik_1p25hz_wo": {
+        "rho_mc": 0.6262,
+        "ci_mc": [
+          0.3379,
+          0.8052
+        ],
+        "rho_gkr": 0.6377,
+        "ci_gkr": [
+          0.3366,
+          0.8217
+        ],
+        "p_paired": 0.7018,
+        "ccb_neg": 1
+      },
+      "paci13_wo": {
+        "rho_mc": 0.5227,
+        "ci_mc": [
+          0.1284,
+          0.7882
+        ],
+        "rho_gkr": 0.6218,
+        "ci_gkr": [
+          0.304,
+          0.8216
+        ],
+        "p_paired": 0.5172,
+        "ccb_neg": 4
+      },
+      "paci20_wo": {
+        "rho_mc": 0.4614,
+        "ci_mc": [
+          0.0649,
+          0.7461
+        ],
+        "rho_gkr": 0.618,
+        "ci_gkr": [
+          0.299,
+          0.8152
+        ],
+        "p_paired": 0.4252,
+        "n_coll_drugs": 0,
+        "n_qui_drugs": 14,
+        "ccb_neg": 3,
+        "ccb_vals": {
+          "diltiazem": -11.4,
+          "verapamil": -15.4,
+          "nifedipine": -12.5,
+          "nitrendipine": 0.0
+        }
+      },
+      "paci20_wo_beat_only": {
+        "rho_mc": 0.48,
+        "ci_mc": [
+          0.092,
+          0.7479
+        ],
+        "rho_gkr": 0.618,
+        "ci_gkr": [
+          0.299,
+          0.8152
+        ],
+        "p_paired": 0.4186,
+        "ccb_neg": 3,
+        "ccb_vals": {
+          "diltiazem": -45.6,
+          "verapamil": -20.5,
+          "nifedipine": -49.9,
+          "nitrendipine": 0.0
+        }
+      },
+      "plain_margin_wo": {
+        "rho_mc": 0.6026,
+        "ci_mc": [
+          0.2567,
+          0.8213
+        ],
+        "p_vs_kmc": 0.7212
+      },
+      "bnet3_wo": {
+        "rho_mc": 0.5145,
+        "ci_mc": [
+          0.1226,
+          0.7704
+        ],
+        "p_vs_kmc": 0.275,
+        "ccb_neg_drugs": [
+          "verapamil",
+          "diltiazem",
+          "nifedipine",
+          "nitrendipine"
+        ]
+      }
+    },
+    "site_mean_sensitivity": {
+      "kernik_spont_wo": {
+        "rho_mc": 0.6234,
+        "ci_mc": [
+          0.3249,
+          0.8073
+        ],
+        "rho_gkr": 0.6316,
+        "ci_gkr": [
+          0.3298,
+          0.8233
+        ],
+        "p_paired": 0.7582
+      },
+      "paci20_wo": {
+        "rho_mc": 0.5052,
+        "ci_mc": [
+          0.1195,
+          0.7704
+        ],
+        "rho_gkr": 0.5955,
+        "ci_gkr": [
+          0.2693,
+          0.8011
+        ],
+        "p_paired": 0.6628
+      }
+    },
+    "blinova_7_shorteners": [
+      "chlorpromazine",
+      "diltiazem",
+      "verapamil",
+      "clozapine",
+      "nifedipine",
+      "nitrendipine",
+      "tamoxifen"
+    ],
+    "kernik_mc_neg_drugs": [
+      "diltiazem",
+      "loratadine",
+      "nifedipine",
+      "nitrendipine"
+    ],
+    "kernik_mc_false_shorteners": [
+      "loratadine"
+    ]
+  },
+  "unconfounded_population_audit": {
+    "first_opt_all28": {
+      "cuts": [
+        -0.0827,
+        0.3444
+      ],
+      "acc": "18/28",
+      "top_band_n": 18,
+      "top_band_k": 12,
+      "top_band_mean_conf": 0.9639,
+      "top_band_acc": 0.6667,
+      "top_band_ci95": [
+        0.4099,
+        0.8666
+      ]
+    },
+    "first_opt_blind16": {
+      "cuts": [
+        -0.0827,
+        0.3444
+      ],
+      "acc": "10/16",
+      "top_band_n": 11,
+      "top_band_k": 7,
+      "top_band_mean_conf": 0.9727,
+      "top_band_acc": 0.6364,
+      "top_band_ci95": [
+        0.3079,
+        0.8907
+      ]
+    },
+    "nondeg_train_opt_all28": {
+      "cuts": [
+        0.328,
+        0.7938
+      ],
+      "acc": "13/28",
+      "top_band_n": 19,
+      "top_band_k": 11,
+      "top_band_mean_conf": 0.9684,
+      "top_band_acc": 0.5789,
+      "top_band_ci95": [
+        0.335,
+        0.7975
+      ]
+    },
+    "nondeg_train_opt_blind16": {
+      "cuts": [
+        0.328,
+        0.7938
+      ],
+      "acc": "7/16",
+      "top_band_n": 12,
+      "top_band_k": 7,
+      "top_band_mean_conf": 0.975,
+      "top_band_acc": 0.5833,
+      "top_band_ci95": [
+        0.2767,
+        0.8483
+      ]
+    },
+    "tertile_cuts_all28": {
+      "cuts": [
+        0.1346,
+        0.2954
+      ],
+      "acc": "15/28",
+      "top_band_n": 15,
+      "top_band_k": 12,
+      "top_band_mean_conf": 0.98,
+      "top_band_acc": 0.8,
+      "top_band_ci95": [
+        0.5191,
+        0.9567
+      ]
+    },
+    "tertile_cuts_blind16": {
+      "cuts": [
+        0.1346,
+        0.2954
+      ],
+      "acc": "9/16",
+      "top_band_n": 10,
+      "top_band_k": 8,
+      "top_band_mean_conf": 0.975,
+      "top_band_acc": 0.8,
+      "top_band_ci95": [
+        0.4439,
+        0.9748
+      ]
+    },
+    "n_train_opt_pairs_on_med": 3
+  },
+  "paci_convergence_600_1200s": {
+    "Paci-2013": [
+      {
+        "drug": "verapamil",
+        "state_600": "beat",
+        "state_1200": "beat",
+        "apd90_600": 455.67,
+        "apd90_1200": 461.8,
+        "diff_600_1200_ms": 6.133
+      },
+      {
+        "drug": "domperidone",
+        "state_600": "beat",
+        "state_1200": "beat",
+        "apd90_600": 511.67,
+        "apd90_1200": 511.8,
+        "diff_600_1200_ms": 0.133
+      },
+      {
+        "drug": "diltiazem",
+        "state_600": "beat",
+        "state_1200": "beat",
+        "apd90_600": 295.58,
+        "apd90_1200": 316.8,
+        "diff_600_1200_ms": 21.217
+      },
+      {
+        "drug": "nifedipine",
+        "state_600": "beat",
+        "state_1200": "beat",
+        "apd90_600": 321.75,
+        "apd90_1200": 339.5,
+        "diff_600_1200_ms": 17.75
+      },
+      {
+        "drug": "pimozide",
+        "state_600": "beat",
+        "state_1200": "beat",
+        "apd90_600": 662.1,
+        "apd90_1200": 645.33,
+        "diff_600_1200_ms": -16.767
+      }
+    ],
+    "Paci-2020": [
+      {
+        "drug": "verapamil",
+        "state_600": "quiescent",
+        "state_1200": "quiescent",
+        "apd90_600": null,
+        "apd90_1200": null,
+        "diff_600_1200_ms": null
+      },
+      {
+        "drug": "domperidone",
+        "state_600": "quiescent",
+        "state_1200": "quiescent",
+        "apd90_600": null,
+        "apd90_1200": null,
+        "diff_600_1200_ms": null
+      },
+      {
+        "drug": "diltiazem",
+        "state_600": "quiescent",
+        "state_1200": "quiescent",
+        "apd90_600": null,
+        "apd90_1200": null,
+        "diff_600_1200_ms": null
+      },
+      {
+        "drug": "nifedipine",
+        "state_600": "quiescent",
+        "state_1200": "quiescent",
+        "apd90_600": null,
+        "apd90_1200": null,
+        "diff_600_1200_ms": null
+      },
+      {
+        "drug": "pimozide",
+        "state_600": "beat",
+        "state_1200": "beat",
+        "apd90_600": 501.57,
+        "apd90_1200": 502.88,
+        "diff_600_1200_ms": 1.313
+      }
+    ]
+  },
+  "paci13_blinova_fixed": {
+    "rho_mc": 0.5227,
+    "ci_mc": [
+      0.1284,
+      0.7882
+    ],
+    "rho_gkr": 0.6218,
+    "ci_gkr": [
+      0.304,
+      0.8216
+    ],
+    "p_paired": 0.5172
+  },
+  "kernik_man_blinova": {
+    "rho_mc": 0.5769,
+    "ci_mc": [
+      0.2684,
+      0.7799
+    ],
+    "rho_gkr": 0.5906,
+    "ci_gkr": [
+      0.2977,
+      0.7785
+    ],
+    "p_paired": 0.7726
+  },
+  "ead_severity_ci": {
+    "rho": 0.7014,
+    "ci": [
+      0.4261,
+      0.85
+    ]
+  },
+  "lee_wo_individual_cis": {
+    "blinova_mc": [
+      0.421,
+      0.8628
+    ],
+    "blinova_gkr": [
+      0.4284,
+      0.865
+    ],
+    "cmax_mc": [
+      0.5508,
+      0.8787
+    ],
+    "cmax_gkr": [
+      0.6051,
+      0.9095
+    ]
+  }
+}

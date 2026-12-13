@@ -1,0 +1,10 @@
+{
+  "independent": {
+    "n_pass_doss": "20/20",
+    "fails": []
+  },
+  "correlated": {
+    "n_pass_doss": "20/20",
+    "fails": []
+  }
+}
